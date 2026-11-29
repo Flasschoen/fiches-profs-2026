@@ -45,7 +45,7 @@ h1,.bloc2 h2{text-align:center;}
 .dl-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
 .btn-ligne{background:var(--teal);color:var(--paper);}
 .btn-ligne:hover{background:var(--teal-dark);}
-@media (max-width:600px){ .page-card{padding:24px 20px;} h1{font-size:26px;} }
+@media (max-width:600px){ .page-card{padding:24px 20px;} h1{font-size:clamp(16px,5vw,26px);overflow-wrap:anywhere;hyphens:auto;} }
 /* 2026-10-03 (demande de Marc) : vidéo sous le titre (après la photo), lien géré dans le back-office */
 .video{margin:0 auto 22px;max-width:560px;}
 .video .video-cadre{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000;}

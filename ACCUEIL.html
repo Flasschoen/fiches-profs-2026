@@ -960,7 +960,7 @@ function remplirMenusHero(){
     + lien(lienBoutique(), T('🛍️ Boutique (cagnotte)','🛍️ Shop (spaarpot)', '🛍️ Shop (Spartopf)'), { nouveau:true });
   document.getElementById('inscription-dropdown').innerHTML =
       pays.map(x => lien(x.insHref, x.ins, { soon:x.insSoon, choisi:x.p === PAYS })).join('')
-    + (PAYS === 'BE' ? lien(avantBascule() ? lienWinDev() : null, T('Éducateur sans matricule','Opvoeder zonder stamnummer', 'Erzieher ohne Matrikelnummer'), avantBascule() ? {} : { soon:ouv }) : '')
+    + (PAYS === 'BE' ? lien(avantBascule() ? lienWinDev() : null, T('Éducateur sans matricule','Opvoeder zonder stamboeknummer', 'Erzieher ohne Matrikelnummer'), avantBascule() ? {} : { soon:ouv }) : '')
     + '<div class="sep">' + T('Parrainage','Aanbrengen', 'Empfehlung') + '</div>'
     + lien(lienParrainage(), T('🤝 Parrainé(e) par un collègue ?','🤝 Aangebracht door een collega?', '🤝 Von einem Kollegen empfohlen?'));
   document.getElementById('connexion-dropdown').innerHTML =

@@ -98,7 +98,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
   <section class="card">
     <h2 data-nl="Hoe werkt het?">Comment ça marche</h2>
     <div class="etapes">
-      <div class="etape"><span class="n">1</span><h3 data-cg="e1-titre" data-nl="De aanbrenger deelt zijn link">Le parrain partage son lien</h3><p data-cg="e1-texte" data-nl="Een Educpass-lid geeft je zijn persoonlijke link (of zijn lidnummer of stamnummer).">Un membre Educpass vous donne son lien personnel (ou son numéro de membre ou de matricule).</p></div>
+      <div class="etape"><span class="n">1</span><h3 data-cg="e1-titre" data-nl="De aanbrenger deelt zijn link">Le parrain partage son lien</h3><p data-cg="e1-texte" data-nl="Een Educpass-lid geeft je zijn persoonlijke link (of zijn lidnummer of stamboeknummer).">Un membre Educpass vous donne son lien personnel (ou son numéro de membre ou de matricule).</p></div>
       <div class="etape"><span class="n">2</span><h3 data-cg="e2-titre" data-nl="Je schrijft je in">Vous vous inscrivez</h3><p data-cg="e2-texte" data-nl="Vul het formulier hieronder in en schrijf je in op www.educpass.eu met hetzelfde e-mailadres en de promotiecode &lt;b class=&quot;z-code&quot;&gt;PARRAINAGE&lt;/b&gt;: je &lt;b&gt;betaalt &lt;span class=&quot;z-prix&quot;&gt;30&lt;/span&gt; €&lt;/b&gt; in plaats van &lt;span class=&quot;z-normal&quot;&gt;45&lt;/span&gt; €. Je betaalt het lidgeld 2027 en de rest van 2026 krijg je gratis.">Remplissez le formulaire ci-dessous, inscrivez-vous sur www.educpass.eu avec la même adresse e-mail et le code promo <b class="z-code">PARRAINAGE</b> : vous <b>payez <span class="z-prix">30</span> €</b> au lieu de <span class="z-normal">45</span> €. Vous payez la cotisation 2027 et le reste de 2026 est offert.</p></div>
       <div class="etape"><span class="n">3</span><h3 data-cg="e3-titre" data-nl="De aanbrenger wordt bedankt">Le parrain est remercié</h3><p data-cg="e3-texte" data-nl="Zodra je betaling binnen is, krijgt je aanbrenger 10 € in zijn Educpass-spaarpot, zonder vervaldatum.">Dès votre paiement reçu, votre parrain reçoit 10 € dans sa cagnotte Educpass, sans limite de temps.</p></div>
     </div>
@@ -125,7 +125,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
       <select id="f-pays"><option value="Belgique" data-nl="België">Belgique</option><option value="Luxembourg" data-nl="Luxemburg">Luxembourg</option><option value="France" data-nl="Frankrijk" hidden>France</option></select>
       <label class="chk"><input type="checkbox" id="f-nouveau"> <span data-nl="Ik ben nog geen Educpass-lid (aanbod voor nieuwe leden).">Je ne suis pas encore membre Educpass (offre réservée aux nouveaux membres).</span></label>
       <h3 class="sous-titre" data-nl="② Je aanbrenger">② Votre parrain</h3>
-      <label for="f-parrain" data-nl="Lidnummer &lt;u&gt;of&lt;/u&gt; stamnummer van de persoon die je aanbrengt">Numéro de membre <u>ou</u> numéro de matricule de la personne qui vous parraine</label>
+      <label for="f-parrain" data-nl="Lidnummer &lt;u&gt;of&lt;/u&gt; stamboeknummer van de persoon die je aanbrengt">Numéro de membre <u>ou</u> numéro de matricule de la personne qui vous parraine</label>
       <input type="text" id="f-parrain" inputmode="numeric" autocomplete="off" placeholder="ex. 51207 ou 16007170028" data-nl-ph="bv. 51207 of 16007170028">
       <div id="parrain-info"></div>
       <div style="margin-top:16px;"><button class="btn" type="submit" id="btn-envoyer" data-nl="Mijn aanmelding bevestigen">Valider mon parrainage</button></div>
@@ -151,9 +151,9 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
 
   <section class="card" id="bloc-membre">
     <h2 data-nl="Ik ben lid: mijn aanbrenglink">Je suis membre : mon lien de parrainage</h2>
-    <p class="lead" style="font-size:15px;" data-nl="Geef je lidnummer of stamnummer in: je krijgt de link om naar je collega&#x27;s te sturen.">Indiquez votre numéro de membre ou votre numéro de matricule : vous obtenez le lien à envoyer à vos collègues.</p>
+    <p class="lead" style="font-size:15px;" data-nl="Geef je lidnummer of stamboeknummer in: je krijgt de link om naar je collega&#x27;s te sturen.">Indiquez votre numéro de membre ou votre numéro de matricule : vous obtenez le lien à envoyer à vos collègues.</p>
     <div class="lien">
-      <input type="text" id="m-num" inputmode="numeric" placeholder="N° de membre ou matricule" data-nl-ph="Lidnummer of stamnummer" style="max-width:260px;font-family:inherit;">
+      <input type="text" id="m-num" inputmode="numeric" placeholder="N° de membre ou matricule" data-nl-ph="Lidnummer of stamboeknummer" style="max-width:260px;font-family:inherit;">
       <button class="btn gold" type="button" id="m-btn" data-nl="Mijn link ophalen">Obtenir mon lien</button>
     </div>
     <div id="m-res" hidden>
@@ -187,14 +187,14 @@ const ERR_NL = {
   'Trop de requêtes, réessayez plus tard.':'Te veel aanvragen, probeer het later opnieuw.',
   'Vérification impossible pour le moment.':'Controle momenteel niet mogelijk.',
   'Ce numéro ne correspond pas à un membre Educpass en ordre de cotisation. Vérifiez le numéro auprès de votre parrain.':'Dit nummer hoort niet bij een Educpass-lid dat zijn lidgeld betaald heeft. Controleer het nummer bij je aanbrenger.',
-  'Indiquez le numéro de membre ou de matricule de votre parrain.':'Geef het lidnummer of stamnummer van je aanbrenger in.',
+  'Indiquez le numéro de membre ou de matricule de votre parrain.':'Geef het lidnummer of stamboeknummer van je aanbrenger in.',
   'Prénom, nom et adresse e-mail valide obligatoires.':'Voornaam, naam en een geldig e-mailadres zijn verplicht.',
   'Le filleul ne peut pas être le parrain lui-même.':'Je kunt jezelf niet aanbrengen.',
   "Cette adresse e-mail est déjà celle d'un membre Educpass : le parrainage est réservé aux nouveaux membres.":'Dit e-mailadres hoort al bij een Educpass-lid: het aanbod is voorbehouden aan nieuwe leden.',
   'Un parrainage est déjà enregistré pour cette adresse e-mail. Contactez-nous : info@educpass.eu.':'Voor dit e-mailadres is al een aanmelding geregistreerd. Neem contact met ons op: info@educpass.eu.',
   'Enregistrement impossible, merci de réessayer.':'Registreren niet gelukt, probeer het opnieuw.',
   'Compte introuvable.':'Account niet gevonden. Controleer je nummer en je e-mailadres.',
-  'Indiquez votre numéro de membre (ou de matricule) et votre adresse e-mail.':'Geef je lidnummer (of stamnummer) en je e-mailadres in.',
+  'Indiquez votre numéro de membre (ou de matricule) et votre adresse e-mail.':'Geef je lidnummer (of stamboeknummer) en je e-mailadres in.',
   'Adresse e-mail invalide.':'Ongeldig e-mailadres.',
   'La boutique est réservée aux membres en ordre de cotisation.':'De shop is voorbehouden aan leden die hun lidgeld betaald hebben.',
   'Article ou quantité invalide.':'Ongeldig artikel of aantal.',
@@ -273,7 +273,7 @@ $('form').addEventListener('submit', async e => {
   const msg = $('msg'); msg.className='msg'; msg.textContent='';
   const corps = { parrain:$('f-parrain').value.replace(/\D/g,''), prenom:$('f-prenom').value.trim(), nom:$('f-nom').value.trim(),
                   email:$('f-email').value.trim(), gsm:$('f-gsm').value.trim(), pays:$('f-pays').value };
-  if(!corps.parrain){ msg.className='msg err'; msg.textContent=T('Indiquez le numéro de membre ou de matricule de votre parrain.','Geef het lidnummer of stamnummer van je aanbrenger in.'); return; }
+  if(!corps.parrain){ msg.className='msg err'; msg.textContent=T('Indiquez le numéro de membre ou de matricule de votre parrain.','Geef het lidnummer of stamboeknummer van je aanbrenger in.'); return; }
   if(!corps.prenom || !corps.nom || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(corps.email)){ msg.className='msg err'; msg.textContent=T('Indiquez votre prénom, votre nom et une adresse e-mail valide.','Geef je voornaam, je naam en een geldig e-mailadres in.'); return; }
   if(!$('f-nouveau').checked){ msg.className='msg err'; msg.textContent=T('Cochez la case : l\'offre est réservée aux nouveaux membres.','Vink het vakje aan: het aanbod is voorbehouden aan nieuwe leden.'); return; }
   if(parrainValide !== corps.parrain && !(await verifierParrain())) { msg.className='msg err'; msg.textContent=T('Le numéro du parrain n\'est pas valide.','Het nummer van de aanbrenger is niet geldig.'); return; }
@@ -289,7 +289,7 @@ $('form').addEventListener('submit', async e => {
 });
 $('m-btn').addEventListener('click', async () => {
   const n = $('m-num').value.replace(/\D/g,''), m = $('m-msg'); m.className='msg'; m.textContent=''; $('m-res').hidden = true;
-  if(!n){ m.className='msg err'; m.textContent=T('Indiquez votre numéro de membre ou de matricule.','Geef je lidnummer of stamnummer in.'); return; }
+  if(!n){ m.className='msg err'; m.textContent=T('Indiquez votre numéro de membre ou de matricule.','Geef je lidnummer of stamboeknummer in.'); return; }
   m.textContent=T('Vérification…','Controle…');
   try{ const dv = await appel('verifier', { parrain:n });
        $('m-lien').value = location.origin + location.pathname + '?p=' + (dv.membre || n) + (dv.zone==='FR' ? '&pays=FR' : (LANG==='nl' ? '&lang=nl' : '')); preparerPartage(dv); $('m-res').hidden = false; m.className='msg ok'; m.textContent=T('Envoyez ce lien à vos collègues : leur numéro de parrain sera déjà rempli.','Stuur deze link naar je collega\'s: jouw nummer is al voor hen ingevuld.'); }
