@@ -192,7 +192,16 @@ async function chargerContenu(){
     const libelle = f['Libellé bouton'] || '📥 Télécharger le tableau Profs Relais';
     // 2026-09-30 : formulaire en ligne proposé à côté du tableau Excel
     const btnEnLigne = '<a class="btn-dl btn-ligne" href="PROFS RELAIS EN LIGNE.html">✏️ Remplir le tableau en ligne</a>';
-    if(att && att.url){
+    // 2026-11-29 (Marc) : selon le pays choisi au départ (« Je suis enseignant belge… ») :
+    // Belgique (FR ou NL) → formulaire papier (Excel) seulement ; France / Luxembourg → formulaire en ligne seulement ; inconnu → les deux.
+    const paysPR = (function(){ const q=(new URLSearchParams(location.search).get('pays')||'').toUpperCase(); if(['BE','LU','FR'].includes(q)) return q;
+      try{ const l=(localStorage.getItem('edu_pays')||'').toUpperCase(); return ['BE','LU','FR'].includes(l) ? l : ''; }catch(e){ return ''; } })();
+    const btnPapier = (att && att.url) ? '<a class="btn-dl" href="'+escAttr(att.url)+'" download target="_blank" rel="noopener">'+escHtml(libelle)+'</a>' : '';
+    if(paysPR === 'BE' && btnPapier){
+      dlRow.innerHTML = '<div class="dl-btns">'+btnPapier+'</div><div class="dl-note">Tableau Excel : '+escHtml(att.filename||'')+'</div>';
+    } else if(paysPR === 'FR' || paysPR === 'LU' || !btnPapier){
+      dlRow.innerHTML = '<div class="dl-btns">'+btnEnLigne+'</div>';
+    } else if(att && att.url){
       dlRow.innerHTML = '<div class="dl-btns">'+btnEnLigne
         + '<a class="btn-dl" href="'+escAttr(att.url)+'" download target="_blank" rel="noopener">'+escHtml(libelle)+'</a></div>'
         + '<div class="dl-note">Tableau Excel : '+escHtml(att.filename||'')+'</div>';

@@ -80,6 +80,9 @@ h1.title{
   color:var(--paper-2);padding:9px 11px;border-radius:8px;cursor:pointer;
   opacity:.9;white-space:nowrap;
 }
+/* 2026-11-29 : 6 menus (ORGANISATIONS ajouté) → plus serrés pour rester sur une ligne */
+@media (min-width:861px) and (max-width:1440px){ .nav-trigger{padding:9px 6px;font-size:12px;gap:3px;} .site-nav{gap:0;} }
+@media (min-width:861px) and (max-width:1100px){ .nav-trigger{padding:8px 4px;font-size:11px;} .nav-trigger .nouveau{display:none;} }
 .nav-trigger .caret{font-size:9px;opacity:.7;transition:transform .15s ease;}
 .nav-trigger:hover{background:rgba(250,245,232,.08);opacity:1;}
 .nav-item.open .nav-trigger{background:rgba(250,245,232,.14);opacity:1;}
@@ -551,7 +554,7 @@ function construireNav(){
       { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), href: "NOS EDITIONS.html" },
     ]},
     { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), items: [
-      { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), href: "INFOS PROFS RELAIS.html" },
+      { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), href: "INFOS PROFS RELAIS.html?pays=" + PAYS },
     ]},
     { label: T("VIDÉOS","VIDEO'S","VIDEOS"), items: [
       { label: T("VIDÉOS","VIDEO'S","VIDEOS"), href: "VIDEOS.html" },
@@ -561,6 +564,13 @@ function construireNav(){
       { label: T("🤝 Parrainage : +10 € par collègue","🤝 Aanbrengen: +10 € per collega", "🤝 Empfehlung: +10 € pro Kollege"), href: lienParrainage() },
       { label: T("🏫 Visites de classes : +25 €","🏫 Klasbezoeken: +25 €", "🏫 Klassenbesuche: +25 €"), href: lienVisites() },
       { label: T("🛍️ Boutique : dépenser ma cagnotte","🛍️ Shop: mijn spaarpot gebruiken", "🛍️ Shop: meinen Spartopf nutzen"), href: lienBoutique() },
+    ]},
+    // 2026-11-29 (Marc) : menu ORGANISATIONS
+    { label: T("ORGANISATIONS","ORGANISATIES", "VERANSTALTUNGEN"), items: [
+      { label: "Educ-Jour", soon: T("À venir","Binnenkort", "Demnächst") },
+      { label: "Profs-Contacts", href: "noel-en-fete.html" },
+      { label: "Educ-Week-end", soon: T("À venir","Binnenkort", "Demnächst") },
+      { label: T("✈️ Voyages (Eductour)","✈️ Reizen (Eductour)", "✈️ Reisen (Eductour)"), href: "voyages.html" + (PAYS === 'FR' ? '?pays=FR' : '?lang=' + LANG) },
     ]},
     { label: "CONTACTS", items: [
       { label: "CONTACT", href: "CONTACTS.html" },
@@ -592,7 +602,7 @@ function renderNav(){
         a.innerHTML = esc(sub.label);
       } else {
         a.href = 'javascript:void(0)';
-        a.innerHTML = esc(sub.label) + '<span class="soon">' + T('Bientôt disponible','Binnenkort beschikbaar', 'Demnächst verfügbar') + '</span>';
+        a.innerHTML = esc(sub.label) + '<span class="soon">' + esc(sub.soon || T('Bientôt disponible','Binnenkort beschikbaar', 'Demnächst verfügbar')) + '</span>';
       }
       dropdown.appendChild(a);
     });
