@@ -152,6 +152,19 @@ function afficherVideoPage(lien){
   cadre.appendChild(fr); zone.textContent = ''; zone.appendChild(cadre); zone.classList.remove('hidden');
 }
 
+// 2026-11-29 (Marc) : pays (choix de départ) et langue — page en néerlandais pour les profs belges NL
+const PAYS_PR = (function(){ const q=(new URLSearchParams(location.search).get('pays')||'').toUpperCase(); if(['BE','LU','FR'].includes(q)) return q;
+  try{ const l=(localStorage.getItem('edu_pays')||'').toUpperCase(); return ['BE','LU','FR'].includes(l) ? l : ''; }catch(e){ return ''; } })();
+const NL_PR = PAYS_PR !== 'FR' && (function(){ const q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); if(q) return q === 'nl';
+  try{ return (localStorage.getItem('edu_lang')||'') === 'nl'; }catch(e){ return false; } })();
+(function(){
+  const back = document.querySelector('a.back'); if(back) back.href = 'ACCUEIL.html' + (PAYS_PR === 'FR' ? '?pays=FR' : '?lang=' + (NL_PR ? 'nl' : 'fr'));
+  if(!NL_PR) return;
+  document.documentElement.lang = 'nl'; document.title = 'Contactleerkrachten — Educpass';
+  if(back) back.textContent = '← Terug naar de startpagina';
+  document.getElementById('page-titre').textContent = 'Contactleerkrachten';
+  document.getElementById('page-texte').textContent = '⏳ Laden…';
+})();
 async function chargerContenu(){
   const elTexte = document.getElementById('page-texte');
   try{
@@ -159,6 +172,7 @@ async function chargerContenu(){
     if(!r.ok) throw new Error('Airtable '+r.status);
     const data = await r.json();
     const f = data.fields || {};
+    if(NL_PR){ ['Titre','Texte HTML','Titre bloc 2','Texte bloc 2 HTML','Libellé bouton','Fichier Excel'].forEach(k=>{ const v=f[k+' NL']; if(v && (!Array.isArray(v) || v.length)) f[k]=v; }); }
     if(f['Titre']) document.getElementById('page-titre').textContent = f['Titre'];
 
     const photo = f['Photo'] && f['Photo'][0];
@@ -180,7 +194,7 @@ async function chargerContenu(){
     masquerSiVide(elTexte);
 
     const t2 = rtNettoyer(f['Texte bloc 2 HTML'] || '');
-    if(t2 || f['Titre bloc 2']){
+    if((t2 || f['Titre bloc 2']) && PAYS_PR !== 'FR' && PAYS_PR !== 'LU'){ // 2026-11-29 : mode d'emploi du tableau Excel = profs belges seulement
       document.getElementById('bloc2-titre').textContent = f['Titre bloc 2'] || '';
       document.getElementById('bloc2-titre').classList.toggle('hidden', !f['Titre bloc 2']);
       document.getElementById('bloc2-texte').innerHTML = t2;
@@ -189,13 +203,12 @@ async function chargerContenu(){
 
     const att = f['Fichier Excel'] && f['Fichier Excel'][0];
     const dlRow = document.getElementById('dl-row');
-    const libelle = f['Libellé bouton'] || '📥 Télécharger le tableau Profs Relais';
+    const libelle = f['Libellé bouton'] || (NL_PR ? '📥 De tabel voor contactleerkrachten downloaden' : '📥 Télécharger le tableau Profs Relais');
     // 2026-09-30 : formulaire en ligne proposé à côté du tableau Excel
-    const btnEnLigne = '<a class="btn-dl btn-ligne" href="PROFS RELAIS EN LIGNE.html">✏️ Remplir le tableau en ligne</a>';
+    const btnEnLigne = '<a class="btn-dl btn-ligne" href="PROFS RELAIS EN LIGNE.html">'+(NL_PR?'✏️ Tabel online invullen':'✏️ Remplir le tableau en ligne')+'</a>';
     // 2026-11-29 (Marc) : selon le pays choisi au départ (« Je suis enseignant belge… ») :
     // Belgique (FR ou NL) → formulaire papier (Excel) seulement ; France / Luxembourg → formulaire en ligne seulement ; inconnu → les deux.
-    const paysPR = (function(){ const q=(new URLSearchParams(location.search).get('pays')||'').toUpperCase(); if(['BE','LU','FR'].includes(q)) return q;
-      try{ const l=(localStorage.getItem('edu_pays')||'').toUpperCase(); return ['BE','LU','FR'].includes(l) ? l : ''; }catch(e){ return ''; } })();
+    const paysPR = PAYS_PR;
     const btnPapier = (att && att.url) ? '<a class="btn-dl" href="'+escAttr(att.url)+'" download target="_blank" rel="noopener">'+escHtml(libelle)+'</a>' : '';
     if(paysPR === 'BE' && btnPapier){
       dlRow.innerHTML = '<div class="dl-btns">'+btnPapier+'</div><div class="dl-note">Tableau Excel : '+escHtml(att.filename||'')+'</div>';
@@ -204,12 +217,12 @@ async function chargerContenu(){
     } else if(att && att.url){
       dlRow.innerHTML = '<div class="dl-btns">'+btnEnLigne
         + '<a class="btn-dl" href="'+escAttr(att.url)+'" download target="_blank" rel="noopener">'+escHtml(libelle)+'</a></div>'
-        + '<div class="dl-note">Tableau Excel : '+escHtml(att.filename||'')+'</div>';
+        + '<div class="dl-note">'+(NL_PR?'Excel-tabel: ':'Tableau Excel : ')+escHtml(att.filename||'')+'</div>';
     } else {
       dlRow.innerHTML = '<div class="dl-btns">'+btnEnLigne+'</div>';
     }
   }catch(e){
-    elTexte.textContent = 'Contenu momentanément indisponible.';
+    elTexte.textContent = NL_PR ? 'Inhoud tijdelijk niet beschikbaar.' : 'Contenu momentanément indisponible.';
     elTexte.classList.remove('loading');
   }
 }
