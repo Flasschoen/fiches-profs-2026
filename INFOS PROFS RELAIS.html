@@ -211,7 +211,7 @@ async function chargerContenu(){
     const paysPR = PAYS_PR;
     const btnPapier = (att && att.url) ? '<a class="btn-dl" href="'+escAttr(att.url)+'" download target="_blank" rel="noopener">'+escHtml(libelle)+'</a>' : '';
     if(paysPR === 'BE' && btnPapier){
-      dlRow.innerHTML = '<div class="dl-btns">'+btnPapier+'</div><div class="dl-note">Tableau Excel : '+escHtml(att.filename||'')+'</div>';
+      dlRow.innerHTML = '<div class="dl-btns">'+btnPapier+'</div><div class="dl-note">'+(NL_PR?'Excel-tabel: ':'Tableau Excel : ')+escHtml(att.filename||'')+'</div>';
     } else if(paysPR === 'FR' || paysPR === 'LU' || !btnPapier){
       dlRow.innerHTML = '<div class="dl-btns">'+btnEnLigne+'</div>';
     } else if(att && att.url){
