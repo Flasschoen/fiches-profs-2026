@@ -423,7 +423,6 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
         </button>
         <div class="hero-dropdown" id="educpass-dropdown">
           <a href="QUI SOMMES NOUS.html">Qui sommes-nous ?</a>
-          <a href="javascript:void(0)">Passeport Educpass<span class="soon">Bientôt disponible</span></a>
         </div>
       </div>
       <div class="hero-action-wrap" id="avantages-wrap">
@@ -976,8 +975,7 @@ function remplirMenusHero(){
   // le pays choisi en premier
   pays.sort((a,b) => (a.p === PAYS ? -1 : b.p === PAYS ? 1 : 0));
   document.getElementById('educpass-dropdown').innerHTML =
-      lien('QUI SOMMES NOUS.html', T('Qui sommes-nous ?','Wie zijn we?', 'Wer sind wir?'))
-    + lien(null, T('Passeport Educpass','De Educpass-pas', 'Der Educpass-Pass'), { soon:T('Bientôt disponible','Binnenkort beschikbaar', 'Demnächst verfügbar') });
+      lien('QUI SOMMES NOUS.html', T('Qui sommes-nous ?','Wie zijn we?', 'Wer sind wir?'));   // 2026-11-30 (Marc) : « Passeport Educpass » retiré
   document.getElementById('avantages-dropdown').innerHTML =
       lien('AVANTAGES ENSEIGNANTS.html', T('Avantages partenaires','Voordelen van de partners', 'Vorteile der Partner'))   // 2026-11-13 (Marc)
     + lien('ESPACE VIP.html', T('Espace VIP','VIP-ruimte', 'VIP-Bereich'))

@@ -292,6 +292,18 @@ function paysDe(carte){
   return v || NON_CLASSE;
 }
 
+// 2026-11-30 (équipe) : province / région affichée avec le pays
+function provinceDe(carte){
+  const arr = carte.fields['Province (via Attraction)'];
+  return Array.isArray(arr) && arr.length ? String(arr[0]).trim() : '';
+}
+function lieuDe(carte){
+  const p = paysDe(carte);
+  const pr = provinceDe(carte);
+  const pt = p===NON_CLASSE ? 'Pays non renseigné' : (p.charAt(0)+p.slice(1).toLowerCase());
+  return pr ? (p===NON_CLASSE ? pr : pr + ' · ' + pt) : pt;
+}
+
 function toEmbedUrl(url){
   if(!url) return null;
   try{
@@ -395,7 +407,7 @@ function rendreGalerie(){
     return `<button type="button" class="gal-card" data-id="${escAttr(c.id)}">`
       + `<div class="logo-wrap">${logoHtml}</div>`
       + `<div class="gal-card-nom">${escHtml(nom)}</div>`
-      + `<div class="gal-card-pays">${escHtml(pays==='NON CLASSÉ' ? 'Pays non renseigné' : (pays.charAt(0)+pays.slice(1).toLowerCase()))}</div>`
+      + `<div class="gal-card-pays">${escHtml(lieuDe(c))}</div>`
       + `</button>`;
   }).join('');
 
@@ -434,7 +446,7 @@ function ouvrirFiche(id){
     ? `<img src="${escAttr(logo.url)}" alt="${escAttr(nom)}">`
     : '';
   document.getElementById('modal-nom').textContent = nom;
-  document.getElementById('modal-pays').textContent = pays==='NON CLASSÉ' ? 'Pays non renseigné' : (pays.charAt(0)+pays.slice(1).toLowerCase());
+  document.getElementById('modal-pays').textContent = lieuDe(c);
 
   const secAv = document.getElementById('modal-sec-avantage');
   if(avantage){ secAv.style.display=''; document.getElementById('modal-avantage').textContent = avantage; }
