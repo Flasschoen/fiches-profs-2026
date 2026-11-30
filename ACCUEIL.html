@@ -321,7 +321,31 @@ h1.title{
 /* 2026-11-13 (réunion d'équipe) : fenêtre « Qui êtes-vous ? » à l'arrivée sur le site */
 #choix-pays{position:fixed;inset:0;z-index:10000;background:rgba(8,40,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;}
 #choix-pays[hidden]{display:none;}
-#choix-pays .cp-boite{background:#fff4c2;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.4);max-width:520px;width:100%;padding:22px 20px 18px;text-align:center;max-height:calc(100vh - 32px);overflow:auto;}
+/* 2026-11-30 (Marc) — validé sur ACCUEIL-TEST : étoile CRÈME encore plus grande, texte Bienvenue plus grand (cadre VERT FONCÉ, lettres crème) DANS l'étoile, logo Educpass dessous ;
+   1) étoile 4 s, 2) cadre, 3) logo, 4) langues. Sur ordinateur : langues sur 2 colonnes pour garder une grande étoile. */
+#choix-pays{padding:8px;}
+#choix-pays .cp-boite{--S:820px;position:relative;max-width:max(760px,var(--S));width:100%;text-align:center;max-height:calc(100vh - 16px);overflow:auto;overflow-x:hidden;}
+#choix-pays .cp-zone-etoile{position:relative;height:calc(var(--S)*.94);width:var(--S);margin:0 calc((100% - var(--S))/2) calc(var(--S)*-.22);}
+#choix-pays .cp-etoile{position:absolute;left:0;top:0;width:var(--S);height:var(--S);fill:#fff4c2;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4));animation:cpEtoile 4s cubic-bezier(.25,.7,.3,1) both;}
+#choix-pays .cp-entete{position:absolute;z-index:1;left:0;right:0;margin:0 auto;top:calc(var(--S)*.384);width:calc(var(--S)*.6);box-sizing:border-box;background:#0f4a2a;border-radius:calc(var(--S)*.014);padding:calc(var(--S)*.008) 4px;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:cpApparait .6s ease-out 4s both;}
+#choix-pays .cp-entete .cp-ligne{font:800 calc(var(--S)*.0272) 'Work Sans',Arial,sans-serif;color:#fff4c2;margin:0;line-height:1.28;white-space:nowrap;}
+#choix-pays .cp-logo{position:absolute;z-index:1;left:0;right:0;margin:0 auto;top:calc(var(--S)*.53);width:calc(var(--S)*.28);box-sizing:border-box;background:#faf5e8;border-radius:8px;padding:calc(var(--S)*.009) calc(var(--S)*.014);box-shadow:0 3px 10px rgba(0,0,0,.25);animation:cpApparait .6s ease-out 4.6s both;}
+#choix-pays .cp-logo img{display:block;width:100%;height:auto;}
+#choix-pays .cp-choix{position:relative;z-index:2;max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:12px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:cpApparait .6s ease-out 5.2s both;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;}
+#choix-pays .cp-choix .cp-btn{margin:5px 0;}
+#choix-pays .cp-choix .cp-btn:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);}
+@keyframes cpEtoile{0%{opacity:0;transform:scale(.05) rotate(-360deg)}15%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes cpApparait{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
+#choix-pays.cp-vite .cp-etoile,#choix-pays.cp-vite .cp-entete,#choix-pays.cp-vite .cp-logo,#choix-pays.cp-vite .cp-choix{animation:none}
+@media (prefers-reduced-motion:reduce){#choix-pays .cp-etoile,#choix-pays .cp-entete,#choix-pays .cp-logo,#choix-pays .cp-choix{animation:none}}
+@media (max-height:1000px){#choix-pays .cp-boite{--S:700px}}
+@media (max-height:820px){#choix-pays .cp-boite{--S:620px}}
+@media (max-height:700px){#choix-pays .cp-boite{--S:560px}}
+/* GSM : une seule colonne de langues, boutons compacts */
+@media (max-width:640px){#choix-pays{padding:0}#choix-pays .cp-boite{--S:540px;max-height:100vh}#choix-pays .cp-zone-etoile{margin-bottom:calc(var(--S)*-.3)}
+  #choix-pays .cp-choix .cp-btn:last-child{width:100%}#choix-pays .cp-choix{display:block;border-radius:16px 16px 0 0;padding:8px 12px 10px}#choix-pays .cp-choix .cp-btn{padding:7px 10px;margin:5px 0;font-size:14px;gap:10px}#choix-pays .cp-btn small{font-size:11px}#choix-pays .cp-btn .drapeau{width:26px;height:17px}}
+@media (max-width:640px) and (max-height:700px){#choix-pays .cp-boite{--S:500px}}
+@media (max-width:640px) and (max-height:600px){#choix-pays .cp-boite{--S:420px}}
 #choix-pays .cp-titre{font:800 22px 'Work Sans',Arial,sans-serif;color:var(--teal-dark,#0b4f4f);margin:2px 0 4px;}
 #choix-pays .cp-sous{font:500 13.5px 'Work Sans',Arial,sans-serif;color:#556;margin:0 0 14px;}
 #choix-pays .cp-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:2px solid #d8d2bf;border-radius:11px;background:#fff;cursor:pointer;font:600 15.5px 'Work Sans',Arial,sans-serif;color:#1d2a2a;transition:border-color .15s,background .15s,transform .1s;}
@@ -341,13 +365,22 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
 <!-- 2026-11-13 (réunion d'équipe) : choix obligatoire du profil à chaque visite (1 fois par session) -->
 <div id="choix-pays" role="dialog" aria-modal="true" aria-labelledby="cp-titre" hidden>
   <div class="cp-boite">
-    <div class="cp-titre" id="cp-titre">Bienvenue chez Educpass, qui êtes-vous ?</div>
-    <p class="cp-sous">Welkom bij Educpass, wie bent u? · Willkommen bei Educpass, wer sind Sie?</p>
+    <div class="cp-zone-etoile">
+      <svg class="cp-etoile" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+      <div class="cp-entete" id="cp-titre">
+        <div class="cp-ligne" lang="fr">Bienvenue chez Educpass, qui êtes-vous ?</div>
+        <div class="cp-ligne" lang="nl">Welkom bij Educpass, wie bent u?</div>
+        <div class="cp-ligne" lang="de">Willkommen bei Educpass, wer sind Sie?</div>
+      </div>
+      <div class="cp-logo"><img alt="Educpass"></div>
+    </div>
+    <div class="cp-choix">
     <button type="button" class="cp-btn" data-choix="BE-fr"><span class="drapeau be"></span><span>Je suis enseignant ou éducateur belge<small>Belgique · français</small></span></button>
     <button type="button" class="cp-btn" data-choix="BE-nl"><span class="drapeau be"></span><span>Ik ben een Belgische leraar of opvoeder<small>België · Nederlands</small></span></button>
     <button type="button" class="cp-btn" data-choix="FR-fr"><span class="drapeau fr"></span><span>Je suis enseignant français<small>France</small></span></button>
     <button type="button" class="cp-btn" data-choix="LU-fr"><span class="drapeau lu"></span><span>Je suis enseignant luxembourgeois<small>Luxembourg</small></span></button>
     <button type="button" class="cp-btn" data-choix="BE-de"><span class="drapeau be"></span><span>Ich bin ein deutschsprachiger Lehrer aus Belgien<small>Belgien · Deutsch</small></span></button>
+    </div>
   </div>
 </div>
 <div class="firework-bg" aria-hidden="true">
@@ -1026,7 +1059,10 @@ document.addEventListener('DOMContentLoaded', function(){
 function ouvrirChoixPays(){
   const m = document.getElementById('choix-pays'); if(!m) return;
   m.hidden = false; document.body.classList.add('cp-ouvert');
-  const b = m.querySelector('.cp-btn'); if(b) setTimeout(() => b.focus(), 50);
+  const lg = m.querySelector('.cp-logo img'), hl = document.getElementById('header-logo'); if(lg && hl) lg.src = hl.src;   // même logo que l'en-tête
+  const b = m.querySelector('.cp-btn'); if(b) setTimeout(() => b.focus({preventScroll:true}), 5900);
+  // un clic pendant l'animation la termine tout de suite
+  m.addEventListener('pointerdown', function vite(){ m.classList.add('cp-vite'); m.removeEventListener('pointerdown', vite); });
 }
 function choisirProfil(code){
   const [p, l] = code.split('-');
