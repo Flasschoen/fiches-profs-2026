@@ -322,17 +322,18 @@ h1.title{
 /* 2026-11-13 (réunion d'équipe) : fenêtre « Qui êtes-vous ? » à l'arrivée sur le site */
 #choix-pays{position:fixed;inset:0;z-index:10000;background:rgba(8,40,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;}
 #choix-pays[hidden]{display:none;}
-/* 2026-11-30 (Marc, TEST v2) : 1) grande étoile verte qui apparaît en 4 s, 2) cadre Bienvenue (crème, 3 langues) DANS l'étoile, 3) cadre des langues (blanc) */
+/* 2026-11-30 (Marc, TEST v3) : étoile CRÈME, cadre Bienvenue VERT FONCÉ lettres crème — 1) grande étoile qui apparaît en 4 s, 2) cadre Bienvenue (crème, 3 langues) DANS l'étoile, 3) cadre des langues (blanc) */
 #choix-pays .cp-boite{position:relative;max-width:540px;width:100%;text-align:center;max-height:calc(100vh - 32px);overflow:auto;overflow-x:hidden;}
 #choix-pays .cp-zone-etoile{position:relative;height:430px;display:flex;align-items:center;justify-content:center;margin-bottom:-70px;}
-#choix-pays .cp-etoile{position:absolute;left:50%;top:50%;width:470px;height:470px;margin:-245px 0 0 -235px;fill:#0f4a2a;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4));animation:cpEtoile 4s cubic-bezier(.25,.7,.3,1) both;}
-#choix-pays .cp-entete{position:relative;z-index:1;width:300px;background:#fff4c2;border-radius:16px;padding:16px 14px;box-shadow:0 6px 18px rgba(0,0,0,.3);margin-top:14px;animation:cpApparait .6s ease-out 4s both;}
-#choix-pays .cp-entete .cp-ligne{font:800 16px 'Work Sans',Arial,sans-serif;color:var(--teal-dark,#0b4f4f);margin:4px 0;line-height:1.3;}
+#choix-pays .cp-etoile{position:absolute;left:50%;top:50%;width:470px;height:470px;margin:-245px 0 0 -235px;fill:#fff4c2;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4));animation:cpEtoile 4s cubic-bezier(.25,.7,.3,1) both;}
+#choix-pays .cp-entete{position:relative;z-index:1;width:300px;background:#0f4a2a;border-radius:16px;padding:16px 14px;box-shadow:0 6px 18px rgba(0,0,0,.3);margin-top:14px;animation:cpApparait .6s ease-out 4s both;}
+#choix-pays .cp-entete .cp-ligne{font:800 16px 'Work Sans',Arial,sans-serif;color:#fff4c2;margin:4px 0;line-height:1.3;}
 #choix-pays .cp-choix{position:relative;z-index:2;background:#fff;border-radius:16px;padding:12px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:cpApparait .6s ease-out 4.6s both;}
 @keyframes cpEtoile{0%{opacity:0;transform:scale(.05) rotate(-360deg)}15%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
 @keyframes cpApparait{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
 #choix-pays.cp-vite .cp-etoile,#choix-pays.cp-vite .cp-entete,#choix-pays.cp-vite .cp-choix{animation:none}
 @media (prefers-reduced-motion:reduce){#choix-pays .cp-etoile,#choix-pays .cp-entete,#choix-pays .cp-choix{animation:none}}
+@media (max-height:900px) and (min-width:481px){#choix-pays .cp-zone-etoile{height:330px;margin-bottom:-60px}#choix-pays .cp-etoile{width:360px;height:360px;margin:-188px 0 0 -180px}#choix-pays .cp-entete{width:250px;padding:10px 10px;margin-top:10px}#choix-pays .cp-entete .cp-ligne{font-size:14px;margin:2px 0}#choix-pays .cp-btn{padding:9px 14px;margin:6px 0}}
 @media (max-width:480px){#choix-pays .cp-zone-etoile{height:330px;margin-bottom:-55px}#choix-pays .cp-etoile{width:350px;height:350px;margin:-183px 0 0 -175px}#choix-pays .cp-entete{width:220px;padding:10px 8px;margin-top:10px}#choix-pays .cp-entete .cp-ligne{font-size:13px}}
 #choix-pays .cp-titre{font:800 22px 'Work Sans',Arial,sans-serif;color:var(--teal-dark,#0b4f4f);margin:2px 0 4px;}
 #choix-pays .cp-sous{font:500 13.5px 'Work Sans',Arial,sans-serif;color:#556;margin:0 0 14px;}
