@@ -227,5 +227,6 @@ chargerCarte();
 </script>
 
 <script>/* 2026-11-08 : liens Boutique / Parrainer du menu membre, avec le n° de membre de la session */(function(){try{var s=JSON.parse(localStorage.getItem('educpass_session')||'null');var m=s&&s.prof&&s.prof.membre;var l='fr';try{l=localStorage.getItem('edu_lang')==='nl'?'nl':'fr';}catch(e){}var b=document.getElementById('lien-boutique'),p=document.getElementById('lien-parrainer');if(b)b.href='boutique.html?lang='+l+(m?'&m='+encodeURIComponent(m):'');if(p)p.href='parrainage.html?lang='+l+(m?'&moi='+encodeURIComponent(m):'')+'#bloc-membre';}catch(e){}})();</script>
+<!-- 2026-12-01 : Cloudflare Web Analytics (statistiques de visite, sans cookie) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc7c9f26feb3483aa18c7b670f5e3a7f"}'></script>
 </body>
 </html>
