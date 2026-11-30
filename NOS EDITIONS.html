@@ -37,6 +37,9 @@ h1{font-family:'Fraunces',serif;font-weight:700;font-size:32px;color:var(--teal-
 .bt-dl{background:var(--gold);color:var(--teal-dark);}
 .bt:hover{filter:brightness(1.08);}
 .pas-pdf{font-size:13.5px;color:var(--off);font-style:italic;}
+/* 2026-11-30 (Marc) : filet blanc autour de la couverture du News n°6 (fond beige proche de la page) */
+.edition.filet .couverture{box-shadow:inset 0 0 0 3px #fff;}
+.edition.filet .couverture img{padding:3px;box-sizing:border-box;}
 @media (max-width:600px){ .wrap{padding:24px 16px 40px;} h1{font-size:26px;} .grille{grid-template-columns:1fr;} }
 </style>
 </head>
@@ -128,7 +131,8 @@ function afficherEditions(records){
       ? '<a class="bt bt-lire" href="'+escAttr(pdf.url)+'" target="_blank" rel="noopener">📖 Lire</a>'
         + '<button class="bt bt-dl" type="button" data-url="'+escAttr(pdf.url)+'" data-nom="'+escAttr(nomFichier(f['Titre']))+'">⬇️ Télécharger</button>'
       : '<span class="pas-pdf">PDF bientôt disponible</span>';
-    return '<div class="edition">'
+    const filet = /n°\s*6(?!\d)/i.test(f['Titre']||'');   // 2026-11-30 (Marc) : filet blanc pour le News n°6
+    return '<div class="edition' + (filet ? ' filet' : '') + '">'
       + '<div class="couverture">'+visuel+'</div>'
       + '<div class="corps"><h2>'+escHtml(f['Titre'])+'</h2>'
       + (f['Description'] ? '<div class="desc">'+escHtml(f['Description'])+'</div>' : '<div class="desc"></div>')
