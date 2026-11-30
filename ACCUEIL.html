@@ -418,10 +418,10 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
     </div>
     <div class="hero-actions">
       <div class="hero-action-wrap" id="educpass-wrap">
-        <button type="button" class="hero-action-btn btn-educpass" onclick="toggleHeroDropdown('educpass-dropdown', event)">
+        <button type="button" class="hero-action-btn btn-educpass" onclick="location.href='QUI SOMMES NOUS.html'"><!-- 2026-11-30 (Marc) : lien direct, plus de menu déroulant -->
           <span class="hab-icon">🎓</span><span class="hab-label" id="lbl-educpass">Qui sommes-nous ?</span>
         </button>
-        <div class="hero-dropdown" id="educpass-dropdown">
+        <div class="hero-dropdown" id="educpass-dropdown" hidden>
           <a href="QUI SOMMES NOUS.html">Qui sommes-nous ?</a>
         </div>
       </div>
