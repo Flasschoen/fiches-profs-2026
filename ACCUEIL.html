@@ -269,6 +269,11 @@ h1.title{
 .carousel-slide.active{opacity:1;pointer-events:auto;}
 .carousel-slide a, .carousel-slide .cs-inner{display:block;width:100%;height:100%;}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+/* 2026-12-02 (Marc) : bannière aux proportions différentes du cadre (ex. Plopsa) = affichée entière, réduite,
+   sur un fond flou tiré de la même image (au lieu d'être coupée sur les côtés) */
+.carousel-slide.ajuste > a,.carousel-slide.ajuste > .cs-inner{position:relative;overflow:hidden;}
+.carousel-slide.ajuste > a::before,.carousel-slide.ajuste > .cs-inner::before{content:'';position:absolute;inset:-24px;background:var(--fond) center/cover no-repeat;filter:blur(18px) brightness(.85);}
+.carousel-slide.ajuste img{position:relative;object-fit:contain;}
 .carousel-empty{
   display:flex;align-items:center;justify-content:center;height:100%;
   color:var(--off);font-size:13.5px;text-align:center;padding:20px;
@@ -797,7 +802,7 @@ function renderCarousel(){
     const slide = document.createElement('div');
     slide.className = 'carousel-slide' + (i===0 ? ' active' : '');
     slide.dataset.index = i;
-    const img = '<img src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'">';
+    const img = '<img src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'" onload="ajusterBanniere(this)">';
     slide.innerHTML = s.url
       ? '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+img+'</a>'
       : '<div class="cs-inner">'+img+'</div>';
@@ -816,6 +821,16 @@ function renderCarousel(){
 
   startRotation();
 }
+
+// 2026-12-02 (Marc) : si l'image n'a pas les proportions du cadre (écart > 6 %), on l'affiche entière (voir CSS .ajuste)
+function ajusterBanniere(img){
+  const slide = img.closest('.carousel-slide'); if(!slide || !img.naturalWidth || !img.naturalHeight) return;
+  const w = slide.clientWidth, h = slide.clientHeight; if(!w || !h) return;
+  const ecart = Math.abs((img.naturalWidth / img.naturalHeight) / (w / h) - 1);
+  slide.classList.toggle('ajuste', ecart > 0.06);
+  if(ecart > 0.06) slide.style.setProperty('--fond', 'url("' + String(img.currentSrc || img.src).replace(/"/g, '%22') + '")');
+}
+window.addEventListener('resize', () => document.querySelectorAll('.carousel-slide img').forEach(ajusterBanniere));
 
 function goToSlide(i){
   if(!slides.length) return;
