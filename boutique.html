@@ -97,7 +97,8 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
 /* 2026-12-02 (Marc) : photo + vidéo de la page, gérées au back-office CAGNOTTE */
 .cg-media{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;margin-top:6px;}
 .cg-media[hidden]{display:none;}
-.cg-media img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:12px;}
+.cg-media .cg-grande{display:block;width:auto;height:auto;max-width:100%;max-height:380px;margin:0 auto;object-fit:contain;border-radius:12px;}
+.cg-pave-img{display:block;max-width:140px;max-height:110px;width:auto;height:auto;margin:0 auto 8px;object-fit:contain;border-radius:10px;}
 .cg-media .cg-video{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;}
 .cg-media .cg-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 </style>
@@ -436,7 +437,12 @@ function cgPlacer(el, valeur, nl){
     + encodeURIComponent("{Nom}='cagnotte:boutique:media'")).then(r => r.ok ? r.json() : null).then(d => {
     const f = (d && d.records && d.records[0] && d.records[0].fields) || null; if(!f) return;
     const ph = (f['Photo'] || [])[0], v = vid(f['Vidéo']); let h = '';
-    if(ph && ph.url) h += '<img src="' + esc((ph.thumbnails && ph.thumbnails.full && ph.thumbnails.full.url) || ph.url) + '" alt="">';
+    // 2026-12-02 (Marc) : la photo va dans le pavé de droite (ex. le cadeau à côté des 30 €)
+    const pave = document.querySelector('.hero .prix');
+    if(ph && ph.url && pave){ const im = document.createElement('img'); im.className = 'cg-pave-img'; im.alt = '';
+      im.src = (ph.thumbnails && ph.thumbnails.large && ph.thumbnails.large.url) || ph.url; pave.insertBefore(im, pave.firstChild); }
+    const gp = (f['Logo'] || [])[0];   // 2026-12-02 (Marc) : grande photo sous le titre (2e photo)
+    if(gp && gp.url) h += '<img class="cg-grande" src="' + esc((gp.thumbnails && gp.thumbnails.full && gp.thumbnails.full.url) || gp.url) + '" alt="">';
     if(v) h += '<div class="cg-video"><iframe src="' + esc(v) + '" title="Vidéo de présentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
     const z = document.getElementById('cg-media'); if(h && z){ z.innerHTML = h; z.hidden = false; }
   }).catch(() => {});
