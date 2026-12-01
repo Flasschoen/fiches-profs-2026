@@ -611,10 +611,10 @@ function buildSlideList(records, emplacement){
 let NAV_GROUPS = [];
 function construireNav(){
   NAV_GROUPS = [
-    { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), items: [
+    { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), direct: true, items: [
       { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), href: "NOS EDITIONS.html" },
     ]},
-    { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), items: [
+    { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), direct: true, items: [
       { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), href: "INFOS PROFS RELAIS.html?pays=" + PAYS + "&lang=" + LANG },
     ]},
     // 2026-11-30 (Marc) : menu VIDÉOS retiré
@@ -631,7 +631,7 @@ function construireNav(){
       { label: "Educ-Week-end", soon: T("À venir","Binnenkort", "Demnächst") },
       { label: T("✈️ Voyages (Eductour)","✈️ Reizen (Eductour)", "✈️ Reisen (Eductour)"), href: "voyages.html" + (PAYS === 'FR' ? '?pays=FR' : '?lang=' + LANG) },
     ]},
-    { label: "CONTACTS", items: [
+    { label: "CONTACTS", direct: true, items: [
       { label: "CONTACT", href: "CONTACTS.html" },
     ]},
   ];
@@ -648,9 +648,14 @@ function renderNav(){
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'nav-trigger';
-    trigger.innerHTML = esc(group.label) + (group.nouveau ? '<span class="nouveau">' + T('NOUVEAU','NIEUW', 'NEU') + '</span>' : '') + ' <span class="caret">▾</span>';
-    trigger.onclick = (e) => { e.stopPropagation(); toggleNavItem(i); };
+    // 2026-12-02 (Marc) : onglets à une seule page (direct:true) = lien direct, sans menu déroulant (comme Qui sommes-nous)
+    const lienDirect = group.direct && group.items.length === 1 && group.items[0].href;
+    trigger.innerHTML = esc(group.label) + (group.nouveau ? '<span class="nouveau">' + T('NOUVEAU','NIEUW', 'NEU') + '</span>' : '') + (lienDirect ? '' : ' <span class="caret">▾</span>');
+    trigger.onclick = lienDirect
+      ? (e) => { e.stopPropagation(); location.href = group.items[0].href; }
+      : (e) => { e.stopPropagation(); toggleNavItem(i); };
     item.appendChild(trigger);
+    if (lienDirect) { nav.appendChild(item); return; }
 
     const dropdown = document.createElement('div');
     dropdown.className = 'nav-dropdown';
