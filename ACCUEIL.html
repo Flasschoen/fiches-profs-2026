@@ -249,6 +249,17 @@ h1.title{
   transition:transform .12s ease,filter .12s ease;
 }
 .sponsor-block .sponsor-action-btn:hover{filter:brightness(1.06);transform:translateY(-1px);}
+/* 2026-12-02 (Marc) : vidéo de promotion — clic sur l'image du bloc = la vidéo s'ouvre en grand */
+.sponsor-block{position:relative;}
+.sponsor-block .sponsor-logo.avec-video{cursor:pointer;transition:transform .15s ease;}
+.sponsor-block .sponsor-logo.avec-video:hover{transform:scale(1.03);}
+.sponsor-play{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:none;background:rgba(200,30,40,.92);color:#fff;font-size:18px;line-height:46px;text-align:center;padding:0 0 0 4px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);}
+.sponsor-play[hidden]{display:none;}
+.promo-video{position:fixed;inset:0;z-index:3000;background:rgba(10,20,20,.82);display:flex;align-items:center;justify-content:center;padding:20px;}
+.promo-video[hidden]{display:none;}
+.promo-video .pv-cadre{position:relative;width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.promo-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.promo-video .pv-fermer{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#0f3d3e;font-size:20px;font-weight:800;cursor:pointer;}
 .carousel{
   position:relative;
   border-radius:14px;
@@ -524,6 +535,7 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
     <div class="sponsor-block" id="sponsor-block">
       <div class="sponsor-titre" id="sponsor-titre" hidden></div>
       <img src="assets/logo-credit-mutuel.png" alt="Sponsor" class="sponsor-logo" id="sponsor-logo-img">
+      <button type="button" class="sponsor-play" id="sponsor-play" aria-label="Voir la vidéo de promotion" hidden>▶</button>
       <button type="button" class="sponsor-action-btn" id="sponsor-action-btn">Action</button>
     </div>
   </div>
@@ -910,10 +922,11 @@ function alignerSponsor(){
   if(!bloc || !car) return;
   const col = car.parentElement;
   const cote = bloc.getBoundingClientRect().left > col.getBoundingClientRect().right - 1;
-  if(!cote){ bloc.classList.remove('aligne'); bloc.style.height=''; bloc.style.marginTop=''; return; }
+  if(!cote){ bloc.classList.remove('aligne'); bloc.style.height=''; bloc.style.marginTop=''; if(typeof placerPlay === 'function') placerPlay(); return; }
   bloc.classList.add('aligne');
   bloc.style.marginTop = Math.round(car.getBoundingClientRect().top - col.getBoundingClientRect().top) + 'px';
   bloc.style.height = car.offsetHeight + 'px';
+  if(typeof placerPlay === 'function') placerPlay();
 }
 window.addEventListener('resize', alignerSponsor);
 window.addEventListener('load', alignerSponsor);
@@ -922,17 +935,51 @@ if(window.ResizeObserver){
   document.addEventListener('DOMContentLoaded', ()=>{ const c=document.getElementById('carousel'); if(c){ _roSponsor.observe(c); _roSponsor.observe(c.parentElement); } alignerSponsor(); });
 }
 let _sponsorDemande = 0;
-function afficherSponsor(logo, texte, lien, titre){
+// 2026-12-02 (Marc) : vidéo de promotion du bloc sponsor (champ « Vidéo » de la fiche, back-office ACCUEIL)
+function promoEmbed(url){
+  try{ const u = new URL(String(url||'').trim()); const h = u.hostname.replace(/^www\.|^m\./,''); let id = '';
+    if(h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+    else if(/youtube(-nocookie)?\.com$/.test(h)){ id = u.searchParams.get('v') || ''; const m = u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/); if(!id && m) id = m[2]; }
+    if(id && /^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    if(/vimeo\.com$/.test(h)){ const m = u.pathname.match(/(\d{5,})/); if(m) return 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1'; } }catch(e){}
+  return '';
+}
+let _promoSrc = '';
+function placerPlay(){
+  const b = document.getElementById('sponsor-play'), img = document.getElementById('sponsor-logo-img'), bloc = document.getElementById('sponsor-block');
+  if(!b || b.hidden || !img || !bloc) return;
+  const ri = img.getBoundingClientRect(), rb = bloc.getBoundingClientRect();
+  b.style.left = Math.round(ri.left - rb.left + ri.width / 2) + 'px'; b.style.top = Math.round(ri.top - rb.top + ri.height / 2) + 'px';
+}
+function ouvrirPromo(){
+  if(!_promoSrc) return;
+  let m = document.getElementById('promo-video');
+  if(!m){ m = document.createElement('div'); m.id = 'promo-video'; m.className = 'promo-video'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Vidéo de promotion');
+    m.innerHTML = '<button type="button" class="pv-fermer" aria-label="Fermer">✖</button><div class="pv-cadre"></div>';
+    m.addEventListener('click', e => { if(e.target === m || e.target.closest('.pv-fermer')) fermerPromo(); });
+    document.body.appendChild(m); }
+  m.querySelector('.pv-cadre').innerHTML = '<iframe src="' + esc(_promoSrc) + '" title="Vidéo de promotion" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  m.hidden = false; m.querySelector('.pv-fermer').focus();
+}
+function fermerPromo(){ const m = document.getElementById('promo-video'); if(!m) return; m.hidden = true; m.querySelector('.pv-cadre').innerHTML = ''; }
+document.addEventListener('keydown', e => { if(e.key === 'Escape') fermerPromo(); });
+window.addEventListener('resize', placerPlay);
+function afficherSponsor(logo, texte, lien, titre, video){
   const tt = document.getElementById('sponsor-titre');
   if(tt){ tt.textContent = titre || ''; tt.hidden = !titre; }
   const img = document.getElementById('sponsor-logo-img');
   const btn = document.getElementById('sponsor-action-btn');
   const visible = !!logo;
   if(img){ if(logo) img.src = logo; img.alt = texte || 'Sponsor'; }
+  _promoSrc = promoEmbed(video);
+  const play = document.getElementById('sponsor-play');
+  if(img){ img.classList.toggle('avec-video', !!_promoSrc); img.onclick = _promoSrc ? ouvrirPromo : null; img.title = _promoSrc ? 'Voir la vidéo' : '';
+    img.onload = () => { alignerSponsor(); placerPlay(); }; }
+  if(play){ play.hidden = !_promoSrc; play.onclick = ouvrirPromo; }
   if(btn){ btn.textContent = texte || 'Action'; btn.onclick = lien ? () => window.open(lien, '_blank', 'noopener') : null; }
   document.getElementById('sponsor-block').classList.toggle('masque', !visible);
   document.getElementById('hero-3col').classList.toggle('sans-sponsor', !visible);
-  if(visible) setTimeout(alignerSponsor, 0);
+  if(visible) setTimeout(() => { alignerSponsor(); placerPlay(); }, 0);
 }
 async function chargerSponsor(){
   const n = ++_sponsorDemande;                       // ignore une réponse arrivée après un changement de pays
@@ -950,7 +997,7 @@ async function chargerSponsor(){
     if(f['Lien bouton']) lien = f['Lien bouton'];
     if(f['Titre']) titre = f['Titre'];
     if(!f['Actif']) logo = '';                       // case « Afficher ce bloc » décochée au back-office : bloc masqué
-    afficherSponsor(logo, texte, lien, titre);
+    afficherSponsor(logo, texte, lien, titre, f['Vidéo']);
   }catch(e){
     // Silencieux : les valeurs par défaut restent affichées.
   }
