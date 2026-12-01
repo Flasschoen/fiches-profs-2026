@@ -93,6 +93,13 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
 .fond{position:fixed;inset:0;background:rgba(10,43,44,.55);display:flex;align-items:safe center;overflow:auto;justify-content:center;padding:16px;z-index:50;}
 .boite{background:var(--paper);border-radius:16px;padding:24px 26px;max-width:520px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3);border-top:6px solid var(--gold);}
 .prix b{font-size:40px;}
+
+/* 2026-12-02 (Marc) : photo + vidéo de la page, gérées au back-office CAGNOTTE */
+.cg-media{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;margin-top:6px;}
+.cg-media[hidden]{display:none;}
+.cg-media img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:12px;}
+.cg-media .cg-video{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;}
+.cg-media .cg-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 </style>
 </head>
 <body>
@@ -107,6 +114,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
       <p data-cg="bonus" class="bonus" data-nl="🎁 Je spaarpot vult zich als je collega&#x27;s aanbrengt (+10&amp;nbsp;€ per aangebrachte collega) en met bezoeken met je klas (+25&amp;nbsp;€ per klasbezoek). Hij vervalt niet.">🎁 Votre cagnotte se remplit grâce au parrainage (+10&nbsp;€ par collègue parrainé) et aux visites avec votre classe (+25&nbsp;€ par visite de classe). Elle n'expire pas.</p>
     </div>
     <div class="prix"><small data-nl="Betaling">Paiement</small><b>💰</b><small data-nl="met je spaarpot&lt;br&gt;+ overschrijving indien nodig">avec votre cagnotte<br>+ virement si besoin</small></div>
+    <div class="cg-media" id="cg-media" hidden></div>
   </section>
 
   <nav class="raccourcis" aria-label="Raccourcis">
@@ -413,6 +421,24 @@ function cgPlacer(el, valeur, nl){
       const el = cle && document.querySelector('[data-cg="' + cle + '"]'); if(!el) return;
       const v = String(f[champ] || '').trim(); if(v && cgPlacer(el, v, nl)) n++; });
     if(n && typeof cgApres === 'function') cgApres();
+  }).catch(() => {});
+})();
+</script>
+<script>/* 2026-12-02 (Marc) : photo + vidéo (fiche « cagnotte:boutique:media »), affichées dans toutes les langues */
+(function(){
+  function vid(u){ try{ const x = new URL(String(u||'').trim()); const h = x.hostname.replace(/^www\.|^m\./,''); let id = '';
+    if(h === 'youtu.be') id = x.pathname.slice(1).split('/')[0];
+    else if(/youtube(-nocookie)?\.com$/.test(h)){ id = x.searchParams.get('v') || ''; const m = x.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/); if(!id && m) id = m[2]; }
+    if(id && /^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id;
+    if(/vimeo\.com$/.test(h)){ const m = x.pathname.match(/(\d{5,})/); if(m) return 'https://player.vimeo.com/video/' + m[1]; } }catch(e){} return null; }
+  const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  fetch('https://educpass-profs-proxy.marc-flasschoen.workers.dev/v0/appWCfo8WBkMGUuc2/tblvNiGHmWXwI4Htz?pageSize=1&filterByFormula='
+    + encodeURIComponent("{Nom}='cagnotte:boutique:media'")).then(r => r.ok ? r.json() : null).then(d => {
+    const f = (d && d.records && d.records[0] && d.records[0].fields) || null; if(!f) return;
+    const ph = (f['Photo'] || [])[0], v = vid(f['Vidéo']); let h = '';
+    if(ph && ph.url) h += '<img src="' + esc((ph.thumbnails && ph.thumbnails.full && ph.thumbnails.full.url) || ph.url) + '" alt="">';
+    if(v) h += '<div class="cg-video"><iframe src="' + esc(v) + '" title="Vidéo de présentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+    const z = document.getElementById('cg-media'); if(h && z){ z.innerHTML = h; z.hidden = false; }
   }).catch(() => {});
 })();
 </script>

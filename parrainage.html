@@ -73,6 +73,13 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
 @media (max-width:420px){ .raccourcis{grid-template-columns:1fr;} .topbar span{font-size:12.5px;} }
 
 @media (max-width:700px){ .hero{grid-template-columns:1fr;} .etapes{grid-template-columns:1fr;} .ligne{grid-template-columns:1fr;} h1{font-size:26px;} .card{padding:20px 18px;} .paie div{grid-template-columns:1fr;} }
+
+/* 2026-12-02 (Marc) : photo + vidéo de la page, gérées au back-office CAGNOTTE */
+.cg-media{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;margin-top:6px;}
+.cg-media[hidden]{display:none;}
+.cg-media img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:12px;}
+.cg-media .cg-video{position:relative;width:100%;max-width:720px;margin:0 auto;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;}
+.cg-media .cg-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 </style>
 </head>
 <body>
@@ -88,6 +95,7 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outl
       <p data-cg="bonus" class="bonus" data-nl="🎁 Schrijf je nu in: je betaalt het lidgeld 2027 en je geniet vanaf vandaag gratis van je pas, voor de rest van 2026.">🎁 Inscrivez-vous maintenant : vous payez la cotisation 2027 et vous profitez gratuitement de votre passeport dès aujourd'hui, pour le reste de 2026.</p>
     </div>
     <div class="prix"><s><span class="z-normal">45</span> €</s><b><span class="z-prix">30</span> €</b><small data-nl="voor een nieuw aangebracht lid">pour un nouveau membre parrainé</small></div>
+    <div class="cg-media" id="cg-media" hidden></div>
   </section>
 
   <nav class="raccourcis" aria-label="Raccourcis">
@@ -396,6 +404,24 @@ function cgPlacer(el, valeur, nl){
       const el = cle && document.querySelector('[data-cg="' + cle + '"]'); if(!el) return;
       const v = String(f[champ] || '').trim(); if(v && cgPlacer(el, v, nl)) n++; });
     if(n && typeof cgApres === 'function') cgApres();
+  }).catch(() => {});
+})();
+</script>
+<script>/* 2026-12-02 (Marc) : photo + vidéo (fiche « cagnotte:parrainage:media »), affichées dans toutes les langues */
+(function(){
+  function vid(u){ try{ const x = new URL(String(u||'').trim()); const h = x.hostname.replace(/^www\.|^m\./,''); let id = '';
+    if(h === 'youtu.be') id = x.pathname.slice(1).split('/')[0];
+    else if(/youtube(-nocookie)?\.com$/.test(h)){ id = x.searchParams.get('v') || ''; const m = x.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/); if(!id && m) id = m[2]; }
+    if(id && /^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id;
+    if(/vimeo\.com$/.test(h)){ const m = x.pathname.match(/(\d{5,})/); if(m) return 'https://player.vimeo.com/video/' + m[1]; } }catch(e){} return null; }
+  const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  fetch('https://educpass-profs-proxy.marc-flasschoen.workers.dev/v0/appWCfo8WBkMGUuc2/tblvNiGHmWXwI4Htz?pageSize=1&filterByFormula='
+    + encodeURIComponent("{Nom}='cagnotte:parrainage:media'")).then(r => r.ok ? r.json() : null).then(d => {
+    const f = (d && d.records && d.records[0] && d.records[0].fields) || null; if(!f) return;
+    const ph = (f['Photo'] || [])[0], v = vid(f['Vidéo']); let h = '';
+    if(ph && ph.url) h += '<img src="' + esc((ph.thumbnails && ph.thumbnails.full && ph.thumbnails.full.url) || ph.url) + '" alt="">';
+    if(v) h += '<div class="cg-video"><iframe src="' + esc(v) + '" title="Vidéo de présentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+    const z = document.getElementById('cg-media'); if(h && z){ z.innerHTML = h; z.hidden = false; }
   }).catch(() => {});
 })();
 </script>
