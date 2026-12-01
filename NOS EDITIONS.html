@@ -40,7 +40,13 @@ h1{font-family:'Fraunces',serif;font-weight:700;font-size:32px;color:var(--teal-
 /* 2026-11-30 (Marc) : filet blanc autour de la couverture du News n°6 (fond beige proche de la page) */
 .edition.filet .couverture{box-shadow:inset 0 0 0 3px #fff;}
 .edition.filet .couverture img{padding:3px;box-sizing:border-box;}
-@media (max-width:600px){ .wrap{padding:24px 16px 40px;} h1{font-size:26px;} .grille{grid-template-columns:1fr;} }
+/* 2026-12-02 (Marc) : 2 rubriques — BROCHURES ANNUELLES (cartes en paysage) puis NEWS-SCOLAIRES (portrait) */
+.rubrique{font-family:'Fraunces',serif;font-weight:700;font-size:23px;letter-spacing:.5px;color:var(--teal-dark);margin:34px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--gold);}
+.rubrique:first-child{margin-top:4px;}
+.grille.paysage{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));}
+.grille.paysage .couverture{aspect-ratio:297/210;}
+.grille.paysage .couverture img{object-fit:contain;object-position:center;}
+@media (max-width:600px){ .wrap{padding:24px 16px 40px;} h1{font-size:26px;} .grille,.grille.paysage{grid-template-columns:1fr;} .rubrique{font-size:20px;} }
 </style>
 </head>
 <body>
@@ -120,7 +126,7 @@ function afficherEditions(records){
     zone.innerHTML = '<div class="vide">' + (PAYS_ED === 'FR' ? 'Aucune édition disponible pour le moment.' : 'Les éditions pour la Belgique et le Luxembourg arrivent bientôt.') + '</div>';
     return;
   }
-  zone.innerHTML = '<div class="grille">' + actives.map(r => {
+  const carte = r => {
     const f = r.fields;
     const couv = urlCouverture(f);
     const pdf = pdfDe(f);
@@ -138,7 +144,13 @@ function afficherEditions(records){
       + (f['Description'] ? '<div class="desc">'+escHtml(f['Description'])+'</div>' : '<div class="desc"></div>')
       + '<div class="actions">'+actions+'</div></div>'
       + '</div>';
-  }).join('') + '</div>';
+  };
+  // 2026-12-02 (Marc) : titre commençant par « NEWS » = News-scolaires ; tout le reste = Brochures annuelles (en paysage)
+  const estNews = r => /^\s*NEWS/i.test(r.fields['Titre'] || '');
+  const brochures = actives.filter(r => !estNews(r)), news = actives.filter(estNews);
+  zone.innerHTML = ''
+    + (brochures.length ? '<h2 class="rubrique">BROCHURES ANNUELLES</h2><div class="grille paysage">' + brochures.map(carte).join('') + '</div>' : '')
+    + (news.length ? '<h2 class="rubrique">NEWS-SCOLAIRES</h2><div class="grille">' + news.map(carte).join('') + '</div>' : '');
 }
 
 // Téléchargement : on tente d'enregistrer le fichier directement ;
