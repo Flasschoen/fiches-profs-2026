@@ -57,6 +57,13 @@ ul{margin:0;padding-left:20px;} li{margin:5px 0;font-size:15px;}
 .galerie .ph:hover img{transform:scale(1.04);}
 .video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:0 auto 16px;max-width:640px;background:#000;}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+/* 2026-12-02 (Marc) : en-tête modifiable au back-office (photo + vidéo de présentation) */
+.hero-media{grid-column:1/-1;display:flex;flex-direction:column;gap:16px;}
+.hero-media .ph{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#ddd;}
+.hero-media .ph img{display:block;width:100%;max-height:420px;object-fit:cover;}
+.hero-media .video{margin:0 auto;width:100%;}
+.hero .tag:empty,.hero h1:empty{display:none;}
+.hero-media[hidden]{display:none;}
 .v-sec{border-top:1px solid var(--line);padding-top:14px;margin-top:14px;}
 .v-sec h3{font-family:'Fraunces',Georgia,serif;color:var(--navy);font-size:19px;margin:0 0 8px;}
 .v-txt{font-size:15.5px;color:var(--text);}
@@ -71,11 +78,12 @@ ul{margin:0;padding-left:20px;} li{margin:5px 0;font-size:15px;}
   <a class="retour" id="retour" href="ACCUEIL.html">← Retour à l'accueil</a>
   <section class="card hero">
     <div>
-      <span class="tag">Organisations Educpass</span>
-      <h1>Voyages Educpass</h1>
-      <p class="lead">Nos voyages pour les enseignants (Eductour)&nbsp;: découvrez le programme, la participation aux frais et comment vous inscrire.</p>
+      <span class="tag" id="vh-tag">Organisations Educpass</span>
+      <h1 id="vh-titre">Voyages Educpass</h1>
+      <p class="lead" id="vh-texte">Nos voyages pour les enseignants (Eductour)&nbsp;: découvrez le programme, la participation aux frais et comment vous inscrire.</p>
     </div>
-    <div class="prix"><b>✈️</b><small>Eductour</small></div>
+    <div class="prix" id="vh-pave"><b id="vh-icone">✈️</b><small id="vh-pave-txt">Eductour</small></div>
+    <div class="hero-media" id="vh-media" hidden></div>
   </section>
   <div id="voyages"><div class="card"><p class="lead">⏳ Chargement des voyages…</p></div></div>
 </div>
@@ -149,6 +157,24 @@ function vgFiche(f){
     + '<div class="actions"><a class="btn or" href="' + vgEsc(lien) + '"' + (/^https?:/i.test(lien) ? ' target="_blank" rel="noopener"' : '') + '>' + vgEsc(f['Texte bouton'] || '✉️ Je suis intéressé(e)') + '</a></div>'
     + '</section>';
 }
+// 2026-12-02 (Marc) : en-tête de la page lu dans la fiche « voyages-entete » (back-office VOYAGES) ; vide = texte d'origine conservé
+(async function(){
+  try{
+    const url = 'https://educpass-profs-proxy.marc-flasschoen.workers.dev/v0/appWCfo8WBkMGUuc2/tblvNiGHmWXwI4Htz?pageSize=1&filterByFormula='
+      + encodeURIComponent("{Nom}='voyages-entete'");
+    const r = await fetch(url); const d = r.ok ? await r.json() : null;
+    const f = (d && d.records && d.records[0] && d.records[0].fields) || null; if(!f) return;
+    const txt = (id, v) => { const e = document.getElementById(id); if(e && String(v||'').trim()) e.textContent = String(v).trim(); };
+    txt('vh-tag', f['Formule']); txt('vh-titre', f['Titre']); txt('vh-icone', f['Texte bouton']); txt('vh-pave-txt', f['Durée']);
+    if(!vgVide(f['Intro'])) document.getElementById('vh-texte').innerHTML = vgNettoyer(f['Intro']);
+    if(f['Titre']) document.title = String(f['Titre']).trim() + ' — Educpass';
+    const ph = (f['Photo'] || [])[0], vid = vgVideo(f['Vidéo']); const m = document.getElementById('vh-media'); let h = '';
+    if(ph && ph.url){ const s = (ph.thumbnails && ph.thumbnails.full && ph.thumbnails.full.url) || ph.url;
+      h += '<button type="button" class="ph" data-src="' + vgEsc(ph.url) + '"><img src="' + vgEsc(s) + '" alt=""></button>'; }
+    if(vid) h += '<div class="video"><iframe src="' + vgEsc(vid) + '" title="Vidéo de présentation" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>';
+    if(h){ m.innerHTML = h; m.hidden = false; }
+  }catch(e){ /* en-tête d'origine conservé */ }
+})();
 (async function(){
   const box = document.getElementById('voyages');
   try{
