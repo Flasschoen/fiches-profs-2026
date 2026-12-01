@@ -1096,7 +1096,11 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('choix-pays').addEventListener('keydown', e => { if(e.key === 'Escape') e.preventDefault(); });
   let deja = false; try{ deja = sessionStorage.getItem('edu_choix_fait') === '1'; }catch(e){}
   const parLien = new URLSearchParams(location.search).has('pays');
-  if(!deja && !parLien) ouvrirChoixPays();
+  // 2026-12-02 (Marc) : pas d'étoile en revenant d'une autre page du site (« Retour à l'accueil »),
+  // même si le visiteur était arrivé par un lien direct (?pays=…) ou dans un nouvel onglet
+  let interne = false; try{ interne = !!document.referrer && new URL(document.referrer).host === location.host; }catch(e){}
+  if(parLien || interne){ try{ sessionStorage.setItem('edu_choix_fait', '1'); }catch(e){} }
+  if(!deja && !parLien && !interne) ouvrirChoixPays();
 });
 
 function toggleMenu(){
