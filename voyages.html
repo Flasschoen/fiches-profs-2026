@@ -28,6 +28,7 @@ h2{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:22px;color:var
 .prix{background:var(--navy);color:#fff;border-radius:16px;padding:16px 22px;text-align:center;min-width:180px;}
 .prix b{display:block;font-family:'Fraunces',Georgia,serif;font-size:46px;line-height:1;color:#e6c878;margin:4px 0;}
 .prix small{font-size:13px;opacity:.9;}
+.prix b.logo img{display:block;max-width:150px;max-height:90px;margin:0 auto;object-fit:contain;}
 .etapes{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .etape{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;}
 .etape .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy-2);font-weight:800;margin-bottom:6px;}
@@ -166,6 +167,10 @@ function vgFiche(f){
     const f = (d && d.records && d.records[0] && d.records[0].fields) || null; if(!f) return;
     const txt = (id, v) => { const e = document.getElementById(id); if(e && String(v||'').trim()) e.textContent = String(v).trim(); };
     txt('vh-tag', f['Formule']); txt('vh-titre', f['Titre']); txt('vh-icone', f['Texte bouton']); txt('vh-pave-txt', f['Durée']);
+    const logo = (f['Logo'] || [])[0];   // 2026-12-02 (Marc) : logo à la place de l'emoji
+    if(logo && logo.url){ const ls = (logo.thumbnails && logo.thumbnails.large && logo.thumbnails.large.url) || logo.url;
+      const ic = document.getElementById('vh-icone'); ic.textContent = ''; ic.classList.add('logo');
+      const im = document.createElement('img'); im.src = ls; im.alt = ''; ic.appendChild(im); }
     if(!vgVide(f['Intro'])) document.getElementById('vh-texte').innerHTML = vgNettoyer(f['Intro']);
     if(f['Titre']) document.title = String(f['Titre']).trim() + ' — Educpass';
     const ph = (f['Photo'] || [])[0], vid = vgVideo(f['Vidéo']); const m = document.getElementById('vh-media'); let h = '';
