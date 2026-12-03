@@ -432,5 +432,23 @@ function cgPlacer(el, valeur, nl){
 })();
 </script>
 <!-- 2026-12-01 : Cloudflare Web Analytics (statistiques de visite, sans cookie) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc7c9f26feb3483aa18c7b670f5e3a7f"}'></script>
+<script>/* 2026-12-03 (demande de Marc) : un membre connecté (venu de son espace par « Parrainer » / « Boutique ») a un bouton
+   « ← Retour à mon espace » : il revient à sa carte sans se reconnecter (sa session reste enregistrée dans le navigateur).
+   Sur la page parrainage, son n° de membre est en plus rempli tout seul pour obtenir son lien. */
+(function(){try{
+  var s=null; try{ s=JSON.parse(localStorage.getItem('educpass_session')||'null'); }catch(e){}
+  if(!s){ var c=document.cookie.match(/(?:^|; )educpass_session=([^;]*)/); if(c){ try{ s=JSON.parse(decodeURIComponent(c[1])); }catch(e){} } }
+  if(!s || !s.token) return;
+  var nl=false; try{ nl = localStorage.getItem('edu_lang')==='nl'; }catch(e){}
+  var r=document.getElementById('retour');
+  if(r && !document.getElementById('retour-espace')){
+    var a=document.createElement('a'); a.className='retour'; a.id='retour-espace'; a.href='ma-carte.html'; a.style.marginRight='22px';
+    a.textContent = nl ? '← Terug naar mijn ruimte' : '← Retour à mon espace';
+    r.parentNode.insertBefore(a, r);
+  }
+  var num = s.prof && s.prof.membre, q = new URLSearchParams(location.search);
+  var mn=document.getElementById('m-num'), mb=document.getElementById('m-btn');
+  if(mn && mb && num && !mn.value && !q.get('p') && !q.get('moi')){ mn.value=String(num).replace(/\D/g,''); mb.click(); }
+}catch(e){}})();</script>
 </body>
 </html>
