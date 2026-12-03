@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><script>/* EDU-GARDE-SESSION (2026-10-01) */(function(){
+if(location.protocol!=='https:'||!window.fetch) return;
+var orig=window.fetch.bind(window), affiche=false;
+function bandeau(expiree){ if(affiche) return; affiche=true; var go=function(){
+  var b=document.createElement('div'); b.id='edu-garde-session';
+  b.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#c0392b;color:#fff;font:700 15px Calibri,Arial,sans-serif;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 3px 12px rgba(0,0,0,.35)');
+  b.innerHTML=(expiree?'🔒 Votre session a expiré : la dernière action n’a PAS été enregistrée. Rechargez la page (F5), reconnectez-vous avec le code reçu par mail, puis refaites-la.'
+                      :'📡 Connexion Internet interrompue : la dernière action n’a PAS été enregistrée. Vérifiez la connexion puis rechargez la page (F5).')
+    +'<button type="button" style="background:#fff;color:#c0392b;border:none;border-radius:6px;padding:6px 14px;font-weight:800;cursor:pointer">🔄 Recharger la page</button>';
+  b.querySelector('button').onclick=function(){ location.reload(); };
+  document.body.appendChild(b); };
+  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); }
+async function sonder(){ try{ var r=await orig('/api/moi',{redirect:'manual',cache:'no-store'});
+  if(r.type==='opaqueredirect'||r.status===401||r.status===403||r.status===302) return 'expiree';
+  var t=(r.headers.get('content-type')||''); if(t.indexOf('json')<0) return 'expiree'; return 'ok'; }catch(e){ return 'coupure'; } }
+window.fetch=async function(input,init){
+  var url=(typeof input==='string')?input:(input&&input.url)||'';
+  var api=/^\/api\//.test(url); try{ var u=new window.URL(url,location.href); api=(u.origin===location.origin&&u.pathname.indexOf('/api/')===0); }catch(e){} /* window.URL : l'outil Attractions a sa propre variable « URL » */
+  if(!api) return orig(input,init);
+  try{
+    var r=await orig(input,init);
+    if(r.redirected&&/cloudflareaccess\.com/.test(r.url)){ bandeau(true); }
+    else if(r.status===403||r.status===401){ var c=r.clone(); c.text().then(function(t){ if(/connexion Cloudflare Access|Session expir|Jeton|Signature/i.test(t)) bandeau(true); }).catch(function(){}); }
+    else if(r.ok&&(r.headers.get('content-type')||'').indexOf('text/html')===0){ bandeau(true); }
+    return r;
+  }catch(e){ sonder().then(function(s){ if(s!=='ok') bandeau(s==='expiree'); }); throw e; }
+};
+})();</script><script>/* EDU-AGENT-AUTO (2026-10-01) */(function(){try{var x=new XMLHttpRequest();x.open('GET','/api/moi',false);x.send(null);if(x.status===200){var d=JSON.parse(x.responseText);if(d&&d.agent){window.EDU_AGENT=d.agent;['auth_agent','auth_agent_inscriptions_a_valider','auth_agent_mails_standards','auth_agent_moyens_paiement','auth_agent_reservations','auth_agent_contenu_accueil','auth_agent_contenu_contacts','auth_agent_contenu_editions','auth_agent_contenu_profsrelais','auth_agent_contenu_videos','auth_agent_planning'].forEach(function(k){try{sessionStorage.setItem(k,d.agent);}catch(e){}});}}}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARRAINAGES — EDUCPASS</title>
+<!-- 2026-11-05 (Marc) : liste des parrainages depuis le 1er novembre 2026 (table Airtable « Parrainages »),
+     en attendant la saison 2027. Lecture seule. Ouvert depuis la case R du Tableau de bord.
+     Les crédits se font toujours dans FICHIER PROFS 2026 › fiche du parrain › 🤝 Parrainage. -->
+<style>
+:root{ --navy:#1e3a6e; --navy-dark:#152a52; --violet:#8e44ad; --bg:#f0f4fa; --line:#d7e0ee; --ok:#27ae60; --err:#c0392b; --att:#e67e22; }
+*{box-sizing:border-box;}
+body{margin:0;font-family:Calibri,Arial,sans-serif;background:var(--bg);color:#222;}
+.hdr-bar{background:linear-gradient(155deg,#8e44ad,#6c3483);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hdr-bar .logo{font-weight:900;letter-spacing:1px;}
+.hdr-bar .title{font-weight:700;flex:1;}
+.btn{border:none;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;background:#eee;color:#222;text-decoration:none;display:inline-block;}
+.btn:hover{filter:brightness(0.95);}
+.btn-nav{background:var(--navy-dark);color:#fff;}
+.toolbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.toolbar input,.toolbar select{padding:6px 8px;border:1px solid #bbb;border-radius:4px;font-size:13px;font-family:inherit;}
+.toolbar input[type=search]{min-width:240px;}
+#st-bar{padding:6px 16px;font-size:12.5px;color:#555;min-height:18px;}
+#st-bar.err{color:var(--err);font-weight:700;}
+.wrap{padding:6px 16px 30px;}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px;}
+.kpi{background:#fff;border-radius:8px;box-shadow:0 1px 6px rgba(30,58,110,.12);padding:10px 16px;min-width:140px;}
+.kpi b{display:block;font-size:24px;color:var(--violet);}
+.kpi span{font-size:12px;color:#555;}
+h2{font-size:16px;color:var(--navy);margin:18px 0 8px;}
+.tbl-box{max-height:60vh;overflow:auto;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(30,58,110,.10);}
+table.results{border-collapse:collapse;width:100%;font-size:12.5px;}
+table.results th{background:var(--navy);color:#fff;padding:6px 8px;text-align:left;position:sticky;top:0;white-space:nowrap;}
+table.results td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top;}
+table.results tr:nth-child(even) td{background:#f7faff;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+a.fiche{color:var(--navy);font-weight:700;}
+.badge{display:inline-block;border-radius:10px;padding:1px 9px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;}
+.b-att{background:var(--att);} .b-pay{background:#2980b9;} .b-cre{background:var(--ok);} .b-ref{background:#888;} .b-sup{background:#c0392b;}
+/* 2026-11-13 (Marc) : suppression (corbeille) des parrainages */
+.btn-sup{border:1px solid #d9b0aa;background:#fff;border-radius:6px;cursor:pointer;padding:2px 7px;font-size:13px;}
+.btn-sup:hover{background:#fbe9e7;} tr.supprime td{opacity:.55;text-decoration:line-through;} tr.supprime td:last-child{opacity:1;text-decoration:none;}
+.vide{padding:18px;text-align:center;color:#777;}
+.note{font-size:12px;color:#666;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="hdr-bar">
+  <div class="logo">EDUCPASS</div>
+  <div class="title">🤝 PARRAINAGES — depuis le 1<sup>er</sup> novembre 2026 (en attendant 2027)</div>
+  <!-- 2026-12-03 (demande de Marc) : retour à l'accueil de l'espace privé -->
+  <a class="btn btn-nav" id="btn-accueil" href="index.html" data-accueil="1" title="Retour à l'accueil de l'espace privé" style="background:#c9a227;color:#1e2a4a;font-weight:800;">🏠 Retour à l'accueil</a>
+  <a class="btn btn-nav" href="FICHIER PROFS 2026.html">👥 Fichier Profs</a>
+  <a class="btn btn-nav" href="../../TABLEAU DE BORD.html" data-tdb="1" title="Retour au Tableau de Bord">🗂️ Tableau de Bord</a>
+</div>
+
+<div class="toolbar">
+  <input type="search" id="q" placeholder="🔍 Parrain, filleul, n°, e-mail, référence…" oninput="afficher()">
+  <select id="f-statut" onchange="afficher()">
+    <option value="">Tous les statuts</option>
+    <option>En attente</option><option>Filleul payé</option><option>Crédité</option><option>Refusé</option>
+  </select>
+  <select id="f-pays" onchange="afficher()">
+    <option value="">Belux + France</option>
+    <option value="BELUX">Belux (Belgique / Luxembourg)</option>
+    <option value="FR">France</option>
+  </select>
+  <label style="font-size:12.5px;">Depuis le <input type="date" id="f-depuis" value="2026-11-01" onchange="afficher()"></label>
+  <button class="btn" onclick="charger()">🔄 Actualiser</button>
+  <label style="font-size:12.5px;" title="Crédits manuels : filleul inscrit dans WinDev, pas encore dans Airtable"><input type="checkbox" id="f-rattacher" onchange="afficher()"> 🚩 À rattacher après le 17/01</label>
+  <label style="font-size:12.5px;" title="Parrainages mis à la corbeille (restaurables)"><input type="checkbox" id="f-supprimes" onchange="afficher()"> 🗑️ Afficher les supprimés</label>
+  <button class="btn" onclick="exporterCSV()">📥 Export Excel (CSV)</button>
+</div>
+<div id="st-bar">⏳ Chargement…</div>
+
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Par parrain</h2>
+  <div class="tbl-box"><table class="results">
+    <thead><tr><th>Parrain</th><th>N° membre</th><th>Pays</th><th class="num">Filleuls</th><th class="num">En attente</th><th class="num">Payés</th><th class="num">Crédités</th><th class="num">Versé cagnotte</th></tr></thead>
+    <tbody id="tb-parrains"></tbody>
+  </table></div>
+
+  <h2>Détail des parrainages</h2>
+  <div class="tbl-box"><table class="results">
+    <thead><tr><th>Date</th><th>Référence</th><th>Parrain</th><th>Filleul</th><th>E-mail filleul</th><th>Pays</th><th class="num">Prix filleul</th><th>Statut</th><th class="num">Crédit parrain</th><th></th></tr></thead>
+    <tbody id="tb-detail"></tbody>
+  </table></div>
+  <div class="note">🗑️ supprime un parrainage (corbeille, réservé à MARC ; s'il était crédité, les 10 € sont retirés de la cagnotte). Pour créditer un parrain ou refuser un parrainage : FICHIER PROFS 2026 › fiche du parrain › 🤝 Parrainage (clic sur le nom du parrain).</div>
+</div>
+
+<script>
+const PROXY = '/api/profs';
+const BASE  = 'appWCfo8WBkMGUuc2';
+const PAR_API   = `${PROXY}/v0/${BASE}/tblnIzwWQjOjht1S5`;
+const PROFS_API = `${PROXY}/v0/${BASE}/tbl3e83BINBUCkhMH`;
+const CAG_API   = `${PROXY}/v0/${BASE}/tblAqnwHQtY9sVyfi`;   // Mouvements cagnotte (2026-11-13)
+const HDRS = {'Content-Type':'application/json'};
+let PARS = [], PROFS = {};   // PROFS : N° membre → {id, nom, annee}
+
+const $ = id => document.getElementById(id);
+const esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const euros = n => (Math.round((Number(n)||0)*100)/100).toFixed(2).replace('.',',')+' €';
+const dateFr = d => d ? String(d).slice(0,10).split('-').reverse().join('/') : '';
+
+async function atFetch(url, opts){
+  const r = await fetch(url, Object.assign({headers:HDRS}, opts||{}));
+  if(!r.ok){ const t = await r.text().catch(()=> ''); throw new Error('Airtable '+r.status+' : '+t.slice(0,160)); }
+  return r.json();
+}
+async function toutLire(api, params){
+  let out = [], offset = '';
+  do{
+    const p = new URLSearchParams(params instanceof URLSearchParams ? params.toString() : params); p.set('pageSize','100'); if(offset) p.set('offset', offset);
+    const d = await atFetch(api+'?'+p.toString());
+    out = out.concat(d.records||[]); offset = d.offset || '';
+  }while(offset);
+  return out;
+}
+
+function infos(r){
+  const f = r.fields || {}, rem = String(f['Remarque']||'');
+  const zone = f['Zone filleul'] && f['Zone filleul'].name ? f['Zone filleul'].name : (f['Zone filleul']||'');
+  const statut = f['Statut'] && f['Statut'].name ? f['Statut'].name : (f['Statut']||'');
+  const mPays = rem.match(/pays\s*:\s*([A-Za-zéè]+)/i), mPrix = rem.match(/prix filleul\s*(\d+(?:[.,]\d+)?)/i);
+  const nParrain = Number(f['N° membre parrain']||0);
+  const fr = /france/i.test(zone) || nParrain >= 400000;
+  const pays = mPays ? mPays[1] : (fr ? 'France' : 'Belgique');
+  const avantage = Number(f['Avantage filleul']||0);
+  const prix = mPrix ? Number(mPrix[1].replace(',','.')) : ((fr ? 25 : 45) - avantage);
+  let credit = Number(f['Crédit parrain']||0);
+  if(!credit && statut==='Crédité'){ const mc = rem.match(/\+\s*(\d+(?:[.,]\d+)?)\s*€/); credit = mc ? Number(mc[1].replace(',','.')) : 10; }
+  return { id:r.id, rem, ref:f['Référence']||'', date:f['Date inscription']||'', nParrain, parrainId:(f['Parrain']||[])[0]||'',
+           filleul:f['Nom filleul']||'', email:f['Email filleul']||'', zone, groupe: fr ? 'FR' : 'BELUX', pays, prix, statut, credit,
+           rattacher: !!f['À rattacher après bascule'], nFilleul: ((rem.match(/filleul N° (\d+)/)||[])[1]||'') };
+}
+
+async function charger(){
+  const st = $('st-bar'); st.className=''; st.textContent='⏳ Chargement des parrainages…';
+  try{
+    const recs = await toutLire(PAR_API, {filterByFormula:"IS_AFTER({Date inscription},'2026-10-31')", 'sort[0][field]':'Date inscription', 'sort[0][direction]':'desc'});
+    PARS = recs.map(infos);
+    const nums = [...new Set(PARS.map(p=>p.nParrain).filter(n=>n>0))];
+    PROFS = {};
+    for(let i=0;i<nums.length;i+=40){
+      const f = 'OR(' + nums.slice(i,i+40).map(n=>'{N° membre}='+n).join(',') + ')';
+      const p = new URLSearchParams({filterByFormula:f}); ['N° membre','Prénom','Nom','Année'].forEach(x=>p.append('fields[]',x));
+      const d = await toutLire(PROFS_API, p).catch(()=>[]);
+      d.forEach(r=>{ const g=r.fields||{}; PROFS[Number(g['N° membre'])] = {id:r.id, nom:((g['Prénom']||'')+' '+(g['Nom']||'')).trim(), annee:g['Année']}; });
+    }
+    // 2026-12-03 : filleuls en attente déjà présents dans le fichier Profs (même e-mail) → N° et cotisation affichés
+    FILS = {};
+    const mails = [...new Set(PARS.filter(p=>p.statut==='En attente'||p.statut==='Filleul payé').map(p=>String(p.email||'').trim().toLowerCase()).filter(m=>/@/.test(m)))];
+    for(let i=0;i<mails.length;i+=30){
+      const p = new URLSearchParams({filterByFormula:'OR('+mails.slice(i,i+30).map(m=>"LOWER(TRIM({Email}))='"+m.replace(/'/g,"\\'")+"'").join(',')+')'});
+      ['N° membre','Email','Sélection','Année'].forEach(x=>p.append('fields[]',x));
+      const d = await toutLire(PROFS_API, p).catch(()=>[]);
+      d.forEach(r=>{ const g=r.fields||{}; FILS[String(g['Email']||'').trim().toLowerCase()] = {n:g['N° membre'], sel:g['Sélection']||'', annee:g['Année']}; });
+    }
+    st.textContent = '✅ ' + PARS.length + ' parrainage(s) chargé(s) — ' + new Date().toLocaleString('fr-BE');
+    afficher();
+  }catch(e){ st.className='err'; st.textContent='❌ '+e.message; }
+}
+
+function filtrés(){
+  const q = $('q').value.trim().toLowerCase(), s = $('f-statut').value, z = $('f-pays').value, dep = $('f-depuis').value || '0000';
+  return PARS.filter(p=>{
+    if(p.statut==='Supprimé' && !$('f-supprimes').checked && s!=='Supprimé') return false;
+    if(s && p.statut!==s) return false;
+    if(z && p.groupe!==z) return false;
+    if(String(p.date) < dep) return false;
+    if($('f-rattacher').checked && !p.rattacher) return false;
+    if(!q) return true;
+    const pr = PROFS[p.nParrain]||{};
+    return [p.ref,p.filleul,p.email,p.nParrain,pr.nom,p.pays].join(' ').toLowerCase().includes(q);
+  });
+}
+let FILS = {};
+function infoFilleul(p){
+  if(p.statut!=='En attente' && p.statut!=='Filleul payé') return '';
+  const f = FILS[String(p.email||'').trim().toLowerCase()];
+  if(!f) return '<br><small style="color:#a35d00;">⏳ pas encore dans le fichier Profs</small>';
+  let a = Number(f.annee)||0; if(a>0 && a<100) a+=2000;
+  const paye = a >= (p.groupe==='FR' ? 2026 : 2027);
+  const id = (PROFS[p.nParrain]||{}).id || p.parrainId;
+  return '<br><small style="color:'+(paye?'#1a7a3d':'#a35d00')+';">👤 N° '+esc(f.n)+(paye?' — ✅ payé ('+esc(f.sel)+')':' — ⏳ pas encore payé')+'</small>'
+    + (paye && id ? ' <a class="fiche" href="FICHIER PROFS 2026.html?rec='+encodeURIComponent(id)+'&parrainage=1" title="Ouvre la fenêtre Parrainage du parrain : le N° du filleul est déjà rempli">✅ Créditer</a>' : '');
+}
+function nomParrain(p){ const pr = PROFS[p.nParrain]; return pr && pr.nom ? pr.nom : ('N° '+p.nParrain); }
+function lienParrain(p){
+  const id = (PROFS[p.nParrain]||{}).id || p.parrainId;
+  return id ? '<a class="fiche" href="FICHIER PROFS 2026.html?rec='+encodeURIComponent(id)+'" title="Ouvrir la fiche du parrain">'+esc(nomParrain(p))+'</a>' : esc(nomParrain(p));
+}
+function badge(s){ const c = {'En attente':'b-att','Filleul payé':'b-pay','Crédité':'b-cre','Refusé':'b-ref','Supprimé':'b-sup'}[s]||'b-ref'; return '<span class="badge '+c+'">'+esc(s||'—')+'</span>'; }
+
+function afficher(){
+  const L = filtrés();
+  const nb = s => L.filter(p=>p.statut===s).length;
+  const verse = L.reduce((a,p)=>a+(p.statut==='Crédité'?p.credit:0),0);
+  const parrains = new Set(L.map(p=>p.nParrain));
+  $('kpis').innerHTML = [['Parrainages',L.length],['Parrains',parrains.size],['En attente',nb('En attente')],['Crédités',nb('Crédité')],['Versé en cagnottes',euros(verse)]]
+    .map(k=>'<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>').join('');
+  // par parrain
+  const G = {};
+  L.forEach(p=>{ const g = G[p.nParrain] = G[p.nParrain] || {p, n:0, att:0, pay:0, cre:0, verse:0};
+    g.n++; if(p.statut==='En attente') g.att++; if(p.statut==='Filleul payé') g.pay++; if(p.statut==='Crédité'){ g.cre++; g.verse+=p.credit; } });
+  const lg = Object.values(G).sort((a,b)=>b.n-a.n || nomParrain(a.p).localeCompare(nomParrain(b.p)));
+  $('tb-parrains').innerHTML = lg.length ? lg.map(g=>'<tr><td>'+lienParrain(g.p)+'</td><td class="num">'+g.p.nParrain+'</td><td>'+(g.p.groupe==='FR'?'France':'Belux')+'</td><td class="num">'+g.n+'</td><td class="num">'+g.att+'</td><td class="num">'+g.pay+'</td><td class="num">'+g.cre+'</td><td class="num">'+euros(g.verse)+'</td></tr>').join('')
+    : '<tr><td colspan="8" class="vide">Aucun parrainage pour ces critères.</td></tr>';
+  $('tb-detail').innerHTML = L.length ? L.map(p=>'<tr'+(p.statut==='Supprimé'?' class="supprime"':'')+'><td>'+dateFr(p.date)+'</td><td>'+esc(p.ref)+'</td><td>'+lienParrain(p)+' <small>('+p.nParrain+')</small></td><td>'+esc(p.filleul)+infoFilleul(p)+'</td><td>'+esc(p.email)+'</td><td>'+esc(p.pays)+'</td><td class="num">'+euros(p.prix)+'</td><td>'+badge(p.statut)+(p.rattacher?' <span title="Crédit manuel : à rattacher à la fiche du filleul (N° '+esc(p.nFilleul)+') après le 17/01">🚩</span>':'')+'</td><td class="num">'+(p.statut==='Crédité'?euros(p.credit):'')+'</td><td>'
+      +(p.statut==='Supprimé' ? '<button class="btn-sup" title="Restaurer ce parrainage" onclick="restaurerPar(\''+p.id+'\')">↩️</button>'
+                              : '<button class="btn-sup" title="Supprimer ce parrainage (corbeille)" onclick="supprimerPar(\''+p.id+'\')">🗑️</button>')+'</td></tr>').join('')
+    : '<tr><td colspan="10" class="vide">Aucun parrainage pour ces critères.</td></tr>';
+}
+
+// ══════ 2026-11-13 (demande de Marc) : suppression des parrainages = mise à la corbeille (statut « Supprimé »),
+// réservée à MARC. Un parrainage déjà crédité : les 10 € sont retirés de la cagnotte du parrain (mouvement « Correction »).
+// Restaurer remet l'ancien statut (noté dans la Remarque) et, s'il était crédité, le crédit dans la cagnotte.
+const PIN_MARC = '1111';
+function estMarc(){
+  let a = window.EDU_AGENT || ''; try{ a = a || sessionStorage.getItem('auth_agent') || ''; }catch(e){}
+  if(String(a).toUpperCase() === 'MARC') return true;
+  const pin = prompt('Action réservée à MARC. Code PIN :', '');
+  if(pin === null) return false;
+  if(pin.trim() === PIN_MARC){ try{ sessionStorage.setItem('auth_agent','MARC'); }catch(e){} return true; }
+  alert('Code incorrect.'); return false;
+}
+const isoJour = () => new Date().toISOString().slice(0,10);
+async function mouvementCagnotte(p, montant, remarque){
+  const parrainId = (PROFS[p.nParrain]||{}).id || p.parrainId;
+  if(!parrainId) throw new Error('fiche du parrain introuvable (N° '+p.nParrain+')');
+  await atFetch(CAG_API, {method:'POST', body: JSON.stringify({ typecast:true, records:[{ fields:{
+    'Référence': 'CAG-'+p.ref+(montant<0?'-ANNUL':'-RESTAUR'), 'Prof':[parrainId], 'N° membre': p.nParrain, 'Date': isoJour(),
+    'Type':'Correction', 'Montant': montant, 'Parrainage':[p.id], 'Agent':'MARC', 'Remarque': remarque } }] }) });
+}
+async function supprimerPar(id){
+  const p = PARS.find(x=>x.id===id); if(!p) return;
+  if(!estMarc()) return;
+  const credite = p.statut==='Crédité' && p.credit > 0;
+  let msg = 'Supprimer le parrainage '+p.ref+' de '+(p.filleul||'?')+' (parrain : '+nomParrain(p)+') ?\n\nIl sera mis à la corbeille (restaurable avec « Afficher les supprimés »).';
+  if(credite){
+    let solde = null;
+    try{ const id2 = (PROFS[p.nParrain]||{}).id || p.parrainId; const r = await atFetch(PROFS_API+'/'+id2); solde = Number((r.fields||{})['Solde cagnotte']||0); }catch(e){}
+    msg += '\n\n⚠️ Ce parrainage est CRÉDITÉ : '+euros(p.credit)+' seront retirés de la cagnotte de '+nomParrain(p)+'.';
+    if(solde !== null) msg += '\nSolde actuel : '+euros(solde)+' → après : '+euros(solde - p.credit)+(solde - p.credit < 0 ? '  (NÉGATIF !)' : '');
+  }
+  if(!confirm(msg)) return;
+  const st = $('st-bar'); st.className=''; st.textContent='⏳ Suppression…';
+  try{
+    if(credite) await mouvementCagnotte(p, -p.credit, 'Annulation du parrainage '+p.ref+' ('+(p.filleul||'')+') : suppression le '+dateFr(isoJour())+' par MARC.');
+    await atFetch(PAR_API+'/'+id, {method:'PATCH', body: JSON.stringify({ typecast:true, fields:{ 'Statut':'Supprimé',
+      'Remarque': p.rem + '\nSupprimé le '+dateFr(isoJour())+' par MARC [ancien statut : '+p.statut+']'+(credite?' – '+euros(p.credit)+' retirés de la cagnotte':'')+'.' } })});
+    await charger();
+    st.className=''; st.textContent='✅ Parrainage '+p.ref+' supprimé'+(credite?' et '+euros(p.credit)+' retirés de la cagnotte':'')+'.';
+  }catch(e){ st.className='err'; st.textContent='❌ Suppression impossible : '+e.message; }
+}
+async function restaurerPar(id){
+  const p = PARS.find(x=>x.id===id); if(!p) return;
+  if(!estMarc()) return;
+  const m = [...p.rem.matchAll(/\[ancien statut : ([^\]]+)\]/g)].pop();
+  const ancien = m ? m[1] : 'En attente';
+  const recredit = ancien==='Crédité' && /retirés de la cagnotte/.test(p.rem);
+  if(!confirm('Restaurer le parrainage '+p.ref+' au statut « '+ancien+' » ?'+(recredit?'\n\n'+euros(p.credit)+' seront remis dans la cagnotte de '+nomParrain(p)+'.':''))) return;
+  const st = $('st-bar'); st.className=''; st.textContent='⏳ Restauration…';
+  try{
+    if(recredit) await mouvementCagnotte(p, p.credit, 'Restauration du parrainage '+p.ref+' ('+(p.filleul||'')+') le '+dateFr(isoJour())+' par MARC.');
+    await atFetch(PAR_API+'/'+id, {method:'PATCH', body: JSON.stringify({ typecast:true, fields:{ 'Statut': ancien,
+      'Remarque': p.rem + '\nRestauré le '+dateFr(isoJour())+' par MARC (statut « '+ancien+' »)'+(recredit?' – '+euros(p.credit)+' remis dans la cagnotte':'')+'.' } })});
+    await charger();
+    st.className=''; st.textContent='✅ Parrainage '+p.ref+' restauré.';
+  }catch(e){ st.className='err'; st.textContent='❌ Restauration impossible : '+e.message; }
+}
+
+function exporterCSV(){
+  const L = filtrés();
+  const c = v => '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+  const lignes = [['Date','Référence','N° parrain','Parrain','Filleul','E-mail filleul','Pays','Prix filleul','Statut','Crédit parrain','N° filleul','À rattacher après le 17/01']]
+    .concat(L.map(p=>[dateFr(p.date),p.ref,p.nParrain,nomParrain(p),p.filleul,p.email,p.pays,String(p.prix).replace('.',','),p.statut,p.statut==='Crédité'?String(p.credit).replace('.',','):'',p.nFilleul,p.rattacher?'OUI':'']));
+  const csv = '﻿' + lignes.map(l=>l.map(c).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  a.download = 'Parrainages depuis 01-11-2026 - ' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+document.addEventListener('DOMContentLoaded', charger);
+</script>
+<script>/* 2026-12-03 : liens « accueil » et « Tableau de Bord » valables sur le site (espace privé) et sur le PC (fichier local) */
+document.querySelectorAll('a[data-tdb]').forEach(function(a){ a.setAttribute('href', location.protocol==='file:' ? '../../TABLEAU DE BORD.html' : 'TABLEAU DE BORD.html'); });
+document.querySelectorAll('a[data-accueil]').forEach(function(a){ a.setAttribute('href', location.protocol==='file:' ? '../../TABLEAU DE BORD.html' : 'index.html'); });
+</script>
+<script>/* EDU-AGENT-AUTO-FIN (2026-10-01) */
+(function(){
+  var A = window.EDU_AGENT; if(!A) return;
+  var PINS_DEF = {'MARC':'1111','MAÏTE':'2222','ANTOINE':'3333','VANESSA':'4444'};
+  // 1) L'agent reconnu est accepté par l'outil, même s'il n'était pas dans sa liste de codes
+  try{ if(typeof AGENT_PINS!=='undefined' && AGENT_PINS && !AGENT_PINS[A]) AGENT_PINS[A] = PINS_DEF[A] || '----'; }catch(e){}
+  // 2) Plannings Brochures annuelles / News (code demandé à chaque ouverture) : entrée directe
+  try{
+    if(typeof checkPin==='function' && typeof buildTabs==='function' && typeof loadData==='function' && typeof ouvrir!=='function'){
+      document.addEventListener('DOMContentLoaded', function(){
+        try{ agent = A; }catch(e){}
+        var o=document.getElementById('pin-overlay'); if(o) o.style.display='none';
+        var app=document.getElementById('app'); if(app) app.style.display='block';
+        var b=document.getElementById('agent-badge'); if(b) b.textContent='Agent : '+A;
+        buildTabs(); loadData();
+      });
+    }
+  }catch(e){}
+  // 3) Code PIN conservé pour les actions sensibles (validité 2 minutes après saisie)
+  var okJusqua = 0;
+  function pinAttendu(){ try{ if(typeof AGENT_PINS!=='undefined' && AGENT_PINS && AGENT_PINS[A] && AGENT_PINS[A]!=='----') return String(AGENT_PINS[A]); }catch(e){} return PINS_DEF[A] || null; }
+  function demanderPin(libelle){
+    return new Promise(function(fin){
+      var essais = 0;
+      var fond = document.createElement('div');
+      fond.setAttribute('style','position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2147483000;display:flex;align-items:center;justify-content:center;font-family:Calibri,Arial,sans-serif');
+      fond.innerHTML = '<div style="background:#fff;border-radius:12px;padding:26px 30px;min-width:300px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)">'
+        + '<div style="font-size:17px;font-weight:800;color:#1e3a6e;margin-bottom:6px">🔒 Action protégée</div>'
+        + '<div style="font-size:13px;color:#555;margin-bottom:14px">'+libelle+'<br>Code PIN de <b>'+A+'</b> :</div>'
+        + '<input type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="font-size:24px;letter-spacing:8px;width:140px;text-align:center;border:2px solid #ccc;border-radius:8px;padding:6px 10px">'
+        + '<div class="edu-pin-err" style="color:#c0392b;font-size:12.5px;min-height:18px;margin-top:8px"></div>'
+        + '<div style="margin-top:10px;display:flex;gap:10px;justify-content:center">'
+        + '<button type="button" class="edu-pin-ok" style="background:#1e3a6e;color:#fff;border:none;border-radius:6px;padding:8px 22px;font-weight:700;cursor:pointer">Valider</button>'
+        + '<button type="button" class="edu-pin-annuler" style="background:#eee;color:#333;border:none;border-radius:6px;padding:8px 18px;font-weight:700;cursor:pointer">Annuler</button></div></div>';
+      document.body.appendChild(fond);
+      var inp = fond.querySelector('input'), err = fond.querySelector('.edu-pin-err');
+      function fermer(r){ fond.remove(); fin(r); }
+      function valider(){
+        var attendu = pinAttendu();
+        if(attendu && inp.value === attendu){ okJusqua = Date.now() + 120000; fermer(true); return; }
+        essais++; inp.value=''; inp.focus();
+        if(essais >= 3){ err.textContent = '3 essais incorrects — action annulée.'; setTimeout(function(){ fermer(false); }, 1200); }
+        else err.textContent = 'Code incorrect ('+essais+'/3)';
+      }
+      fond.querySelector('.edu-pin-ok').onclick = valider;
+      fond.querySelector('.edu-pin-annuler').onclick = function(){ fermer(false); };
+      inp.addEventListener('keydown', function(e){ if(e.key==='Enter') valider(); if(e.key==='Escape') fermer(false); });
+      setTimeout(function(){ inp.focus(); }, 50);
+    });
+  }
+  window.eduConfirmerPin = async function(libelle){ if(Date.now() < okJusqua) return true; return await demanderPin(libelle); };
+  var SENSIBLES = {
+    genererDocument: 'Générer une facture / note de crédit (numéro définitif).',
+    corrigerDerniereFacture: 'Corriger la dernière facture (le numéro est réutilisé).',
+    executerControleMollie: 'Exécuter la synchronisation des paiements Mollie.',
+    confirmerValidation: 'Valider une inscription (création du n° de membre).'
+  };
+  Object.keys(SENSIBLES).forEach(function(n){
+    var f = window[n]; if(typeof f !== 'function') return;
+    window[n] = async function(){ if(!(await window.eduConfirmerPin(SENSIBLES[n]))) return; return f.apply(this, arguments); };
+  });
+})();
+</script>
+<script>/* EDU-VERSION (2026-11-04) */(function(){
+if(location.protocol!=='https:'||!window.fetch) return;
+var MOI='5462ea70fb78', CHEMIN='/PARRAINAGES.html', vu=0, fait=false;
+function bandeau(){ if(fait) return; fait=true; var go=function(){
+  var b=document.createElement('div'); b.id='edu-nouvelle-version';
+  b.setAttribute('style','position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:#1e3a6e;color:#fff;font:700 15px Calibri,Arial,sans-serif;padding:10px 16px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -3px 12px rgba(0,0,0,.35)');
+  b.innerHTML='🆕 Une nouvelle version de cette page est en ligne. Enregistrez votre travail en cours, puis rechargez.'
+    +'<button type="button" style="background:#f4c430;color:#1e3a6e;border:none;border-radius:6px;padding:6px 16px;font-weight:800;cursor:pointer">🔄 Recharger maintenant</button>'
+    +'<button type="button" title="Masquer ce bandeau (il reviendra au prochain chargement)" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer">✕ Plus tard</button>';
+  var bts=b.querySelectorAll('button');
+  bts[0].onclick=function(){ fetch(location.href,{cache:'reload',credentials:'same-origin'}).catch(function(){}).then(function(){ location.reload(); }); };
+  /* 2026-11-10 (Marc) : le bandeau cachait les boutons du bas -> place réservée en bas de page + bouton « Plus tard » */
+  var pb=document.body.style.paddingBottom;
+  bts[1].onclick=function(){ b.remove(); document.body.style.paddingBottom=pb; };
+  document.body.appendChild(b);
+  document.body.style.paddingBottom=(b.offsetHeight+12)+'px'; };
+  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); }
+function verifier(){ var t=Date.now(); if(fait||t-vu<60000) return; vu=t;
+  fetch('/version.json?t='+t,{cache:'no-store',credentials:'same-origin'}).then(function(r){ return r.ok?r.json():null; })
+  .then(function(d){ if(d&&d.pages&&d.pages[CHEMIN]&&d.pages[CHEMIN]!==MOI) bandeau(); }).catch(function(){}); }
+verifier(); setInterval(verifier,300000);
+window.addEventListener('focus',verifier);
+window.addEventListener('pageshow',function(e){ if(e.persisted){ vu=0; verifier(); } });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
+})();</script>
+</body>
+</html>

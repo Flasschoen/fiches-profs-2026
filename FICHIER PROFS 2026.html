@@ -1,12 +1,2984 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>FICHIER PROFS 2026 — Educpass</title>
-<meta http-equiv="refresh" content="3;url=https://educpass-interne.pages.dev/FICHIER%20PROFS%202026.html">
-<script>/* Page de renvoi (2026-10-01, phase 4 sécurité) : l'outil n'est plus public. */
-setTimeout(function(){ location.replace('https://educpass-interne.pages.dev/FICHIER%20PROFS%202026.html' + location.search + location.hash); }, 1200);</script>
-<style>body{margin:0;font-family:Calibri,Arial,sans-serif;background:#f0f4fa;color:#222;display:flex;min-height:100vh;align-items:center;justify-content:center}
-.box{background:#fff;border-radius:12px;padding:28px 34px;max-width:520px;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.12)}
-h1{color:#1e3a6e;font-size:20px;margin:0 0 10px}a{color:#1e3a6e;font-weight:700}</style></head>
-<body><div class="box"><h1>Cet outil interne a déménagé dans l’espace privé Educpass</h1>
-<p>Redirection automatique… sinon cliquez ici : <a href="https://educpass-interne.pages.dev/FICHIER%20PROFS%202026.html">https://educpass-interne.pages.dev/FICHIER%20PROFS%202026.html</a></p></div></body></html>
+<html lang="fr">
+<head><script>/* EDU-GARDE-SESSION (2026-10-01) */(function(){
+if(location.protocol!=='https:'||!window.fetch) return;
+var orig=window.fetch.bind(window), affiche=false;
+function bandeau(expiree){ if(affiche) return; affiche=true; var go=function(){
+  var b=document.createElement('div'); b.id='edu-garde-session';
+  b.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:2147483646;background:#c0392b;color:#fff;font:700 15px Calibri,Arial,sans-serif;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 3px 12px rgba(0,0,0,.35)');
+  b.innerHTML=(expiree?'🔒 Votre session a expiré : la dernière action n’a PAS été enregistrée. Rechargez la page (F5), reconnectez-vous avec le code reçu par mail, puis refaites-la.'
+                      :'📡 Connexion Internet interrompue : la dernière action n’a PAS été enregistrée. Vérifiez la connexion puis rechargez la page (F5).')
+    +'<button type="button" style="background:#fff;color:#c0392b;border:none;border-radius:6px;padding:6px 14px;font-weight:800;cursor:pointer">🔄 Recharger la page</button>';
+  b.querySelector('button').onclick=function(){ location.reload(); };
+  document.body.appendChild(b); };
+  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); }
+async function sonder(){ try{ var r=await orig('/api/moi',{redirect:'manual',cache:'no-store'});
+  if(r.type==='opaqueredirect'||r.status===401||r.status===403||r.status===302) return 'expiree';
+  var t=(r.headers.get('content-type')||''); if(t.indexOf('json')<0) return 'expiree'; return 'ok'; }catch(e){ return 'coupure'; } }
+window.fetch=async function(input,init){
+  var url=(typeof input==='string')?input:(input&&input.url)||'';
+  var api=/^\/api\//.test(url); try{ var u=new window.URL(url,location.href); api=(u.origin===location.origin&&u.pathname.indexOf('/api/')===0); }catch(e){} /* window.URL : l'outil Attractions a sa propre variable « URL » */
+  if(!api) return orig(input,init);
+  try{
+    var r=await orig(input,init);
+    if(r.redirected&&/cloudflareaccess\.com/.test(r.url)){ bandeau(true); }
+    else if(r.status===403||r.status===401){ var c=r.clone(); c.text().then(function(t){ if(/connexion Cloudflare Access|Session expir|Jeton|Signature/i.test(t)) bandeau(true); }).catch(function(){}); }
+    else if(r.ok&&(r.headers.get('content-type')||'').indexOf('text/html')===0){ bandeau(true); }
+    return r;
+  }catch(e){ sonder().then(function(s){ if(s!=='ok') bandeau(s==='expiree'); }); throw e; }
+};
+})();</script><script>/* EDU-AGENT-AUTO (2026-10-01) */(function(){try{var x=new XMLHttpRequest();x.open('GET','/api/moi',false);x.send(null);if(x.status===200){var d=JSON.parse(x.responseText);if(d&&d.agent){window.EDU_AGENT=d.agent;['auth_agent','auth_agent_inscriptions_a_valider','auth_agent_mails_standards','auth_agent_moyens_paiement','auth_agent_reservations','auth_agent_contenu_accueil','auth_agent_contenu_contacts','auth_agent_contenu_editions','auth_agent_contenu_profsrelais','auth_agent_contenu_videos','auth_agent_planning'].forEach(function(k){try{sessionStorage.setItem(k,d.agent);}catch(e){}});}}}catch(e){}})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FICHE PROF — EDUCPASS 2026</title>
+<style>
+:root{
+  --navy:#1e3a6e; --navy-dark:#152a52; --orange:#c55a11; --bg:#f0f4fa;
+  --line:#d7e0ee; --ok:#27ae60; --err:#c0392b;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:Calibri,Arial,sans-serif;background:var(--bg);color:#222;}
+.hdr-bar{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hdr-bar .logo{font-weight:900;letter-spacing:1px;}
+.hdr-bar .title{font-weight:700;flex:1;}
+.btn{border:none;border-radius:4px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;background:#eee;color:#222;margin:3px 6px 3px 0;}
+.btn:hover{filter:brightness(0.95);}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-navy{background:var(--navy-dark);color:#fff;}
+.btn-save{background:var(--ok);color:#fff;}
+.btn-cancel{background:#888;color:#fff;}
+.btn-warn{background:#f8d7da;color:#7a1f1f;}
+.btn-yellow{background:#fff3b0;color:#6b5900;}
+.btn-green{background:#d4f4d4;color:#1e6b1e;}
+.btn-blue{background:#d4e6f9;color:#1a4d80;}
+.btn-red-pale{background:#f3d6d3;color:#8a2f1f;}
+.btn-purple-pale{background:#e3d9f3;color:#4a3480;}
+.btn-cagnotte{background:#d6f0dd;color:#145a2c;}  /* 2026-11-06 : bouton 💰 CAGNOTTE */
+#overlay-cagnotte{position:fixed;inset:0;background:rgba(20,30,50,.55);display:flex;align-items:flex-start;justify-content:center;z-index:999;overflow:auto;padding:24px 10px;}
+.cag-box{max-width:980px !important;max-height:none !important;}
+.cag-kpis{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px;}
+.cag-kpi{background:#f4f8f5;border:1px solid #cfe3d5;border-radius:8px;padding:8px 14px;min-width:130px;}
+.cag-kpi b{display:block;font-size:22px;color:#145a2c;} .cag-kpi span{font-size:12px;color:#555;}
+.cag-kpi.solde{background:#145a2c;border-color:#145a2c;} .cag-kpi.solde b{color:#fff;font-size:28px;} .cag-kpi.solde span{color:#d6f0dd;}
+.cag-h{color:var(--navy);margin:16px 0 6px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.cag-h a{font-size:12px;font-weight:600;}
+table.cag-t{border-collapse:collapse;width:100%;font-size:12.5px;}
+table.cag-t th{background:#eef2f8;text-align:left;padding:5px 7px;white-space:nowrap;}
+table.cag-t td{padding:5px 7px;border-bottom:1px solid #e3e8f0;vertical-align:top;}
+table.cag-t td.m{text-align:right;font-weight:700;white-space:nowrap;} .cag-plus{color:#1a7a3c;} .cag-moins{color:#b03a2e;}
+.cag-vide{color:#888;font-style:italic;font-size:12.5px;padding:4px 0;}
+.cag-corr{background:#fff8e6;border:1px solid #f0d58a;border-radius:8px;padding:10px 12px;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;}
+.cag-corr label{display:block;font-size:12px;font-weight:700;color:#555;margin-bottom:2px;}
+.cag-corr input{padding:6px 8px;border:1px solid #bbb;border-radius:4px;font-size:13px;}
+
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.toolbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.toolbar input[type=text],.toolbar select{padding:6px 8px;border:1px solid #bbb;border-radius:4px;font-size:13px;}
+#st-bar{padding:4px 16px;font-size:12px;color:#555;min-height:18px;}
+#sync-pending{display:none;background:#f39c12;color:#fff;text-align:center;padding:4px;font-weight:700;font-size:12px;}
+#sync-pending.show{display:block;animation:pulse 1s infinite alternate;}
+@keyframes pulse{from{opacity:.6}to{opacity:1}}
+.wrap{padding:14px 16px;}
+table.results{border-collapse:collapse;width:100%;background:#fff;font-size:12.5px;}
+table.results th{background:var(--navy);color:#fff;padding:6px 8px;text-align:left;position:sticky;top:0;cursor:pointer;white-space:nowrap;}
+table.results td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap;}
+table.results td.col-niveau,table.results td.col-branche{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+table.results tr:nth-child(even){background:#f7faff;}
+table.results tr:hover{background:#eaf1ff;cursor:pointer;}
+.filters-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.filters-row select,.filters-row input{padding:5px 7px;border:1px solid #bbb;border-radius:4px;font-size:12.5px;}
+/* Fond pastel = case pilotée par un menu d'opérateur (=,>,≥,<,≤) juste à côté
+   (2026-08-29). Une couleur par critère pour repérer d'un coup d'œil quel
+   menu déroulant va avec quelle case. */
+#flt-code-op,#flt-code{background:#dceefa;}
+#flt-annee-op,#flt-annee{background:#fff2b8;}
+#flt-matricule-op,#flt-matricule{background:#fde3cc;}
+#flt-membre-op,#flt-membre{background:#e6f9e6;}
+#flt-datemodif-op,#flt-datemodif{background:#e6e0f8;}
+.fiche-box{background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(30,58,110,.12);padding:16px 20px;max-width:1100px;}
+.fiche-hdr{font-size:20px;font-weight:900;color:var(--navy);margin-bottom:4px;}
+.fiche-sub{color:#777;font-size:13px;margin-bottom:14px;}
+/* Historique des mails envoyés (2026-10-29) */
+.mail-hist{margin:-4px 0 14px;padding:8px 12px;background:#eef4ff;border:1px solid #c9d8f5;border-radius:8px;font-size:13px;color:#1f3a68;}
+.mail-hist .mh-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.mail-hist .mh-voir{background:none;border:0;color:#1f4fa8;font-weight:700;cursor:pointer;text-decoration:underline;font-size:13px;padding:0;}
+.mail-hist ul{margin:8px 0 2px;padding-left:18px;}
+.mail-hist li{margin:2px 0;}
+.mail-hist.vide{background:#f5f5f5;border-color:#e2e2e2;color:#888;}
+fieldset{border:1px solid var(--line);border-radius:6px;margin-bottom:14px;padding:10px 14px 14px;}
+legend{font-weight:700;color:var(--navy);padding:0 6px;font-size:13px;}
+/* Section "Campagne promotion" (2026-08-29) : cadre mauve pastel + pas de
+   flèches sur les cases nombre (comme la case Code de la recherche). */
+fieldset.fieldset-mauve{background:#f5eefc;}
+fieldset.fieldset-mauve input[type=number]{-moz-appearance:textfield;}
+fieldset.fieldset-mauve input[type=number]::-webkit-outer-spin-button,
+fieldset.fieldset-mauve input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.frow{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 14px;}
+.fitem label{display:block;font-size:11.5px;color:#555;margin-bottom:2px;font-weight:600;}
+.fitem input,.fitem select,.fitem textarea{width:100%;padding:6px 7px;border:1px solid #bbb;border-radius:4px;font-size:13px;font-family:inherit;}
+.fitem input:disabled,.fitem textarea:disabled{background:#f2f2f2;color:#777;}
+.fitem textarea{min-height:52px;resize:vertical;}
+.fitem input.fld-yellow{background:#fffbe0;}
+.fitem input.fld-green{background:#e6f9e6;}
+.fitem input.fld-matricule{background:#fde3cc;}
+.fitem input.fld-matricule:disabled{background:#f5d8bb;color:#7a4a1f;cursor:not-allowed;}
+/* Fond du champ "Problème" selon la valeur choisie (2026-08-25) */
+.fitem select.probleme-vert{background:#d9f2d9;}
+.fitem select.probleme-rouge{background:#f8d3d3;}
+.fitem select.probleme-bleu{background:#dceefa;}
+.fitem select.probleme-jaune{background:#fff2b8;}
+/* Supprime les flèches (spinner) du champ Code (2026-08-25) */
+.fitem input#f-code::-webkit-outer-spin-button,
+.fitem input#f-code::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+.fitem input#f-code{-moz-appearance:textfield;}
+.hidden{display:none !important;}
+.pin-box,.pin-mgr-box{background:#fff;border-radius:8px;padding:32px 40px;box-shadow:0 2px 20px rgba(0,0,0,.25);text-align:center;min-width:320px;}
+#overlay-pin,#overlay-pin-mgr,#overlay-resa,#overlay-email,#overlay-replace,#overlay-parrain{position:fixed;inset:0;background:rgba(20,30,50,.55);display:flex;align-items:center;justify-content:center;z-index:999;}
+#overlay-loading{position:fixed;inset:0;background:rgba(20,30,50,.35);display:flex;align-items:center;justify-content:center;z-index:1000;pointer-events:none;}
+.loading-box{background:#fff;border-radius:10px;padding:26px 40px;box-shadow:0 4px 28px rgba(0,0,0,.3);font-size:19px;font-weight:700;color:var(--navy);text-align:center;min-width:320px;}
+.resa-mgr-box{background:#fff;border-radius:8px;padding:22px 28px;box-shadow:0 2px 20px rgba(0,0,0,.25);max-width:900px;width:92vw;max-height:85vh;overflow:auto;text-align:left;}
+.resa-mgr-box h2{margin-top:0;color:var(--navy);}
+.email-box{background:#fff;border-radius:8px;padding:22px 28px;box-shadow:0 2px 20px rgba(0,0,0,.25);max-width:640px;width:92vw;max-height:85vh;overflow:auto;text-align:left;}
+.email-box h2{margin-top:0;color:var(--navy);}
+.email-box label{display:block;font-size:12px;color:#555;margin:10px 0 3px;font-weight:600;}
+.email-box input[type=text],.email-box textarea{width:100%;padding:7px 9px;border:1px solid #bbb;border-radius:4px;font-size:13px;font-family:inherit;}
+.email-box textarea{min-height:160px;resize:vertical;}
+.email-status{font-size:12.5px;min-height:18px;margin-top:8px;}
+.email-status.err{color:var(--err);}
+.email-status.ok{color:var(--ok);}
+.pin-logo{font-weight:900;color:var(--navy);letter-spacing:1px;font-size:20px;margin-bottom:6px;}
+.pin-box label,.pin-mgr-box label{display:block;text-align:left;font-size:12.5px;font-weight:600;margin:12px 0 4px;}
+.pin-box select,.pin-box input,.pin-mgr-box input{width:100%;padding:8px;border:1px solid #bbb;border-radius:4px;font-size:14px;}
+.pin-btn{margin-top:18px;width:100%;padding:10px;background:var(--navy);color:#fff;border:none;border-radius:4px;font-weight:700;cursor:pointer;}
+.pin-err{color:var(--err);font-size:12.5px;min-height:18px;margin-top:6px;}
+.pin-row{display:flex;align-items:center;gap:8px;margin:8px 0;text-align:left;}
+.pin-row label{min-width:80px;margin:0;}
+.linked-list{font-size:12.5px;color:#333;}
+.linked-list span{display:inline-block;background:#eef2fa;border-radius:3px;padding:2px 6px;margin:2px 4px 2px 0;}
+.note-box{background:#fff8e6;border:1px solid #f0d98a;border-radius:5px;padding:8px 12px;font-size:12px;color:#7a5c00;margin-bottom:12px;}
+.result-count{display:inline-block;font-size:17px;font-weight:800;color:#5b2c8a;background:#eee0f7;border:2px solid #8e44ad;border-radius:6px;padding:5px 14px;min-width:20px;text-align:center;}
+.result-count:empty{display:none;}
+</style>
+</head>
+<body>
+
+<div class="hdr-bar">
+  <div class="logo">EDUCPASS</div>
+  <div class="title">📋 FICHE PROF — 2026</div>
+  <button class="btn" id="btn-delete-header" onclick="deleteMember()" style="display:none;background:var(--err);color:#fff;">🗑️ Supprimer</button>
+  <button class="btn" id="btn-pin-mgr" onclick="showGestionPins()" style="display:none;">🔑 PINs</button>
+  <a class="btn" href="../../TABLEAU DE BORD.html" data-tdb="1" style="background:var(--navy-dark);color:#fff;text-decoration:none;display:inline-block;" title="Retour au Tableau de Bord">🗂️ Tableau de Bord</a>
+  <button class="btn" onclick="logoutPin()">🔒 <span id="header-agent">—</span></button>
+</div>
+
+<div id="sync-pending">⏳ Synchronisation en cours…</div>
+<div id="st-bar"></div>
+<div id="overlay-loading" class="hidden">
+  <div class="loading-box" id="loading-msg"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="toolbar" id="toolbar-profs">
+    <input type="text" id="rch" placeholder="Rechercher : nom, prénom, N° membre, matricule, ville..." style="min-width:320px;" oninput="onSearchInput()">
+    <button class="btn" onclick="doSearch()">🔍 Rechercher</button>
+    <button class="btn" onclick="showView('liste')">📄 Liste des résultats</button>
+    <button class="btn" id="btn-replace" onclick="openReplaceOverlay()" style="display:none;">🔁 Rechercher/Remplacer</button>
+    <span id="rch-count" class="result-count"></span>
+  </div>
+
+  <!-- ====================== VUE LISTE ====================== -->
+  <div id="view-liste">
+    <div class="filters-row">
+      <select id="f-champ1" onchange="renderTable()"><option value="">Filtrer par champ (parmi les résultats)…</option></select>
+      <input type="text" id="f-val1" placeholder="valeur…" oninput="renderTable()">
+      <select id="f-champ2" onchange="renderTable()"><option value="">Filtrer par champ (parmi les résultats)…</option></select>
+      <input type="text" id="f-val2" placeholder="valeur…" oninput="renderTable()">
+      <select id="f-coche" title="Une fois cochés (envoi fait), les membres disparaissent automatiquement de la liste" onchange="renderTable()">
+        <option value="non" selected>✓ Actifs (masque les cochés)</option>
+        <option value="oui">✓ Cochés seulement (relecture)</option>
+        <option value="tous">✓ Tous (y compris cochés)</option>
+      </select>
+      <button class="btn" id="btn-uncheck-all" onclick="decocherTout()" style="display:none;" title="Décoche tous les membres cochés de cette recherche : ils réapparaissent dans la liste">☐ Tout décocher (<span id="uncheck-all-count">0</span>)</button>
+      <button class="btn" id="btn-export" onclick="exportFiltered()" style="display:none;">⬇️ Exporter CSV</button>
+      <button class="btn btn-save" id="btn-bulk-email" onclick="openBulkEmailOverlay()" style="display:none;">📤 Envoyer un mail aux cochés (<span id="bulk-email-count">0</span>)</button>
+    </div>
+    <div class="filters-row" style="margin-top:-4px;">
+      <span style="font-size:12px;color:#777;align-self:center;">Critères exacts (combinables, interrogent toute la base) :</span>
+      <select id="flt-code-op" title="Comparaison Code" onchange="onSearchInput()" style="max-width:48px;">
+        <option value="=">=</option><option value=">">&gt;</option><option value=">=">&ge;</option><option value="<">&lt;</option><option value="<=">&le;</option>
+      </select>
+      <input type="text" id="flt-code" placeholder="Code" title="Code" style="max-width:80px;" oninput="onSearchInput()">
+      <select id="flt-annee-op" title="Comparaison Année" onchange="onSearchInput()" style="max-width:48px;">
+        <option value="=">=</option><option value=">">&gt;</option><option value=">=">&ge;</option><option value="<">&lt;</option><option value="<=">&le;</option>
+      </select>
+      <input type="text" id="flt-annee" placeholder="Année" title="Année" style="max-width:70px;" oninput="onSearchInput()">
+      <select id="flt-matricule-op" title="Comparaison N° matricule" onchange="onSearchInput()" style="max-width:48px;">
+        <option value="=">=</option><option value=">">&gt;</option><option value=">=">&ge;</option><option value="<">&lt;</option><option value="<=">&le;</option>
+      </select>
+      <input type="text" id="flt-matricule" placeholder="N° matricule" title="N° matricule" style="max-width:105px;" oninput="onSearchInput()">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <span style="font-size:11px;color:#666;">Date de dernière modification :</span>
+        <div style="display:flex;gap:8px;">
+          <select id="flt-datemodif-op" title="Comparaison Date de modification" onchange="onSearchInput()" style="max-width:48px;">
+            <option value="=">=</option><option value=">">&gt;</option><option value=">=">&ge;</option><option value="<">&lt;</option><option value="<=">&le;</option>
+          </select>
+          <input type="date" id="flt-datemodif" title="Date de modification" style="max-width:145px;" oninput="onSearchInput()">
+        </div>
+      </div>
+      <select id="flt-membre-op" title="Comparaison N° membre" onchange="onSearchInput()" style="max-width:48px;">
+        <option value="=">=</option><option value=">">&gt;</option><option value=">=">&ge;</option><option value="<">&lt;</option><option value="<=">&le;</option>
+      </select>
+      <input type="text" id="flt-membre" placeholder="N° membre" title="N° membre" style="max-width:95px;" oninput="onSearchInput()">
+      <input type="text" id="flt-newsletter" placeholder="Newsletter" title="Newsletter (0 ou 1)" style="max-width:90px;" oninput="onSearchInput()">
+      <input type="text" id="flt-codesms" placeholder="Code SMS" title="Code SMS (0 ou 1) — GSM valide" style="max-width:90px;" oninput="onSearchInput()">
+      <input type="text" id="flt-codenews" placeholder="Code NEWS" title="Code NEWS (0 ou 1) — Envoi NEWS" style="max-width:95px;" oninput="onSearchInput()">
+      <input type="text" id="flt-tri2" placeholder="Tri 2" title="Clé de tri 2" style="max-width:80px;" oninput="onSearchInput()">
+      <input type="text" id="flt-tri3" placeholder="Tri 3" title="Clé de tri 3" style="max-width:80px;" oninput="onSearchInput()">
+      <input type="text" id="flt-tri4" placeholder="Tri 4" title="Clé de tri 4" style="max-width:80px;" oninput="onSearchInput()">
+    </div>
+    <div style="font-size:11.5px;color:#999;margin:-6px 0 8px 2px;">
+      💡 Ces cases se combinent entre elles (ex. Année=26 + Newsletter=1 = tous les profs de l'année 26 inscrits à la newsletter) — pas besoin de remplir la barre de recherche du haut. Pour Code / Année / N° matricule / N° membre / Date de modification, le menu déroulant juste avant permet aussi &gt;, &ge;, &lt; ou &le; (ex. N° membre &gt; 400000, ou Date de modification &ge; une date choisie). Pour N° matricule, taper juste les premiers chiffres (ex. 1850315) recherche tous les matricules commençant par ce préfixe — la recherche par matricule ne se fait que dans cette case.
+    </div>
+    <div style="max-height:65vh;overflow:auto;">
+      <table class="results" id="tbl-results">
+        <thead><tr>
+          <th title="Cocher au fur et à mesure des envois de mail">✓</th>
+          <th id="th-membre" onclick="sortTable('membre')">N° membre</th><th id="th-matricule" onclick="sortTable('matricule')">Matricule</th><th id="th-nom" onclick="sortTable('nom')">Nom</th><th id="th-prenom" onclick="sortTable('prenom')">Prénom</th><th id="th-ville" onclick="sortTable('ville')">Ville</th><th id="th-selection" onclick="sortTable('selection')">Sélection</th>
+          <th id="th-tri4" onclick="sortTable('tri4')">Tri 4</th><th id="th-code" onclick="sortTable('code')">Code</th><th id="th-annee" onclick="sortTable('annee')">Année</th><th id="th-niveau" onclick="sortTable('niveau')">Niveau</th><th id="th-branche" onclick="sortTable('branche')">Branche</th>
+          <th id="th-email" onclick="sortTable('email')">Email</th><th id="th-gsm" onclick="sortTable('gsm')">GSM</th>
+        </tr></thead>
+        <tbody id="tbl-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ====================== VUE FICHE ====================== -->
+  <div id="view-fiche" class="hidden">
+    <div class="fiche-box">
+      <div class="fiche-hdr" id="fiche-titre">—</div>
+      <div class="fiche-sub">N° membre : <b id="f-nmembre-disp">—</b> · Nom (majuscules, auto) : <b id="f-nommaj-disp">—</b></div>
+
+      <div style="margin-bottom:14px;">
+        <button class="btn btn-save" id="btn-save" onclick="saveMember()">💾 Enregistrer</button>
+        <button class="btn btn-cancel" onclick="cancelAndReset()">↩️ Annuler</button>
+        <button class="btn btn-blue" onclick="openResaOverlay()">📋 Réservation/Confirmation</button>
+        <button class="btn btn-green" onclick="openPaiementsOverlay()">💳 Paiements</button>
+        <button class="btn btn-purple-pale" id="btn-parrainage" onclick="openParrainage()" title="Parrainer un collègue / créditer la cagnotte du parrain">🤝 Parrainage</button>
+        <button class="btn btn-cagnotte" id="btn-cagnotte" onclick="openCagnotte()" title="Solde, historique, parrainages, visites de classes et commandes boutique de ce prof">💰 CAGNOTTE</button>
+        <button class="btn btn-yellow" id="btn-email-adresse" onclick="openEmailOverlay('adresse')">📮 RETOUR POSTAL</button>
+        <button class="btn btn-green" id="btn-email-paiement" onclick="openEmailOverlay('paiement')">💰 Paiement reçu</button>
+        <button class="btn btn-warn" id="btn-email-rappel" onclick="openEmailOverlay('rappel')">⚠️ Rappel paiement</button>
+        <button class="btn btn-blue" id="btn-email-france" onclick="openEmailOverlay('franceRenouv')">🇫🇷 Paiement FRANCE</button>
+        <button class="btn btn-red-pale" id="btn-email-echec" onclick="openEmailOverlay('echecPaiement')">❌ Paiement échoué</button>
+        <button class="btn btn-purple-pale" id="btn-reset-password" onclick="resetPasswordDefault()" style="display:none;">🔑 Réinitialiser mot de passe</button>
+      </div>
+      <div id="mail-hist" class="mail-hist vide" style="display:none;"></div>
+
+      <div id="fiche-sections"></div>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);">
+        <button class="btn btn-save" id="btn-save-bottom" onclick="saveMember()">💾 Enregistrer</button>
+        <button class="btn btn-cancel" onclick="cancelAndReset()">↩️ Annuler</button>
+        <button class="btn" id="btn-delete-bottom" onclick="deleteMember()" style="display:none;background:var(--err);color:#fff;">🗑️ Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FENÊTRE RÉSERVATIONS & CONFIRMATIONS ============== -->
+  <div id="overlay-resa" class="hidden">
+    <div class="resa-mgr-box">
+      <h2>📋 Réservations &amp; Confirmations</h2>
+      <div class="frow" style="margin-bottom:10px;">
+        <div class="fitem" style="grid-column:1/-1;">
+          <label>Choisir une réservation liée à ce prof</label>
+          <select id="resa-select" onchange="onResaSelect()">
+            <option value="">— Sélectionnez —</option>
+          </select>
+        </div>
+      </div>
+      <div id="resa-panel" class="hidden">
+        <div class="note-box">Coordonnées du prof : <b id="resa-prof-coord"></b></div>
+        <div class="frow" id="resa-fields"></div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-save" onclick="saveResa()">💾 Enregistrer la réservation</button>
+          <button class="btn btn-cancel" onclick="closeResaPanel()">↩️ Fermer le formulaire</button>
+        </div>
+      </div>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-cancel" onclick="closeResaOverlay()">✖ Fermer la fenêtre</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FENÊTRE PAIEMENTS (bouton paiement manuel sur la fiche) ============== -->
+  <div id="overlay-paiement" class="hidden">
+    <div class="resa-mgr-box">
+      <h2>💳 Paiements</h2>
+      <div class="note-box">Alimente directement la table Airtable "Paiements" (la même table que l'écran séparé PAIEMENTS.html — rapport journalier + synchro Mollie). Sert à la saisie rapide d'un paiement (ex. virement manuel reçu) pendant qu'on regarde la fiche de ce prof.</div>
+      <div class="frow" style="margin-bottom:10px;">
+        <div class="fitem" style="grid-column:1/-1;">
+          <label>Choisir un paiement lié à ce prof</label>
+          <select id="paiement-select" onchange="onPaiementSelect()">
+            <option value="">— Sélectionnez —</option>
+          </select>
+        </div>
+      </div>
+      <div id="paiement-panel" class="hidden">
+        <div class="frow" id="paiement-fields"></div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-save" onclick="savePaiement()">💾 Enregistrer le paiement</button>
+          <button class="btn btn-cancel" onclick="closePaiementPanel()">↩️ Fermer le formulaire</button>
+        </div>
+      </div>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-cancel" onclick="closePaiementsOverlay()">✖ Fermer la fenêtre</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FENÊTRE APERÇU EMAIL (avant envoi) ============== -->
+  <div id="overlay-email" class="hidden">
+    <div class="email-box">
+      <h2 id="email-titre">📮 Aperçu de l'email</h2>
+      <label>Destinataire</label>
+      <input type="text" id="email-to" readonly>
+      <label>Objet</label>
+      <input type="text" id="email-subject">
+      <label>Message (modifiable avant envoi)</label>
+      <textarea id="email-body"></textarea>
+      <div class="email-status" id="email-status"></div>
+      <div style="margin-top:14px;">
+        <button class="btn btn-save" id="btn-email-send" onclick="sendEmailNow()">📤 Envoyer</button>
+        <button class="btn btn-cancel" onclick="closeEmailOverlay()">✖ Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== CAGNOTTE (2026-11-06, demande de Marc : « une vision de tout sur la fiche du prof ») ============== -->
+  <div id="overlay-cagnotte" class="hidden" onclick="if(event.target.id==='overlay-cagnotte')closeCagnotte()">
+    <div class="email-box cag-box">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h2 style="margin:0;flex:1;">💰 Cagnotte — <span id="cag-titre">—</span></h2>
+        <button class="btn" onclick="openCagnotte()">🔄 Actualiser</button>
+        <button class="btn btn-cancel" onclick="closeCagnotte()">✖ Fermer</button>
+      </div>
+      <div id="cag-statut" class="email-status" style="margin-top:6px;"></div>
+      <div class="cag-kpis" id="cag-kpis"></div>
+      <div class="cag-h">📜 Historique des mouvements <span id="cag-corr-btn"></span></div>
+      <div id="cag-corr-zone"></div>
+      <div id="cag-mvts"></div>
+      <div class="cag-h">🤝 Filleuls parrainés <a href="PARRAINAGES.html" target="_blank">→ case R Parrainages</a></div><div id="cag-par"></div>
+      <div class="cag-h">🚌 Visites de classes <a href="VISITES.html" target="_blank">→ case T Visites de classes</a></div><div id="cag-vis"></div>
+      <div class="cag-h">🛍️ Commandes boutique <a href="BOUTIQUE.html" target="_blank">→ case S Boutique</a></div><div id="cag-cmd"></div>
+      <div style="margin-top:14px;"><button class="btn btn-cancel" onclick="closeCagnotte()">✖ Fermer</button></div>
+    </div>
+  </div>
+
+  <!-- ============== PARRAINAGE (2026-11-04, réunion d'équipe : filleul 30 € au lieu de 45 €, parrain +10 € cagnotte) ============== -->
+  <div id="overlay-parrain" class="hidden">
+    <div class="email-box" style="max-width:900px;">
+      <h2>🤝 Parrainage — <span id="par-titre">—</span></h2>
+      <!-- 2026-11-05 (Marc) : boutons aussi en haut + lien vers le texte de base (MAILS STANDARDS) -->
+      <div id="par-boutons-haut" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px;">
+        <button class="btn btn-save" id="btn-par-enregistrer-haut" onclick="parEnregistrerHaut(this)">💾 Enregistrer le parrainage</button>
+        <button class="btn btn-cancel" onclick="closeParrainage()">✖ Fermer</button>
+        <a class="btn" href="MAILS STANDARDS.html#ouvrir=FP_Parrainage&amp;cat=Belge%20(FR)" target="_blank" style="text-decoration:none;" title="Ouvre MAILS STANDARDS sur le modèle « FICHIER PROFS — Parrainage : mail au filleul ». Après enregistrement, fermez puis rouvrez 🤝 Parrainage pour reprendre le nouveau texte.">✏️ Modifier le texte du mail</a>
+        <a class="btn" href="MAILS STANDARDS.html#ouvrir=FP_ParrainageMerci&amp;cat=Belge%20(FR)" target="_blank" style="text-decoration:none;" title="Ouvre MAILS STANDARDS sur le modèle « merci au parrain (+cagnotte) »">✏️ Texte du merci au parrain</a>
+      </div>
+      <div id="par-entete" style="font-size:13.5px;line-height:1.6;"></div>
+      <h3 style="color:var(--navy);margin:14px 0 6px;font-size:15px;">Ses filleuls</h3>
+      <div id="par-liste" style="font-size:13px;">—</div>
+      <div class="email-status" id="par-statut-liste"></div>
+      <div id="par-nouveau">
+        <h3 style="color:var(--navy);margin:16px 0 4px;font-size:15px;">➕ Nouveau filleul</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div style="flex:2;min-width:200px;"><label>Prénom et nom du filleul</label><input type="text" id="par-f-nom"></div>
+          <div style="flex:2;min-width:220px;"><label>E-mail du filleul</label><input type="text" id="par-f-email"></div>
+          <div style="flex:1;min-width:150px;"><label>Pays</label><select id="par-f-pays" style="width:100%;padding:7px;" onchange="parPreparerMail()"><option>Belgique</option><option>Luxembourg</option></select></div>
+          <div style="width:110px;"><label>Prix (€)</label><input type="text" id="par-f-prix" value="30" oninput="this.dataset.manuel='1';parPreparerMail()"></div>
+        </div>
+        <label>Objet du mail au filleul</label>
+        <input type="text" id="par-mail-objet">
+        <label>Message au filleul (modifiable avant envoi)</label>
+        <textarea id="par-mail-corps" style="min-height:220px;"></textarea>
+        <label style="font-weight:400;"><input type="checkbox" id="par-mail-envoyer" checked> envoyer ce mail au filleul (sinon, le parrainage est seulement enregistré)</label>
+        <div class="email-status" id="par-statut"></div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-save" id="btn-par-enregistrer" onclick="parEnregistrer()">💾 Enregistrer le parrainage</button>
+          <button class="btn btn-cancel" onclick="closeParrainage()">✖ Fermer</button>
+          <a class="btn" href="MAILS STANDARDS.html#ouvrir=FP_Parrainage&amp;cat=Belge%20(FR)" target="_blank" style="text-decoration:none;" title="Ouvre MAILS STANDARDS sur le modèle du mail au filleul">✏️ Modifier le texte du mail</a>
+        </div>
+      </div>
+      <div id="par-ferme-seul" class="hidden" style="margin-top:12px;"><button class="btn btn-cancel" onclick="closeParrainage()">✖ Fermer</button></div>
+    </div>
+  </div>
+
+  <!-- ============== FENÊTRE ENVOI GROUPÉ (même mail à tous les membres cochés) ============== -->
+  <div id="overlay-bulk" class="hidden">
+    <div class="resa-mgr-box" style="max-width:640px;">
+      <h2>📤 Envoi groupé — mail aux membres cochés</h2>
+      <div class="note-box">
+        Le même modèle sera envoyé, un par un, à chaque membre coché — chacun reçoit sa propre version (nom, prénom... personnalisés automatiquement). Rien n'est envoyé tant que tu n'as pas cliqué sur "Envoyer" ci-dessous et confirmé.
+      </div>
+      <div class="frow">
+        <div class="fitem" style="grid-column:1/-1;">
+          <label>Modèle de mail</label>
+          <select id="bulk-template" onchange="updateBulkPreview()">
+            <option value="adresse">📮 Adresse incorrecte</option>
+            <option value="paiement">💰 Paiement reçu</option>
+            <option value="rappel">⚠️ Rappel paiement</option>
+            <option value="franceRenouv">🇫🇷 Paiement FRANCE (renouvellement 2027)</option>
+            <option value="echecPaiement">❌ Paiement échoué</option>
+          </select>
+        </div>
+      </div>
+      <label>Objet</label>
+      <input type="text" id="bulk-subject" readonly>
+      <label>Aperçu (exemple avec le 1er destinataire — chacun recevra sa propre version)</label>
+      <textarea id="bulk-body-preview" readonly></textarea>
+      <label>Destinataires</label>
+      <div id="bulk-recipients" style="font-size:12.5px;color:#333;max-height:140px;overflow:auto;border:1px solid #ddd;border-radius:6px;padding:6px 8px;"></div>
+      <div class="email-status" id="bulk-status" style="margin-top:10px;"></div>
+      <div style="margin-top:14px;">
+        <button class="btn btn-save" id="btn-bulk-send" onclick="sendBulkEmails()">📤 Envoyer à tous les cochés</button>
+        <button class="btn btn-cancel" onclick="closeBulkOverlay()">✖ Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== FENÊTRE RECHERCHER / REMPLACER (en masse) ============== -->
+  <div id="overlay-replace" class="hidden">
+    <div class="resa-mgr-box" style="max-width:640px;">
+      <h2>🔁 Rechercher / Remplacer</h2>
+      <div class="note-box">
+        S'applique à TOUS les résultats actuellement affichés dans la Liste (après recherche + filtres actifs). Lance d'abord ta recherche (ex. Code, Année...), ferme cette fenêtre si besoin pour l'ajuster, puis reviens ici. Le "Champ à vérifier" est optionnel : laisse-le vide pour appliquer à tous les résultats de la recherche, ou choisis-le pour ne remplacer que les lignes où ce champ a la "Valeur actuelle" indiquée. Le "Champ à modifier" peut être différent : c'est là que la "Nouvelle valeur" sera écrite.
+      </div>
+      <div id="rep-scope" style="font-size:12.5px;color:#555;margin-bottom:10px;"></div>
+      <div class="frow">
+        <div class="fitem">
+          <label>Champ à vérifier (optionnel)</label>
+          <select id="rep-champ-check"><option value="">— Aucun (tous les résultats) —</option></select>
+        </div>
+        <div class="fitem">
+          <label>Valeur actuelle (optionnel)</label>
+          <input type="text" id="rep-ancienne" placeholder="laisser vide = tous les résultats">
+        </div>
+        <div class="fitem" style="grid-column:1/-1;">
+          <label>Champ à modifier (destination)</label>
+          <select id="rep-champ"><option value="">— Choisir un champ —</option></select>
+        </div>
+        <div class="fitem" style="grid-column:1/-1;">
+          <label>Nouvelle valeur</label>
+          <input type="text" id="rep-nouvelle" placeholder="valeur à appliquer">
+        </div>
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-blue" onclick="previewReplace()">👁️ Prévisualiser</button>
+        <button class="btn btn-save" id="btn-rep-apply" onclick="applyReplace()" disabled>✅ Appliquer</button>
+        <button class="btn btn-cancel" onclick="closeReplaceOverlay()">✖ Fermer</button>
+      </div>
+      <div class="email-status" id="rep-status" style="margin-top:10px;"></div>
+      <div id="rep-preview" style="font-size:12.5px;color:#333;margin-top:8px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====================== OVERLAY LOGIN PIN ====================== -->
+<div id="overlay-pin" class="hidden">
+  <div class="pin-box">
+    <div class="pin-logo">EDUCPASS</div>
+    <h2>🔐 Accès sécurisé</h2>
+    <label>Agent :</label>
+    <select id="pin-agent">
+      <option value="">— Sélectionnez —</option>
+      <option>MARC</option>
+      <option>MAÏTE</option>
+      
+      <option>VANESSA</option>
+    </select>
+    <label>Code PIN (4 chiffres) :</label>
+    <input type="password" id="pin-code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="••••" autocomplete="off" oninput="if(this.value.length===4)loginPin()">
+    <div id="pin-error" class="pin-err"></div>
+    <button class="pin-btn" onclick="loginPin()">Connexion →</button>
+  </div>
+</div>
+
+<!-- ====================== OVERLAY GESTION PINS (MARC uniquement) ====================== -->
+<div id="overlay-pin-mgr" class="hidden">
+  <div class="pin-mgr-box">
+    <h2>🔑 Gestion des codes PIN</h2>
+    <div class="pin-row"><label>MARC :</label><input type="password" id="pm-marc" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off"></div>
+    <div class="pin-row"><label>MAÏTE :</label><input type="password" id="pm-maite" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off"></div>
+    <div class="pin-row"><label>VANESSA :</label><input type="password" id="pm-vanessa" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off"></div>
+    <div class="pin-err" id="pm-msg"></div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="btn btn-cancel" onclick="closeGestionPins()">Annuler</button>
+      <button class="btn btn-save" onclick="saveGestionPins()">💾 Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  CONFIG AIRTABLE — passe désormais par un proxy Cloudflare Worker qui
+//  garde le jeton Airtable caché côté serveur (jamais exposé dans ce
+//  fichier ni visible via "Afficher le code source"). Le Worker ne
+//  fait que relayer vers Airtable en ajoutant lui-même le jeton.
+// ══════════════════════════════════════════════════════════
+const PROXY = '/api/profs';
+const BASE  = 'appWCfo8WBkMGUuc2';
+const TBL   = 'tbl3e83BINBUCkhMH';
+const API   = `${PROXY}/v0/${BASE}/${TBL}`;
+const HDRS  = {'Content-Type':'application/json'};
+
+// Table "Réservations & Confirmations" (liée aux Profs) — utilisée pour le
+// sélecteur de réservations sur la fiche. PDF imprimables = livrable séparé.
+const RESA_TBL = 'tblWNj2tZj4CZxsuP';
+const RESA_API = `${PROXY}/v0/${BASE}/${RESA_TBL}`;
+
+// Envoi d'emails (adresse incorrecte / paiement reçu) — même Worker Cloudflare,
+// nouvelle route dédiée qui appelle Resend côté serveur avec la clé API cachée
+// (même principe que le jeton Airtable : jamais visible dans ce fichier).
+const EMAIL_API = `${PROXY}/send-email`;
+
+// ══════════════════════════════════════════════════════════
+//  CHAMPS — mapping id Airtable <-> clé DOM <-> libellé <-> type
+//  NOTE IMPORTANTE : la table Profs contient ~23 200 lignes (contre
+//  ~1000 côté Attractions). On NE charge donc JAMAIS tout en mémoire :
+//  chaque recherche interroge Airtable avec une formule filtrée
+//  (voir doSearch()), et l'export CSV ne porte que sur les résultats
+//  affichés à l'écran, pas sur toute la base.
+// ══════════════════════════════════════════════════════════
+const CHOICES = {
+  statut: ['Actif','Retraité','Prof relais','Comité','ACTIF','Statut'],
+  probleme: ['PAS DE PROBLEME','DESINSCRIPTION','PROBLEME à vérifier','PROBLEME code 999','PROBLEME code 900','Problème','PROBLEPAS DE PROBLEMEME à vérifier'],
+  langue: ['FR','NL','DE','LU','FF','Langue'],
+  federation: ['Fédération Wallonie-Bruxelles','Fédération Wallonie-Bruxelles sans Matricule','Vlaamse gemeenschap','Communauté Flamande','Communauté Flamande sans Matricule','Enseignant français','Enseignant luxembourgeois','Enseignant germanophone','Fédération','Federation Wallonie-Bruxelles']
+};
+
+// Choix des champs singleSelect de la table Réservations & Confirmations
+// (les 4 valeurs existantes de "Type" suffisent — confirmé par Marc, pas
+// besoin d'ajouter Cracovie/Inde/Beauvechain pour l'instant).
+const RESA_CHOICES = {
+  type: ['Sardaigne','Astérix','Futuroscope','Profs-Contacts'],
+  modepaiement: ['Aux échéances demandées','Par mensualité','250 € par mois','150 € par mois'],
+  statutresa: ['Confirmé','En attente','Annulé']
+};
+
+const SECTIONS = [
+  {title:'Identité', fields:[
+    ['fldJXdSf8R0jebj4R','nom','Nom','text'],
+    ['fld5nkGdGAHBYaREe','prenom','Prénom','text'],
+    ['fldDGvawJ2OVDahqP','matricule','N° matricule','text'],
+    ['flduyaF2E9lV1APP5','naissance','Date de naissance','text'],
+    ['fldCkcXCKGApacCZM','langue','Langue','select:langue'],
+    ['fldk43F6qdZmtRB4a','federation','Fédération','select:federation'],
+  ]},
+  {title:'Coordonnées', fields:[
+    ['fldjY3SgvJsG4lJul','rue','Rue','text'],
+    ['fldmDaQM5TcT8tk4I','nmaison','N° maison','text'],
+    ['fldeGAIch9nWdERoh','cp','CP','text'],
+    ['fldEgejAPrVQF7MuF','ville','Ville','text'],
+    ['fld3ZvYWPpP6zrpWz','tel','Téléphone','text'],
+    ['fldDwi0VXgLg66ydt','gsm','GSM','text'],
+    ['fld2xVdHX8N6kWJZV','email','Email','text'],
+  ]},
+  {title:'Enseignement', fields:[
+    ['fldD15z5di5ZLX8d4','niveau','Niveau','text'],
+    ['fldvVztzyHfDj5vKK','branche','Branche','text'],
+    ['fldq5ZUxCvviR3mnJ','autreniveau',"Autre(s) niveau(x)",'text'],
+    ['fldZU8bGWGZSLEhGh','autrebranche',"Autre(s) branche(s)",'text'],
+  ]},
+  {title:'Statut & suivi', fields:[
+    ['fldNcZS21o9aKm9kf','statut','Statut','select:statut'],
+    ['fldJgMZuqyE1yVxa0','probleme','Problème','select:probleme'],
+    ['fldnuMEtKlfiS7MTW','code','Code','number'],
+    ['fldih9wNDgjRhAUIe','controleid','Contrôle ID','text'],
+    ['fldwyGIzVRvvfxYKb','operateur','Opérateur','text'],
+    ['fldLPWo2RnpWf2qtW','etablissement','N° établissement','number'],
+    ['fldTZAwBOZ9r6STOX','actiondir','Action direction','number'],
+    ['fldVKpHtb2Tj1G9tM','tri2','Clé de tri 2','number'],
+  ]},
+  {title:'Paiement', fields:[
+    ['fldbSgslspYE5le4Z','annee','Année','numtext'],
+    ['fldU5X9CD1DCoHZy0','selection','Sélection','text'],
+    ['fldzx5EdPg3ugcQXd','tri3','Clé de tri 3','text'],
+    ['fldz5Hi1nDNLvSH5N','tri4','Clé de tri 4','text'],
+    ['fldYpwabCtlt9esnQ','paye','Payé','number'],
+    ['fldqIs6Y2ebWFDg62','datepaiement','Date de paiement','date'],
+    ['fldMYWTiBVzMG41fN','transaction','Transaction','text'],
+  ]},
+  {title:'Campagne promotion', color:'mauve', fields:[
+    ['flda3oigFxtPsB253','dateenvoinews','Date envoi 1','date'],
+    ['fldY3ZyTFLKajj1WT','dateenvoi2','Date envoi 2','date'],
+    ['fldNcrgYuNmvWyyF4','envoi2','Envoi 2','number'],
+    ['fldgMqgleSXMPJG4T','newsletter','Newsletter','number'],
+    ['fldb2FG2H2Cf1eHZK','noneducnews','Envoi NEWS','number'],
+    ['fld2B6aVy4t1FiI73','codeed','Code ED','number'],
+    ['fldtl5JQnfY9dMYJn','codesms','Code SMS','number:readonly'],
+  ]},
+  {title:'Cadeaux & envois', fields:[
+    ['fldnxZJW1MYYDijOV','brochures','Brochures','number'],
+    ['fld1cMmXoVDYA7ijz','vip','Carte VIP','number'],
+    ['fldw7hHvzXddD5BlA','envoivip','Envoi carte VIP','number'],
+    ['fld8WytPOryoaSZmm','dateenvoivip','Date envoi carte VIP','date'],
+    ['fldxO4eD5iot5UxE8','envoicoupons','Envoi coupons','number'],
+    ['fldu8p3hWQYIuaTAi','dateenvoicoupons','Date envoi coupons','date'],
+    ['fldFGOaPyHuh90vLC','codecoupons','Code coupons','number'],
+    ['fldSANXmGXV6tR7yM','passeport','Passeport','number'],
+    ['fld5n3zYX2tb4jztV','passeportgratuit','Passeport gratuit','number'],
+    ['fldp6zWHRnPmtgjKN','dateenvoicadeau','Date envoi cadeau','date'],
+    ['fldeVTdK0tnkarmYU','cadeauparrainage','Cadeau parrainage','text'],
+    ['fldGIJ0K3CRgYOR2A','parrainage','Parrainage','text'],
+    ['fld17igtQyMai3WMP','codeambassadeur','Code Ambassadeur','number'],
+    ['fldHjzw84pj5a17nS','ambassadeur','Ambassadeur','number'],
+    ['fldMfJ9IAlOt9YWue','coderappel','Code Rappel','number'],
+    ['fldvpfUh1tvugwPwu','dateenvoirappel','Date envoi rappel','date'],
+  ]},
+  {title:'Système', fields:[
+    ['fld27fyNwjrxACB8H','mdpcrypte','Mot de passe (crypté)','text'],
+    ['fld7PsmgUd0dyDqYQ','datecreation','Date de création','date'],
+    ['fldHahB2gLpJ2LEjM','datemodif','Date de modification','date'],
+    ['fldoMQ9wjOZJVFBg5','syncwindev','Dernière synchro WinDev','text'],
+    ['fldpf5Y6ocLyM6MjL','remarque','Remarque','textarea'],
+  ]},
+];
+const FLD_NMEMBRE = 'fldZW7jn18xbvyLgf';
+const FLD_NOMMAJ  = 'fldJ4Oxd0dc1Wn45s'; // formule, lecture seule
+const FLD_RESAS   = 'fldSnaOB0UODUTXRi'; // lien vers Réservations & Confirmations
+
+// Champs du formulaire "Réservations & Confirmations" affiché sur la fiche prof.
+// Clé "referenceresa" = champ primaire côté Airtable (Référence), texte libre,
+// mais NE DOIT JAMAIS être vide à l'enregistrement (contrôlé dans saveResa()).
+const RESA_SECTIONS = [
+  ['fldkO2hsS8toTvoVR','referenceresa','Référence','text'],
+  ['fldFTYCPrcRxFyhKP','typeresa','Type','select:type'],
+  ['fld7JSuIMCM900LEa','titre','Concerne / Titre','text'],
+  ['fldcIwXfNnAdd0nXg','dates','Dates','textarea'],
+  ['fld3f6D246OGqQVzJ','details','Détails du voyage','textarea'],
+  ['fldUnzUVpC5PBeYXh','modepaiement','Mode de paiement','select:modepaiement'],
+  ['fld6SlO35cEbONy7l','reduction','Réduction personnel','number'],
+  ['fldWhpEMrsMeLgk2n','montant','Montant','number'],
+  ['fldM1gKxZMebo0XTu','refpaiement','Référence paiement','text'],
+  ['fldmJPoobCoeiL0yJ','datepaiementresa','Date de paiement','date'],
+  ['fldyIl4ezdZlh3QFm','statutresa','Statut réservation','select:statutresa'],
+  ['fld28VL3QdRNpxCnN','remarqueresa','Remarque','textarea'],
+];
+
+// Colonnes filtrables dans la vue liste (id, libellé)
+const FILTER_FIELDS = [
+  ['Nom','nom'],['Prénom','prenom'],['N° matricule','matricule'],['Ville','ville'],['Sélection','selection'],['Clé de tri 4','tri4'],
+  ['Code','code'],['Année','annee'],['Niveau','niveau'],['Branche','branche'],
+  ['Langue','langue'],['Fédération','federation'],['Email','email'],['GSM','gsm']
+];
+
+// ══════════════════════════════════════════════════════════
+//  ÉTAT
+// ══════════════════════════════════════════════════════════
+let lastResults = [];   // enregistrements du dernier fetch (recherche)
+let curId = null;       // recordId Airtable en cours d'édition
+let _memberLoading = false;
+let _dirty = false;
+
+// Les messages "en cours" (recherche, chargement...) s'affichent en grand dans un
+// rectangle centré (plus visible), demandé par Marc. Les autres messages (erreurs,
+// confirmations, indications) restent dans la petite barre de statut comme avant.
+function setSt(msg){
+  document.getElementById('st-bar').textContent = msg || '';
+  const box = document.getElementById('overlay-loading');
+  const isLoading = !!msg && (msg.indexOf('🔎')===0 || msg.indexOf('⏳')===0);
+  if(isLoading){
+    document.getElementById('loading-msg').textContent = msg;
+    box.classList.remove('hidden');
+  } else {
+    box.classList.add('hidden');
+  }
+}
+function esc(s){ return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"'); }
+function fld(sec,key){ return document.getElementById('f-'+key); }
+
+// ══════════════════════════════════════════════════════════
+//  APPELS AIRTABLE
+// ══════════════════════════════════════════════════════════
+async function atFetch(url, opts){
+  const r = await fetch(url, Object.assign({headers:HDRS}, opts||{}));
+  if(!r.ok){
+    const t = await r.text().catch(()=> '');
+    throw new Error('Airtable '+r.status+' : '+t.slice(0,200));
+  }
+  return r.json();
+}
+
+// ══════════════════════════════════════════════════════════
+//  RÉINITIALISATION DE MOT DE PASSE (2026-09-14)
+//  ------------------------------------------------------------
+//  Génère un hash strictement au même format que celui vérifié par le
+//  Worker Cloudflare (pbkdf2$<itérations>$<sel base64>$<hash base64>,
+//  PBKDF2-SHA256, 100000 itérations) — voir genererHashMotDePasse() dans
+//  le Worker. Réservé à MARC (bouton masqué sinon, voir _setAgentSession).
+//  IMPORTANT : ce nombre (100000) doit rester identique à celui du Worker.
+//  Cloudflare Workers plafonne PBKDF2 à 100000 itérations ; comme c'est le
+//  Worker qui vérifie ensuite le mot de passe à la connexion, un hash généré
+//  ici avec plus d'itérations serait ensuite impossible à vérifier (la
+//  connexion de l'enseignant échouerait avec une erreur serveur).
+// ══════════════════════════════════════════════════════════
+function _bytesToBase64(octets){
+  let binaire = '';
+  for (let i = 0; i < octets.length; i++) binaire += String.fromCharCode(octets[i]);
+  return btoa(binaire);
+}
+
+async function genererHashMotDePasse(motDePasse, iterations = 100000){
+  const sel = crypto.getRandomValues(new Uint8Array(16));
+  const materiau = await crypto.subtle.importKey('raw', new TextEncoder().encode(motDePasse), 'PBKDF2', false, ['deriveBits']);
+  const bitsDerives = await crypto.subtle.deriveBits({name:'PBKDF2', salt:sel, iterations, hash:'SHA-256'}, materiau, 256);
+  return 'pbkdf2$'+iterations+'$'+_bytesToBase64(sel)+'$'+_bytesToBase64(new Uint8Array(bitsDerives));
+}
+
+async function resetPasswordDefault(){
+  if(sessionStorage.getItem('auth_agent')!=='MARC') return;
+  if(!curId){ setSt('Aucune fiche chargée.'); return; }
+  const nom = document.getElementById('fiche-titre').textContent;
+  const MOT_DE_PASSE_DEFAUT = 'Educpass';
+  if(!confirm('Réinitialiser le mot de passe de "'+nom+'" au mot de passe par défaut "'+MOT_DE_PASSE_DEFAUT+'" ?\n\nL\'enseignant pourra le modifier lui-même une fois connecté (espace "Mon compte").\n\nÀ communiquer uniquement par écrit (email), jamais par téléphone.')) return;
+  setSt('⏳ Réinitialisation en cours...');
+  try{
+    const hash = await genererHashMotDePasse(MOT_DE_PASSE_DEFAUT);
+    await atFetch(API+'/'+curId, {method:'PATCH', body: JSON.stringify({fields:{'Mot de passe (hash sécurisé)': hash}})});
+    setSt('✅ Mot de passe réinitialisé à "'+MOT_DE_PASSE_DEFAUT+'".');
+  }catch(e){ setSt('❌ '+e.message); }
+}
+
+// Plafond de sécurité : au-delà, on arrête de charger (Airtable pagine par 100).
+// Relevé le 2026-08-18 (300 -> 15000) pour permettre à Marc d'extraire de grandes
+// listes (ex : tous les profs actifs pour un envoi de newsletter/brochure postale).
+const MAX_RESULTS = 15000;
+
+async function searchRecords(formula, onProgress){
+  let all = [], offset;
+  do{
+    const params = new URLSearchParams({pageSize:'100', filterByFormula: formula});
+    if(offset) params.set('offset', offset);
+    const data = await atFetch(API+'?'+params.toString());
+    all = all.concat(data.records||[]);
+    offset = data.offset;
+    if(onProgress) onProgress(all.length);
+  } while(offset && all.length < MAX_RESULTS);
+  return all;
+}
+
+// ══════════════════════════════════════════════════════════
+//  RECHERCHE
+// ══════════════════════════════════════════════════════════
+let _searchTimer=null;
+function onSearchInput(){
+  clearTimeout(_searchTimer);
+  _searchTimer = setTimeout(doSearch, 450);
+}
+
+// Critères exacts combinables (interrogent Airtable directement, pas seulement
+// les résultats déjà chargés) : Code, Newsletter, Code SMS, Code NEWS
+// (= champ "Envoi NEWS", renommé le 2026-08-29, ex-"Non Educ News"), Clé de
+// tri 2 (numériques, égalité) et Clé de tri 3 (texte, égalité). Code / Année /
+// N° matricule / N° membre supportent en plus un opérateur de comparaison
+// (=, >, >=, <, <=) via un menu déroulant dédié.
+function buildStructuredConditions(){
+  const conds = [];
+  const numericMap = [
+    ['flt-newsletter','Newsletter'],
+    ['flt-codesms','Code SMS'], ['flt-codenews','Envoi NEWS'], ['flt-tri2','Clé de tri 2'],
+  ];
+  numericMap.forEach(([id,fieldName])=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const v = el.value.trim();
+    if(v==='') return;
+    const n = Number(v);
+    conds.push(isNaN(n) ? `{${fieldName}}="${esc(v)}"` : `{${fieldName}}=${n}`);
+  });
+  const tri3 = document.getElementById('flt-tri3');
+  if(tri3 && tri3.value.trim()!==''){
+    conds.push(`{Clé de tri 3}="${esc(tri3.value.trim())}"`);
+  }
+  const tri4 = document.getElementById('flt-tri4');
+  if(tri4 && tri4.value.trim()!==''){
+    conds.push(`{Clé de tri 4}="${esc(tri4.value.trim())}"`);
+  }
+  // Critères avec opérateur de comparaison choisi par Marc (=, >, >=, <, <=).
+  const ALLOWED_OPS = ['=','>','>=','<','<='];
+  const rangeMap = [
+    ['flt-code','flt-code-op','Code'],
+    ['flt-annee','flt-annee-op','Année'],
+    ['flt-membre','flt-membre-op','N° membre'],
+  ];
+  rangeMap.forEach(([valId,opId,fieldName])=>{
+    const valEl = document.getElementById(valId);
+    if(!valEl) return;
+    const v = valEl.value.trim();
+    if(v==='') return;
+    const opEl = document.getElementById(opId);
+    let op = opEl ? opEl.value : '=';
+    if(!ALLOWED_OPS.includes(op)) op = '=';
+    const n = Number(v);
+    if(isNaN(n)){
+      // Valeur non numérique saisie : seule l'égalité texte a un sens, quel
+      // que soit l'opérateur choisi dans le menu.
+      conds.push(`{${fieldName}}="${esc(v)}"`);
+    } else {
+      conds.push(`{${fieldName}}${op}${n}`);
+    }
+  });
+  // N° matricule : recherche par PRÉFIXE plutôt que par égalité stricte
+  // (2026-08-29, demande de Marc) — tape juste les 7 premiers chiffres
+  // (catégorie + date de naissance AAMMJJ, voir plus bas) au lieu du
+  // matricule complet ; tape le matricule complet et ça reste équivalent à
+  // une égalité exacte. Le menu d'opérateur reste disponible pour une
+  // comparaison numérique classique (>, >=, <, <=) si besoin — seul "="
+  // bascule en recherche par préfixe.
+  const matricEl = document.getElementById('flt-matricule');
+  if(matricEl && matricEl.value.trim()!==''){
+    const v = matricEl.value.trim();
+    const opEl = document.getElementById('flt-matricule-op');
+    let op = opEl ? opEl.value : '=';
+    if(!ALLOWED_OPS.includes(op)) op = '=';
+    if(op === '='){
+      conds.push(`LEFT({N° matricule}&"",${v.length})="${esc(v)}"`);
+    } else {
+      const n = Number(v);
+      conds.push(isNaN(n) ? `{N° matricule}="${esc(v)}"` : `{N° matricule}${op}${n}`);
+    }
+  }
+  // Date de modification : même menu d'opérateur (=, >, >=, <, <=), mais
+  // comparaison de date via IS_SAME/IS_AFTER/IS_BEFORE (Airtable ne compare
+  // pas un champ date directement avec >/< comme un nombre). Granularité
+  // jour (2026-08-29), pas l'heure exacte.
+  const dateRangeMap = [
+    ['flt-datemodif','flt-datemodif-op','Date de modification'],
+  ];
+  dateRangeMap.forEach(([valId,opId,fieldName])=>{
+    const valEl = document.getElementById(valId);
+    if(!valEl) return;
+    const raw = valEl.value.trim();
+    if(raw==='') return;
+    const iso = parseFlexibleDate(raw);
+    if(!iso) return; // date invalide/incomplète : critère ignoré plutôt que de casser la recherche
+    const opEl = document.getElementById(opId);
+    let op = opEl ? opEl.value : '=';
+    if(!ALLOWED_OPS.includes(op)) op = '=';
+    const f = `{${fieldName}}`, d = `"${iso}"`;
+    switch(op){
+      case '>': conds.push(`IS_AFTER(${f},${d})`); break;
+      case '<': conds.push(`IS_BEFORE(${f},${d})`); break;
+      case '>=': conds.push(`OR(IS_SAME(${f},${d},'day'),IS_AFTER(${f},${d}))`); break;
+      case '<=': conds.push(`OR(IS_SAME(${f},${d},'day'),IS_BEFORE(${f},${d}))`); break;
+      default: conds.push(`IS_SAME(${f},${d},'day')`);
+    }
+  });
+  // (2026-08-29, demande de Marc) La recherche par matricule ne doit
+  // s'opérer que via la case "N° matricule" elle-même, pas via d'autres
+  // cases — l'ancien encodeur "Catégorie matricule" + "Date de naissance"
+  // (qui reconstituait aussi un préfixe de matricule depuis 2 autres cases)
+  // a donc été retiré ; voir le bloc "N° matricule" ci-dessus qui gère
+  // maintenant seul la recherche par préfixe.
+  return conds;
+}
+
+function buildSearchFormula(term){
+  const structured = buildStructuredConditions();
+  const t = term && term.trim() ? term.trim() : '';
+  const allConds = [];
+  if(t){
+    const esc1 = esc(t), escl = esc(t.toLowerCase());
+    allConds.push(`OR(SEARCH("${escl}",LOWER({Nom}&"")),SEARCH("${escl}",LOWER({Prénom}&"")),SEARCH("${escl}",LOWER({N° matricule}&"")),SEARCH("${esc1}",{N° membre}&""),SEARCH("${escl}",LOWER({Ville}&"")),SEARCH("${escl}",LOWER({Email}&"")),SEARCH("${escl}",LOWER({GSM}&"")))`);
+  }
+  allConds.push(...structured);
+  if(!allConds.length) return null;
+  return allConds.length===1 ? allConds[0] : `AND(${allConds.join(',')})`;
+}
+
+// Numéro de génération de la recherche en cours. Si l'utilisateur tape assez
+// lentement, chaque terme intermédiaire (ex. "d", puis "du", puis "dumont") peut
+// déclencher SA PROPRE recherche (au-delà du délai anti-rebond de 450ms). Comme ce
+// sont des requêtes réseau indépendantes, rien ne garantit qu'elles reviennent dans
+// l'ordre : une recherche large ("d", qui remonte beaucoup plus de profs et prend
+// donc plus de temps à paginer) peut très bien répondre APRÈS une recherche plus
+// précise lancée ensuite ("dumont"), et écraser le bon résultat avec un résultat
+// obsolète. On numérote chaque recherche et on ignore toute réponse qui n'est plus
+// la plus récente lancée.
+let _searchGen = 0;
+
+async function doSearch(){
+  clearTimeout(_searchTimer); // annule toute recherche différée en attente (évite qu'elle écrase une fiche déjà ouverte)
+  const myGen = ++_searchGen;
+  const term = document.getElementById('rch').value;
+  const formula = buildSearchFormula(term);
+  if(!formula){
+    if(myGen !== _searchGen) return;
+    setSt('Tape au moins un nom/ville/N°, ou remplis un critère exact (Code, Année…) pour lancer une recherche.');
+    lastResults = []; renderTable(); showView('liste');
+    return;
+  }
+  setSt('🔎 Recherche en cours...');
+  try{
+    const recs = await searchRecords(formula, n=>{ if(myGen===_searchGen) setSt(`⏳ Chargement en cours... ${n} résultat(s) trouvé(s) jusqu'ici`); });
+    if(myGen !== _searchGen) return; // une recherche plus récente a été lancée entre-temps : on ignore ce résultat obsolète
+    lastResults = recs;
+    document.getElementById('rch-count').textContent = recs.length>=MAX_RESULTS
+      ? MAX_RESULTS+'+ résultats — affinez votre recherche'
+      : recs.length+' résultat(s)';
+    renderTable();
+    showView('liste');
+    setSt('');
+  }catch(e){ if(myGen===_searchGen) setSt('❌ '+e.message); }
+}
+
+function populateFilterSelects(){
+  ['f-champ1','f-champ2'].forEach(id=>{
+    const sel = document.getElementById(id);
+    if(sel.options.length>1) return;
+    FILTER_FIELDS.forEach(([label,key])=>{
+      const o=document.createElement('option'); o.value=key; o.textContent=label; sel.appendChild(o);
+    });
+  });
+}
+
+function valueForKey(fields, key){
+  // Retrouve la valeur affichable pour une clé de filtre/colonne à partir des fields Airtable
+  const map = {
+    nom:'Nom', prenom:'Prénom', matricule:'N° matricule', ville:'Ville', cp:'CP', selection:'Sélection', statut:'Statut', code:'Code',
+    annee:'Année', niveau:'Niveau', branche:'Branche', langue:'Langue', federation:'Fédération',
+    tri2:'Clé de tri 2', tri3:'Clé de tri 3', tri4:'Clé de tri 4', email:'Email', gsm:'GSM'
+  };
+  const name = map[key];
+  let v = fields[name];
+  if(v && typeof v === 'object' && v.name) v = v.name;
+  return v==null ? '' : String(v);
+}
+
+// Tri cliquable des colonnes du tableau de résultats (2026-08-24).
+// sortState.col = clé de la colonne triée (ou null = ordre naturel du fetch),
+// sortState.dir = 1 (croissant) ou -1 (décroissant).
+let sortState = { col: null, dir: 1 };
+const SORT_KEYS = ['membre','matricule','nom','prenom','ville','selection','tri4','code','annee','niveau','branche','email','gsm'];
+
+function getSortValue(f, key){
+  switch(key){
+    case 'membre': return f['N° membre'];
+    case 'matricule': return f['N° matricule'];
+    case 'nom': return f['Nom'];
+    case 'prenom': return f['Prénom'];
+    case 'ville': return f['Ville'];
+    case 'selection': return f['Sélection'];
+    case 'tri4': return f['Clé de tri 4'];
+    case 'code': return f['Code'];
+    case 'annee': return f['Année'];
+    case 'niveau': return f['Niveau'];
+    case 'branche': return f['Branche'];
+    case 'email': return f['Email'];
+    case 'gsm': return f['GSM'];
+    default: return '';
+  }
+}
+
+// Compare deux valeurs : numériquement si les deux ressemblent à des nombres
+// (N° membre, Année…), sinon alphabétiquement (accents/casse ignorés).
+function compareValues(a,b){
+  const sa = a==null?'':String(a), sb = b==null?'':String(b);
+  const na = Number(sa), nb = Number(sb);
+  const bothNumeric = sa.trim()!=='' && sb.trim()!=='' && !isNaN(na) && !isNaN(nb);
+  if(bothNumeric) return na-nb;
+  return sa.localeCompare(sb, 'fr', {sensitivity:'base', numeric:true});
+}
+
+function sortTable(key){
+  if(sortState.col === key) sortState.dir = -sortState.dir;
+  else { sortState.col = key; sortState.dir = 1; }
+  renderTable();
+}
+
+function updateSortIndicators(){
+  SORT_KEYS.forEach(k=>{
+    const th = document.getElementById('th-'+k);
+    if(!th) return;
+    if(!th.dataset.label) th.dataset.label = th.textContent.trim();
+    th.textContent = th.dataset.label + (sortState.col===k ? (sortState.dir===1?' ▲':' ▼') : '');
+  });
+}
+
+function renderTable(){
+  // Note : Code/Année/Newsletter/Code SMS/Code NEWS/Tri 2/Tri 3 sont désormais
+  // des critères exacts appliqués directement dans la requête Airtable (voir
+  // buildStructuredConditions()) — lastResults les respecte déjà. Seuls les 2
+  // filtres génériques ci-dessous s'appliquent en plus, localement, sur ces résultats.
+  const c1=document.getElementById('f-champ1').value, v1=document.getElementById('f-val1').value.toLowerCase();
+  const c2=document.getElementById('f-champ2').value, v2=document.getElementById('f-val2').value.toLowerCase();
+  // 'non' (défaut) = masque automatiquement les membres déjà cochés (envoi fait) de la
+  // liste ; 'oui' = affiche seulement les cochés (relecture) ; 'tous' = pas de filtre.
+  // (2026-09-05, demande de Marc : la ligne doit disparaître dès qu'on la coche.)
+  const coche = document.getElementById('f-coche').value;
+  let rows = lastResults;
+  if(c1 && v1) rows = rows.filter(r=>valueForKey(r.fields,c1).toLowerCase().includes(v1));
+  if(c2 && v2) rows = rows.filter(r=>valueForKey(r.fields,c2).toLowerCase().includes(v2));
+  if(coche==='oui' || coche==='non'){
+    const checkedSetFilter = loadMailCheckedSet();
+    rows = rows.filter(r=> checkedSetFilter.has(r.id) === (coche==='oui'));
+  }
+  if(sortState.col){
+    rows = rows.slice().sort((a,b)=>sortState.dir*compareValues(getSortValue(a.fields,sortState.col), getSortValue(b.fields,sortState.col)));
+  }
+  updateSortIndicators();
+
+  const tbody = document.getElementById('tbl-body');
+  tbody.innerHTML = '';
+  const checkedSet = loadMailCheckedSet();
+  rows.forEach(r=>{
+    const f = r.fields;
+    const tr = document.createElement('tr');
+    tr.onclick = ()=>loadMember(r.id);
+    // Case à cocher "envoi fait" : sa propre case (pas de clic->fiche), état persisté.
+    const tdCheck = document.createElement('td');
+    tdCheck.onclick = (e)=>{ e.stopPropagation(); };
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = checkedSet.has(r.id);
+    cb.onclick = (e)=>{
+      e.stopPropagation();
+      setMailChecked(r.id, cb.checked);
+      renderTable(); // réaffiche la liste : la ligne cochée disparaît aussitôt (vue "Actifs" par défaut)
+    };
+    tdCheck.appendChild(cb);
+    tr.appendChild(tdCheck);
+    const cols = [
+      [f['N° membre'], ''], [f['N° matricule'], ''], [f['Nom'], ''], [f['Prénom'], ''], [f['Ville'], ''], [f['Sélection'], ''],
+      [f['Clé de tri 4'], ''], [f['Code'], ''], [f['Année'], ''],
+      [f['Niveau'], 'col-niveau'], [f['Branche'], 'col-branche'],
+      [f['Email'], ''], [f['GSM'], ''],
+    ];
+    tr.insertAdjacentHTML('beforeend', cols.map(([v,cls])=>'<td'+(cls?' class="'+cls+'"':'')+'>'+(v==null?'':String(v).replace(/</g,'&lt;'))+'</td>').join(''));
+    tbody.appendChild(tr);
+  });
+  window._lastFiltered = rows;
+  updateBulkButton();
+}
+
+function exportFiltered(){
+  if(sessionStorage.getItem('auth_agent')!=='MARC') return; // réservé à MARC (2026-08-29)
+  const rows = window._lastFiltered || [];
+  if(!rows.length){ setSt("Aucun résultat à exporter — lance une recherche d'abord."); return; }
+  // N° matricule (identifiant WinDev) et Clé de tri 4 inclus (2026-08-28) pour
+  // permettre l'export de listes marquées (ex. "DEL") destinées au nettoyage
+  // côté WinDev — le matricule est l'identifiant dont WinDev a besoin pour
+  // retrouver la bonne fiche.
+  // "Case cochée" incluse dans l'export (2026-09-05, demande de Marc) : Oui/Non selon
+  // l'état de la case ✓ de chaque ligne (persistée dans ce navigateur).
+  // Rue / N° maison / Téléphone ajoutés (2026-09-08, demande de Marc) : pour pouvoir
+  // envoyer un courrier postal (Nom/Prénom/Rue/N° maison/CP/Ville), un mail général
+  // (Email) ou un SMS (GSM) à partir du même export, sans devoir rouvrir Airtable.
+  const headers = ['N° membre','N° matricule','Nom','Prénom','Rue','N° maison','CP','Ville','Statut','Code','Année','Clé de tri 4','Niveau','Branche','Langue','Fédération','Téléphone','GSM','Email','Case cochée'];
+  const lines = [headers.join(';')];
+  const checkedSetExport = loadMailCheckedSet();
+  rows.forEach(r=>{
+    const f=r.fields;
+    const vals=[f['N° membre'],f['N° matricule'],f['Nom'],f['Prénom'],f['Rue'],f['N° maison'],f['CP'],f['Ville'],
+      (f['Statut']&&f['Statut'].name)||'',f['Code'],f['Année'],f['Clé de tri 4'],f['Niveau'],f['Branche'],
+      (f['Langue']&&f['Langue'].name)||'',(f['Fédération']&&f['Fédération'].name)||'',
+      f['Téléphone'],f['GSM'],f['Email'], checkedSetExport.has(r.id)?'Oui':'Non'];
+    lines.push(vals.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(';'));
+  });
+  const blob = new Blob(['﻿'+lines.join('\r\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'export_profs_'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+// ══════════════════════════════════════════════════════════
+//  RECHERCHER / REMPLACER EN MASSE — agit sur window._lastFiltered (les
+//  résultats actuellement affichés dans la Liste, recherche + filtres locaux
+//  compris). Champs uniques/sensibles exclus du sélecteur par sécurité
+//  (N° matricule, mot de passe crypté). Écrit directement dans Airtable via
+//  des PATCH groupés (10 fiches par appel, comme l'autorise l'API), avec
+//  prévisualisation obligatoire + confirmation avant toute écriture (2026-08-28).
+// ══════════════════════════════════════════════════════════
+const REPLACE_EXCLUDE_KEYS = ['matricule','mdpcrypte'];
+let REPLACE_FIELDS = [];
+let _replaceMatches = null;
+
+function buildReplaceFieldList(){
+  if(REPLACE_FIELDS.length) return;
+  SECTIONS.forEach(sec=>{
+    sec.fields.forEach(([fid,key,label,type])=>{
+      if(REPLACE_EXCLUDE_KEYS.includes(key)) return;
+      if(type.endsWith(':readonly')) return; // champ calculé (formule) : Airtable refuse l'écriture
+      REPLACE_FIELDS.push({key, rawLabel:label, label: sec.title+' — '+label, type});
+    });
+  });
+}
+
+function populateReplaceSelect(){
+  buildReplaceFieldList();
+  [['rep-champ', false], ['rep-champ-check', true]].forEach(([id, isCheck])=>{
+    const sel = document.getElementById(id);
+    if(sel.options.length>1) return;
+    REPLACE_FIELDS.forEach(f=>{
+      const o=document.createElement('option'); o.value=f.key; o.textContent=f.label; sel.appendChild(o);
+    });
+  });
+}
+
+// fdef du champ à MODIFIER (destination — où "Nouvelle valeur" sera écrite)
+function getReplaceFieldDef(){
+  const key = document.getElementById('rep-champ').value;
+  return REPLACE_FIELDS.find(f=>f.key===key) || null;
+}
+// fdef du champ à VÉRIFIER (optionnel — pour filtrer sur "Valeur actuelle")
+function getCheckFieldDef(){
+  const key = document.getElementById('rep-champ-check').value;
+  return REPLACE_FIELDS.find(f=>f.key===key) || null;
+}
+
+function openReplaceOverlay(){
+  if(sessionStorage.getItem('auth_agent')!=='MARC') return; // réservé à MARC (2026-08-29)
+  populateReplaceSelect();
+  document.getElementById('rep-champ-check').value = '';
+  document.getElementById('rep-champ').value = '';
+  document.getElementById('rep-ancienne').value = '';
+  document.getElementById('rep-nouvelle').value = '';
+  document.getElementById('rep-preview').innerHTML = '';
+  document.getElementById('rep-status').textContent = '';
+  document.getElementById('btn-rep-apply').disabled = true;
+  _replaceMatches = null;
+  const n = (window._lastFiltered||[]).length;
+  document.getElementById('rep-scope').textContent = n
+    ? n+' résultat(s) actuellement affiché(s) dans la Liste.'
+    : "Aucun résultat affiché — ferme cette fenêtre, lance d'abord une recherche dans la Liste, puis rouvre Rechercher/Remplacer.";
+  document.getElementById('overlay-replace').classList.remove('hidden');
+}
+function closeReplaceOverlay(){
+  document.getElementById('overlay-replace').classList.add('hidden');
+}
+
+function coerceReplaceValue(fdef, raw){
+  if(fdef.type==='number' || fdef.type==='numtext'){
+    if(raw===''){ return {error:'Nouvelle valeur numérique manquante pour « '+fdef.rawLabel+' ».'}; }
+    const n = Number(raw);
+    if(isNaN(n)) return {error:'Valeur numérique invalide pour « '+fdef.rawLabel+' » : "'+raw+'"'};
+    return {value:n};
+  }
+  if(fdef.type==='date'){
+    if(raw===''){ return {value:''}; }
+    const iso = parseFlexibleDate(raw);
+    if(!iso) return {error:'Date invalide : "'+raw+'" (attendu AAAA-MM-JJ ou JJ/MM/AAAA)'};
+    return {value:iso};
+  }
+  return {value:raw};
+}
+
+function previewReplace(){
+  const fdef = getReplaceFieldDef();
+  const checkDef = getCheckFieldDef();
+  const status = document.getElementById('rep-status');
+  const preview = document.getElementById('rep-preview');
+  status.textContent = ''; preview.innerHTML = '';
+  document.getElementById('btn-rep-apply').disabled = true;
+  _replaceMatches = null;
+  if(!fdef){ status.textContent = '❌ Choisis le champ à modifier (destination).'; return; }
+  const rows = window._lastFiltered || [];
+  if(!rows.length){ status.textContent = "❌ Aucun résultat affiché dans la Liste — lance d'abord une recherche."; return; }
+  const oldValRaw = document.getElementById('rep-ancienne').value;
+  const newValRaw = document.getElementById('rep-nouvelle').value;
+  if(checkDef && oldValRaw===''){
+    status.textContent = '❌ Champ à vérifier choisi mais "Valeur actuelle" vide — indique la valeur à rechercher, ou retire le champ à vérifier.';
+    return;
+  }
+  const coerced = coerceReplaceValue(fdef, newValRaw);
+  if(coerced.error){ status.textContent = '❌ '+coerced.error; return; }
+  const matches = rows.filter(r=>{
+    if(!checkDef || oldValRaw===''){ return true; }
+    let cur = r.fields[checkDef.rawLabel];
+    if(cur && typeof cur==='object' && cur.name) cur = cur.name;
+    return String(cur==null?'':cur) === oldValRaw;
+  });
+  _replaceMatches = {fdef, newValue: coerced.value, records: matches};
+  if(!matches.length){
+    status.textContent = checkDef
+      ? '⚠️ Aucun des '+rows.length+' résultat(s) affiché(s) n\'a actuellement « '+checkDef.rawLabel+' » = "'+oldValRaw+'".'
+      : '⚠️ Aucun résultat affiché.';
+    return;
+  }
+  const sample = matches.slice(0,8).map(r=>{
+    const f=r.fields;
+    return (f['N° membre']!=null?f['N° membre']:'?')+' — '+(f['Nom']||'')+' '+(f['Prénom']||'');
+  }).join('<br>');
+  const condTxt = checkDef ? ' (où « '+checkDef.rawLabel+' » = "'+oldValRaw+'")' : ' (tous les résultats affichés)';
+  preview.innerHTML = '<b>'+matches.length+' fiche(s) sur '+rows.length+' affichée(s) seront modifiées</b>'+condTxt+' — « '+fdef.rawLabel+' » → "'+newValRaw+'" :<br>'+sample+(matches.length>8?'<br>… (+'+(matches.length-8)+' autre(s))':'');
+  document.getElementById('btn-rep-apply').disabled = false;
+}
+
+async function applyReplace(){
+  if(!_replaceMatches || !_replaceMatches.records.length) return;
+  const {fdef, newValue, records} = _replaceMatches;
+  if(!confirm('Confirmer le remplacement sur '+records.length+' fiche(s) ?\n\nChamp modifié : '+fdef.rawLabel+'\nNouvelle valeur : "'+newValue+'"\n\nCette action écrit directement dans Airtable et est difficile à annuler pour des mises à jour en masse.')) return;
+  const status = document.getElementById('rep-status');
+  document.getElementById('btn-rep-apply').disabled = true;
+  let done = 0, errors = 0;
+  for(let i=0;i<records.length;i+=10){
+    const chunk = records.slice(i,i+10);
+    const body = {records: chunk.map(r=>({id:r.id, fields:{[fdef.rawLabel]: newValue}}))};
+    try{
+      await atFetch(API, {method:'PATCH', body: JSON.stringify(body)});
+      chunk.forEach(r=>{ r.fields[fdef.rawLabel] = newValue; });
+      done += chunk.length;
+    }catch(e){ errors += chunk.length; }
+    status.textContent = '⏳ '+done+'/'+records.length+' mise(s) à jour...'+(errors?(' ('+errors+' erreur(s))'):'');
+    await new Promise(res=>setTimeout(res,260));
+  }
+  renderTable();
+  status.textContent = errors
+    ? '⚠️ Terminé avec erreurs : '+done+' fiche(s) mise(s) à jour, '+errors+' échec(s) — relance une recherche pour vérifier l\'état exact.'
+    : '✅ '+done+' fiche(s) mise(s) à jour avec succès.';
+}
+
+// ══════════════════════════════════════════════════════════
+//  VUES
+// ══════════════════════════════════════════════════════════
+function showView(v){
+  document.getElementById('view-liste').classList.toggle('hidden', v!=='liste');
+  document.getElementById('view-fiche').classList.toggle('hidden', v!=='fiche');
+}
+
+// Fond jaune pâle (identité/coordonnées) et vert pâle (paiement), + ordre de
+// tabulation demandé par Marc (2026-08-21) : Nom→Prénom→Naissance→Rue→CP→
+// Ville→Année→Sélection→Tri 3.
+const FLD_YELLOW = ['nom','prenom','naissance','rue','cp','ville'];
+const FLD_GREEN = ['annee','selection','tri3'];
+const FLD_TABORDER = ['nom','prenom','naissance','rue','cp','ville','annee','selection','tri3'];
+
+function buildFicheForm(){
+  const wrap = document.getElementById('fiche-sections');
+  wrap.innerHTML = '';
+  SECTIONS.forEach(sec=>{
+    const fs = document.createElement('fieldset');
+    if(sec.color) fs.classList.add('fieldset-'+sec.color);
+    const lg = document.createElement('legend'); lg.textContent = sec.title; fs.appendChild(lg);
+    const row = document.createElement('div'); row.className='frow';
+    sec.fields.forEach(([fid,key,label,type])=>{
+      const item = document.createElement('div'); item.className='fitem';
+      const lab = document.createElement('label'); lab.textContent = label; item.appendChild(lab);
+      let input;
+      if(type.startsWith('select:')){
+        const choiceKey = type.split(':')[1];
+        input = document.createElement('select');
+        const empty=document.createElement('option'); empty.value=''; empty.textContent='—'; input.appendChild(empty);
+        CHOICES[choiceKey].forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; input.appendChild(o); });
+      } else if(type==='textarea'){
+        input = document.createElement('textarea');
+      } else {
+        input = document.createElement('input');
+        input.type = (type.startsWith('number')) ? 'number' : (type==='date' ? 'date' : 'text');
+        if(key==='naissance'){ input.placeholder = 'AAAA-MM-JJ ou JJ/MM/AAAA'; }
+      }
+      input.id = 'f-'+key;
+      input.dataset.fieldId = fid;
+      input.oninput = markDirty;
+      // Champ calculé par Airtable (formule) : affichage seul, Airtable
+      // refuse toute écriture dessus (ex. "Code SMS", 2026-08-29).
+      if(type.endsWith(':readonly')) input.disabled = true;
+      if(FLD_YELLOW.includes(key)) input.classList.add('fld-yellow');
+      if(FLD_GREEN.includes(key)) input.classList.add('fld-green');
+      if(key==='matricule') input.classList.add('fld-matricule');
+      if(key==='probleme') input.addEventListener('change', updateProblemeColor);
+      const tabPos = FLD_TABORDER.indexOf(key);
+      if(tabPos !== -1) input.tabIndex = tabPos + 1;
+      item.appendChild(input);
+      if(key==='paye'){
+        const suf = document.createElement('span');
+        suf.textContent = ' €';
+        suf.style.cssText = 'margin-left:4px;font-weight:700;color:#555;';
+        item.appendChild(suf);
+      }
+      row.appendChild(item);
+    });
+    fs.appendChild(row);
+    wrap.appendChild(fs);
+  });
+  updateMatriculeEditable();
+}
+
+function markDirty(){ _dirty = true; }
+
+// Cases à cocher "envoi fait" dans la liste RECHERCHE > Membres trouvés (2026-09-05,
+// demande de Marc) : lui permet de cocher chaque membre 1 à 1 après lui avoir envoyé un
+// mail. Case vide par défaut, état mémorisé dans ce navigateur (localStorage), par
+// membre (record Airtable), donc conservé même après avoir refermé/rouvert la page.
+const MAIL_CHECK_KEY = 'profsMailChecked';
+function loadMailCheckedSet(){
+  try{ return new Set(JSON.parse(localStorage.getItem(MAIL_CHECK_KEY) || '[]')); }
+  catch(e){ return new Set(); }
+}
+function saveMailCheckedSet(set){
+  try{ localStorage.setItem(MAIL_CHECK_KEY, JSON.stringify(Array.from(set))); }catch(e){}
+}
+function setMailChecked(id, val){
+  const set = loadMailCheckedSet();
+  if(val) set.add(id); else set.delete(id);
+  saveMailCheckedSet(set);
+}
+
+// Fond coloré du champ "Problème" selon sa valeur (2026-08-25, demande de Marc) :
+// rouge = un problème (Problème, PROBLEME code 900/999...), vert = PAS DE PROBLEME,
+// bleu léger = DESINSCRIPTION, jaune = à vérifier. Comparaison insensible aux
+// accents/majuscules pour couvrir toutes les variantes présentes dans CHOICES.probleme.
+function normalizeProbleme(v){
+  return (v||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+}
+function updateProblemeColor(){
+  const el = document.getElementById('f-probleme');
+  if(!el) return;
+  el.classList.remove('probleme-vert','probleme-rouge','probleme-bleu','probleme-jaune');
+  const n = normalizeProbleme(el.value);
+  if(!n) return;
+  if(n === 'PAS DE PROBLEME') el.classList.add('probleme-vert');
+  else if(n === 'DESINSCRIPTION') el.classList.add('probleme-bleu');
+  else if(n.includes('VERIFIER')) el.classList.add('probleme-jaune');
+  else if(n.includes('PROBLEME')) el.classList.add('probleme-rouge');
+}
+
+function gv(key){ const el=fld(null,key); if(!el) return null; const v=el.value; return v===''?null:v; }
+function sv(key, v){
+  const el = fld(null,key); if(!el) return;
+  if(v && typeof v==='object' && v.name) v = v.name;
+  el.value = (v==null) ? '' : v;
+}
+
+function fillForm(fields){
+  SECTIONS.forEach(sec=>sec.fields.forEach(([fid,key])=> sv(key, fields[fieldNameFor(fid,key)]) ));
+}
+// Petite table de correspondance clé -> nom de champ Airtable (pour la lecture des valeurs reçues)
+const KEY_TO_NAME = {};
+SECTIONS.forEach(sec=>sec.fields.forEach(([fid,key,label])=>{ KEY_TO_NAME[key]=label; }));
+function fieldNameFor(fid,key){ return KEY_TO_NAME[key]; }
+
+// Les 3 boutons d'action (Enregistrer/Annuler/Supprimer) existent en double : en haut et en
+// bas de la fiche. Ces fonctions gardent les deux copies synchronisées.
+function setSaveDisabled(v){
+  document.getElementById('btn-save').disabled = v;
+  const b2 = document.getElementById('btn-save-bottom'); if(b2) b2.disabled = v;
+}
+function setDeleteVisible(v){
+  const d1 = document.getElementById('btn-delete-header'); if(d1) d1.style.display = v ? '' : 'none';
+  const d2 = document.getElementById('btn-delete-bottom'); if(d2) d2.style.display = v ? '' : 'none';
+}
+
+async function loadMember(id, opts){
+  opts = opts || {};
+  // opts.silent : utilisé juste après un enregistrement réussi (saveMember) pour recharger
+  // la fiche SANS écraser le message "✅ ... enregistré" avec "⏳ Chargement..." puis vide.
+  // (2026-09-05, bug remonté par Marc : la confirmation de sauvegarde disparaissait
+  // aussitôt, obligeant à cliquer "Enregistrer" une seconde fois pour être sûr.)
+  if(_dirty && !confirm('Des modifications non enregistrées seront perdues. Continuer ?')) return;
+  clearTimeout(_searchTimer); // une recherche différée en attente ne doit plus renvoyer vers la liste une fois la fiche ouverte
+  _memberLoading = true;
+  setSaveDisabled(true);
+  if(!opts.silent) setSt('⏳ Chargement du prof...');
+  try{
+    const data = await atFetch(API+'/'+id);
+    curId = id;
+    _dirty = false;
+    sessionStorage.setItem('lastMemberId', id);
+    document.getElementById('fiche-titre').textContent = (data.fields['Prénom']||'')+' '+(data.fields['Nom']||'');
+    document.getElementById('f-nmembre-disp').textContent = data.fields['N° membre']!=null ? data.fields['N° membre'] : '—';
+    document.getElementById('f-nommaj-disp').textContent = data.fields['Nom (majuscules)'] || '—';
+    fillForm(data.fields);
+    mailHistRender(data.fields[MAIL_HIST_FIELD]);
+    updateProblemeColor();
+    await refreshResaSelect(data.fields);
+    await refreshPaiementSelect(data.fields);
+    showView('fiche');
+    if(!opts.silent) setSt('');
+  }catch(e){ setSt('❌ '+e.message); }
+  finally{ _memberLoading=false; setSaveDisabled(false); }
+}
+
+// Accepte AAAA-MM-JJ (déjà ISO) ou JJ/MM/AAAA, JJ-MM-AAAA, JJ.MM.AAAA -> renvoie une date ISO ou null si invalide.
+function parseFlexibleDate(v){
+  v = (v||'').trim();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return v;
+  const m = v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if(m){
+    const d = m[1].padStart(2,'0'), mo = m[2].padStart(2,'0'), y = m[3];
+    return y+'-'+mo+'-'+d;
+  }
+  return null;
+}
+
+async function saveMember(){
+  if(_memberLoading){ setSt('⏳ Chargement en cours, réessaie dans un instant.'); return; }
+  const fields = {};
+  let numError = null, dateError = null;
+  SECTIONS.forEach(sec=>sec.fields.forEach(([fid,key,label,type])=>{
+    if(type.endsWith(':readonly')) return; // champ calculé (formule) : Airtable refuse l'écriture
+    const el = fld(null,key); if(!el) return;
+    let v = el.value;
+    if(v===''){ return; } // on n'écrase pas avec du vide, sauf choix explicite futur
+    if(type==='number' || type==='numtext'){
+      v = Number(v);
+      if(isNaN(v)){ numError = numError || {label,val:el.value}; return; }
+    }
+    if(key==='naissance'){
+      const iso = parseFlexibleDate(v);
+      if(!iso){ dateError = v; return; }
+      v = iso;
+    }
+    fields[label] = v;
+  }));
+  if(numError){ setSt('❌ Valeur invalide pour « '+numError.label+' » : "'+numError.val+'". Merci de n\'entrer que des chiffres.'); return; }
+  if(dateError){ setSt('❌ Date de naissance invalide : "'+dateError+'". Utilise le format AAAA-MM-JJ ou JJ/MM/AAAA.'); return; }
+  document.getElementById('sync-pending').classList.add('show');
+  setSaveDisabled(true);
+  try{
+    if(curId){
+      await atFetch(API+'/'+curId, {method:'PATCH', body: JSON.stringify({fields})});
+      // Important : on repasse _dirty à false AVANT de recharger la fiche (loadMember),
+      // sinon loadMember() croit qu'il reste des modifications non enregistrées et
+      // affiche une confirmation "seront perdues, continuer ?" juste après la sauvegarde —
+      // c'est ce qui donnait l'impression qu'il fallait enregistrer deux fois.
+      _dirty = false;
+      await loadMember(curId, {silent:true});
+      setSt('✅ Prof enregistré.');
+    } else {
+      const res = await atFetch(API, {method:'POST', body: JSON.stringify({records:[{fields}]})});
+      curId = res.records[0].id;
+      _dirty = false;
+      await loadMember(curId, {silent:true});
+      setSt('✅ Nouveau prof créé (N° membre attribué par Airtable ou à saisir manuellement).');
+    }
+  }catch(e){ setSt('❌ '+e.message); }
+  finally{
+    document.getElementById('sync-pending').classList.remove('show');
+    setSaveDisabled(false);
+  }
+}
+
+function cancelAndReset(){
+  if(_dirty && !confirm('Annuler les modifications non enregistrées ?')) return;
+  _dirty = false;
+  sessionStorage.removeItem('lastMemberId');
+  curId = null;
+  showView('liste');
+}
+
+// ══════════════════════════════════════════════════════════
+//  SUPPRESSION DE FICHE — réservée à MARC (voir _setAgentSession)
+// ══════════════════════════════════════════════════════════
+async function deleteMember(){
+  if(sessionStorage.getItem('auth_agent')!=='MARC') return;
+  if(!curId){ setSt('Aucune fiche chargée à supprimer.'); return; }
+  const idToDelete = curId;
+  const nom = document.getElementById('fiche-titre').textContent;
+  if(!confirm('⚠️ SUPPRESSION DÉFINITIVE\n\nSupprimer définitivement la fiche de "'+nom+'" de la base Airtable (et ses réservations restent liées à un enregistrement supprimé) ?\n\nCette action est IRRÉVERSIBLE.')) return;
+  setSt('⏳ Suppression en cours...');
+  try{
+    await atFetch(API+'/'+idToDelete, {method:'DELETE'});
+    lastResults = lastResults.filter(r=>r.id!==idToDelete);
+    curId = null; _dirty = false;
+    sessionStorage.removeItem('lastMemberId');
+    renderTable();
+    showView('liste');
+    setSt('✅ Fiche supprimée définitivement.');
+  }catch(e){ setSt('❌ '+e.message); }
+}
+
+// ══════════════════════════════════════════════════════════
+//  RÉSERVATIONS & CONFIRMATIONS — sélection/édition depuis la fiche prof
+// ══════════════════════════════════════════════════════════
+let resaLinkedIds = [];
+let curResaId = null;
+
+function openResaOverlay(){
+  document.getElementById('overlay-resa').classList.remove('hidden');
+}
+function closeResaOverlay(){
+  document.getElementById('overlay-resa').classList.add('hidden');
+}
+
+// ══════════════════════════════════════════════════════════
+//  ENVOI D'EMAILS (adresse incorrecte / paiement reçu)
+//  Bouton sur la fiche -> aperçu modifiable -> validation employé -> envoi
+//  réel via le Worker Cloudflare (route /send-email, qui appelle Resend).
+// ══════════════════════════════════════════════════════════
+let _emailType = null;
+
+function fullAddress(g){
+  g = g || gv; // g = accesseur de champ ; par défaut gv() (fiche ouverte à l'écran),
+  // ou un accesseur basé sur les fields Airtable bruts d'un autre membre (envoi groupé).
+  const rue = g('rue') || '', nmaison = g('nmaison') || '';
+  const cp = g('cp') || '', ville = g('ville') || '';
+  const line1 = (rue + ' ' + nmaison).trim();
+  const line2 = (cp + ' ' + ville).trim();
+  return [line1, line2].filter(Boolean).join(', ');
+}
+
+// Chaque body() accepte un accesseur optionnel g(key) -> valeur. Pour l'envoi individuel
+// depuis la fiche ouverte (inchangé), g est absent et on retombe sur gv(). Pour l'envoi
+// groupé (2026-09-05, demande de Marc : "envoyer le même mail à plusieurs cochés"), on
+// passe templateFieldGetter(fields) du membre concerné, pour que chacun reçoive sa propre
+// version (son nom, prénom, montant payé, adresse...) au lieu de celle de la fiche ouverte.
+const EMAIL_TEMPLATES = {
+  parrainage: { titre: '🤝 Parrainage — mail au filleul', subject:'', body:()=>'' },
+  parrainageMerci: { titre: '🤝 Parrainage — merci au parrain (+cagnotte)', subject:'', body:()=>'' },
+  adresse: {
+    titre: '📮 Aperçu — Adresse incorrecte',
+    subject: 'Educpass — Vérification de votre adresse',
+    body: (g) => { g = g || gv; return 'Bonjour ' + (g('prenom')||'') + ' ' + (g('nom')||'') + ',\n\n' +
+      'notre courrier postal nous est retourné avec la mention "n\'habite plus à cette adresse ou adresse incorrecte".\n\n' +
+      'Les coordonnées que nous avons dans notre fichier sont : ' + fullAddress(g) + '.\n\n' +
+      'Pourriez-vous nous renseigner ?\n\n' +
+      'En vous remerciant d\'avance.\n\n' +
+      'Le Secrétariat d\'Educpass.'; }
+  },
+  paiement: {
+    titre: '💰 Aperçu — Paiement reçu',
+    subject: 'Educpass — Confirmation de réception de paiement',
+    body: (g) => { g = g || gv; return 'Bonjour ' + (g('prenom')||'') + ' ' + (g('nom')||'') + ',\n\n' +
+      'nous avons bien reçu votre paiement ' + (g('paye')||'0') + ' €.\n\n' +
+      'Nous allons actualiser votre compte dans les prochaines minutes.\n\n' +
+      'Nous vous souhaitons de belles découvertes avec Educpass.\n\n' +
+      'L\'équipe d\'Educpass.'; }
+  },
+  rappel: {
+    titre: '⚠️ Aperçu — Rappel paiement',
+    subject: 'Educpass — Rappel de paiement',
+    body: (g) => { g = g || gv; return 'RAPPEL DE PAIEMENT\n' +
+      'Bonjour ' + (g('prenom')||'') + ' ' + (g('nom')||'') + ',\n\n' +
+      'Bienvenue chez EDUCPASS. Nous avons bien reçu votre inscription sur notre site et nous vous en remercions.\n\n' +
+      'Sauf erreur de notre part, nous n\'avons pas enregistré le paiement de votre cotisation.\n\n' +
+      'Pour ce faire, vous devez aller sur CONNEXION, vous connecter comme « membre » à l\'aide de votre matricule ou de votre adresse électronique + votre mot de passe que vous avez enregistré lors de votre inscription.\n\n' +
+      'Une fois connecté, il suffit d\'aller sur COTISATION et effectuer le paiement avec la banque de votre choix ou un virement bancaire. Vous serez activé directement sauf avec les virements bancaires. Il faudra attendre 24 à 48h.\n\n' +
+      'En cas de soucis, nous assurons une permanence 7 jours sur 7 de 10h à 18h au 0474/966.968. N\'hésitez pas à nous contacter par GSM ou par mail à info@educpass.eu.\n\n' +
+      'L\'équipe d\'Educpass.'; }
+  },
+  franceRenouv: {
+    titre: '🇫🇷 Aperçu — Paiement FRANCE (renouvellement cotisation 2027)',
+    subject: 'Educpass France — Renouvellement de cotisation 2027',
+    body: (g) => { g = g || gv; return 'Bonjour ' + (g('prenom')||'') + ' ' + (g('nom')||'') + ',\n\n' +
+      '**EDUCPASS-FRANCE** a été créé en juin dernier pour mieux répondre à l\'attente des enseignants français.\n\n' +
+      'Dorénavant vous serez rattaché à **EDUCPASS-France**, qui vous donnera les mêmes avantages. Pour janvier 2027, une nouvelle brochure réservée aux prestataires touristiques sera éditée avec plus de 70 partenaires français. Voici déjà quelques nouveaux partenaires : *Le Centre Minier Lewarde*, *le Parc animalier Sainte-Croix*, *le musée du Verre*, *le Blockhaus d\'Eperlecques*, *La Ligne Maginot*, *Cigoland*, *l\'Ecomusée les racines de la vie rurale*, *etc...* La liste complète sera publiée fin novembre 2026.\n\n' +
+      'Entre-temps, nous avons réalisé un partenariat **EXCEPTIONNEL** avec le **Crédit Mutuel** français, qui vous permet : [LOGO_CM]\n\n' +
+      '1) Si vous ouvrez un **compte bancaire** au **CREDIT MUTUEL**, ils vous verseront 50 € sur votre nouveau compte. Ce qui veut dire que votre **cotisation est remboursée 2 fois !!!** C\'est du jamais vu ! C\'est innovant.\n\n' +
+      '2) Pour ce faire, il suffira d\'aller dans une agence et de montrer votre **carte Educpass 2027** (qui s\'affichera après le paiement de votre cotisation) et l\'agent verra que nous avons *"une convention 50/50".* C\'est un produit exceptionnel réservé pour **EDUCPASS-FRANCE** asbl\n\n' +
+      '3) Il vous sera possible, dès à présent, d\'effectuer le paiement de votre cotisation **2027** de **25 €** au lieu de 45 € sur notre compte du **Crédit Mutuel FR76 1027 8027 2100 0443 9580 186** au nom de EDUCPASS-FRANCE en mentionnant votre n° de membre (voir carte) + Nom et prénom.\n\n' +
+      'Si vous avez des doutes, n\'hésitez pas à nous téléphoner au **06.30.96.41.67**, même le week-end ou au __Crédit Mutuel de Maubeuge__ au 0 820 352 150\n\n' +
+      '[SIGNATURE_EDUCPASS]'; }
+  },
+  echecPaiement: {
+    titre: '❌ Aperçu — Paiement échoué',
+    subject: 'Educpass — Paiement échoué',
+    body: (g) => { g = g || gv; return 'Bonjour ' + (g('prenom')||'') + ' ' + (g('nom')||'') + ',\n\n' +
+      'Nous avons constaté que le paiement de votre cotisation a échoué.\n\n' +
+      'Ce n\'est pas un problème : nous vous invitons à réessayer via COTISATION, ou à effectuer un virement bancaire sur notre compte IBAN BE58 7554 3146 8379 au nom d\'Educpass.\n\n' +
+      'N\'oubliez pas d\'indiquer en communication votre numéro de matricule' + (g('matricule') ? ' (' + g('matricule') + ')' : '') + ' ainsi que le code PROMO.\n\n' +
+      'Nous vous souhaitons une belle journée.\n\n' +
+      'Vanessa Vander Waeren\nTrésorière'; }
+  }
+};
+
+// Mots-clés qui, s'ils apparaissent tels quels (mot entier) dans un message,
+// sont automatiquement transformés en lien cliquable dans la version HTML de
+// l'email envoyée (la zone de texte de l'aperçu reste en texte brut, modifiable
+// normalement — seule la conversion à l'envoi ajoute les liens).
+const EMAIL_LINK_KEYWORDS = {
+  'CONNEXION': 'https://www.educpass.eu/FR/Connexion.awp',
+  'COTISATION': 'https://www.educpass.eu/FR/Produits.awp'
+};
+
+// Mots-clés entre crochets, ex. "[LOGO_CM]", transformés en image insérée dans
+// la version HTML de l'email (la zone de texte de l'aperçu garde le mot-clé
+// brut, modifiable normalement — seule la conversion à l'envoi insère l'image).
+// Images hébergées sur le site GitHub Pages déjà utilisé pour FICHIER PROFS
+// (dossier DOSSIER TECHNIQUE PROFS/assets, publié avec DEPLOYER_SITE_PROFS.bat).
+const EMAIL_IMAGE_KEYWORDS = {
+  'LOGO_CM': { url: 'https://flasschoen.github.io/fiches-profs-2026/assets/logo-credit-mutuel.png', alt: 'Crédit Mutuel', width: 180, height: 100 },
+  'SIGNATURE_EDUCPASS': { url: 'https://flasschoen.github.io/fiches-profs-2026/assets/entete-educpass-france.jpg', alt: 'Educpass France', width: 260, height: 62 }
+};
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function bodyToHtml(text){
+  let html = escapeHtml(text);
+  // Mise en forme simple saisie dans l'aperçu texte : **gras**, *italique*, __souligné__ —
+  // convertie en vraies balises HTML seulement à l'envoi (même principe que les liens et
+  // images ci-dessous : le texte brut de l'aperçu reste modifiable normalement).
+  // Le gras (**) est traité avant l'italique (*) pour ne pas casser les doubles astérisques.
+  html = html.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  html = html.replace(/__(.+?)__/g, '<u>$1</u>');
+  html = html.replace(/\*(.+?)\*/g, '<i>$1</i>');
+  Object.keys(EMAIL_LINK_KEYWORDS).forEach(function(word){
+    const url = EMAIL_LINK_KEYWORDS[word];
+    const re = new RegExp('\\b' + word + '\\b', 'g');
+    html = html.replace(re, '<a href="' + url + '">' + word + '</a>');
+  });
+  Object.keys(EMAIL_IMAGE_KEYWORDS).forEach(function(key){
+    const img = EMAIL_IMAGE_KEYWORDS[key];
+    const re = new RegExp('\\[' + key + '\\]', 'g');
+    // Largeur/hauteur fixées via les attributs HTML width/height (et non seulement en CSS) :
+    // Outlook (moteur Word) ignore souvent max-width/width:100% en CSS et affiche alors
+    // l'image à sa taille réelle en pixels — d'où le logo bien trop grand constaté par Marc.
+    // Les attributs HTML width/height sont respectés de façon fiable par Outlook.
+    html = html.replace(re, '<img src="' + img.url + '" alt="' + img.alt + '" width="' + img.width + '" height="' + img.height + '" style="width:' + img.width + 'px;height:' + img.height + 'px;display:block;margin:8px 0;border:0;">');
+  });
+  return html.replace(/\n/g, '<br>');
+}
+
+function openEmailOverlay(type){
+  const tpl = EMAIL_TEMPLATES[type];
+  if(!tpl) return;
+  const email = gv('email');
+  if(!email){
+    setSt('❌ Impossible d\'envoyer : aucune adresse email enregistrée pour ce prof.');
+    return;
+  }
+  _emailType = type;
+  document.getElementById('email-titre').textContent = tpl.titre;
+  document.getElementById('email-to').value = email;
+  document.getElementById('email-subject').value = tpl.subject;
+  document.getElementById('email-body').value = tpl.body();
+  document.getElementById('email-status').textContent = '';
+  document.getElementById('email-status').className = 'email-status';
+  document.getElementById('btn-email-send').disabled = false;
+  document.getElementById('overlay-email').classList.remove('hidden');
+}
+function closeEmailOverlay(){
+  document.getElementById('overlay-email').classList.add('hidden');
+  _emailType = null;
+}
+
+// ══════════════════════════════════════════════════════════
+//  HISTORIQUE DES MAILS (2026-10-29, demande de Marc)
+//  Chaque mail envoyé (fiche ou envoi groupé) ajoute une ligne en tête du champ
+//  Airtable « Historique mails » : JJ/MM/AAAA HH:MM | Type | destinataire | agent
+// ══════════════════════════════════════════════════════════
+const MAIL_HIST_FIELD = 'Historique mails';
+let _mailHistOuvert = false;
+function mailHistLabel(type){
+  const tpl = EMAIL_TEMPLATES[type];
+  const t = tpl && tpl.titre ? tpl.titre : String(type||'Mail');
+  return t.replace(/^.*Aper\u00e7u\s*[\u2014-]\s*/,'').trim() || 'Mail';
+}
+function mailHistAgent(){
+  try{ return sessionStorage.getItem('auth_agent') || window.EDU_AGENT || '?'; }catch(e){ return window.EDU_AGENT || '?'; }
+}
+function mailHistLigne(type, to){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  const quand = p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
+  return quand+' | '+mailHistLabel(type)+' | '+to+' | '+mailHistAgent();
+}
+function mailHistEsc(t){ return String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mailHistRender(texte){
+  const box = document.getElementById('mail-hist'); if(!box) return;
+  const lignes = String(texte||'').split('\n').map(l=>l.trim()).filter(Boolean);
+  box.style.display = '';
+  if(!lignes.length){
+    box.className = 'mail-hist vide';
+    box.innerHTML = '📧 Aucun mail envoyé depuis la fiche pour ce prof.';
+    return;
+  }
+  box.className = 'mail-hist';
+  const morceaux = l => l.split(' | ');
+  const dernier = morceaux(lignes[0]);
+  let h = '<div class="mh-top"><span>📧 <b>Dernier mail :</b> '+mailHistEsc(dernier[1]||'')+' — '+mailHistEsc(dernier[0]||'')+(dernier[3]?' — par '+mailHistEsc(dernier[3]):'')+'</span>'
+        + '<button type="button" class="mh-voir" onclick="mailHistToggle()">'+(_mailHistOuvert?'▾ masquer':'▸ voir tout')+' ('+lignes.length+')</button></div>';
+  if(_mailHistOuvert){
+    h += '<ul>' + lignes.map(l=>{ const m = morceaux(l); return '<li>'+mailHistEsc(m[0]||'')+' — <b>'+mailHistEsc(m[1]||'')+'</b> → '+mailHistEsc(m[2]||'')+(m[3]?' ('+mailHistEsc(m[3])+')':'')+'</li>'; }).join('') + '</ul>';
+  }
+  box.innerHTML = h;
+  box.dataset.texte = lignes.join('\n');
+}
+function mailHistToggle(){
+  _mailHistOuvert = !_mailHistOuvert;
+  const box = document.getElementById('mail-hist');
+  mailHistRender(box ? box.dataset.texte : '');
+}
+// Relit la fiche juste avant d'écrire, pour ne jamais effacer un envoi fait entre-temps par un collègue.
+async function mailHistAjouter(recordId, type, to){
+  if(!recordId) return null;
+  const rec = await atFetch(API+'/'+recordId);
+  const ancien = (rec.fields && rec.fields[MAIL_HIST_FIELD]) || '';
+  const nouveau = mailHistLigne(type, to) + (ancien ? '\n' + ancien : '');
+  const fields = {}; fields[MAIL_HIST_FIELD] = nouveau;
+  await atFetch(API+'/'+recordId, {method:'PATCH', body: JSON.stringify({fields})});
+  if(recordId === curId) mailHistRender(nouveau);
+  return nouveau;
+}
+
+async function sendEmailNow(){
+  const to = document.getElementById('email-to').value;
+  const subject = document.getElementById('email-subject').value;
+  const body = document.getElementById('email-body').value;
+  const statusEl = document.getElementById('email-status');
+  if(!to || !subject || !body){
+    statusEl.textContent = '❌ Destinataire, objet et message sont obligatoires.';
+    statusEl.className = 'email-status err';
+    return;
+  }
+  document.getElementById('btn-email-send').disabled = true;
+  statusEl.textContent = '⏳ Envoi en cours...';
+  statusEl.className = 'email-status';
+  try{
+    const html = bodyToHtml(body);
+    const r = await fetch(EMAIL_API, {
+      method: 'POST',
+      headers: HDRS,
+      body: JSON.stringify({ type: _emailType, to, subject, body, html, recordId: curId })
+    });
+    const data = await r.json().catch(()=>({}));
+    if(!r.ok || data.ok === false){
+      throw new Error(data.error || ('Erreur '+r.status));
+    }
+    statusEl.textContent = '✅ Email envoyé à ' + to + '.';
+    statusEl.className = 'email-status ok';
+    try{ await mailHistAjouter(curId, _emailType, to); }
+    catch(eh){ statusEl.textContent = '✅ Email envoyé à ' + to + ' — ⚠️ mais l\'historique n\'a pas pu être noté ('+eh.message+').'; }
+    setTimeout(closeEmailOverlay, 1400);
+  }catch(e){
+    statusEl.textContent = '❌ ' + e.message;
+    statusEl.className = 'email-status err';
+    document.getElementById('btn-email-send').disabled = false;
+  }
+}
+
+
+// ══════════════════════════════════════════════════════════
+//  PARRAINAGE (2026-11-04, décision de la réunion d'équipe — Marc)
+//  - le filleul paie 30 € au lieu de 45 € (prix modifiable dans la fenêtre) ;
+//  - le parrain reçoit 10 € dans sa cagnotte, SANS limite de temps (décision Marc 04/11), quand le filleul est inscrit et en ordre 2027 ;
+//  - conditions : parrain en ordre 2027, filleul = NOUVEAU membre (adresse e-mail inconnue du fichier).
+//  Tables : Parrainages (tblnIzwWQjOjht1S5), Mouvements cagnotte (tblAqnwHQtY9sVyfi), Réglages cagnotte.
+// ══════════════════════════════════════════════════════════
+const PAR_API = `${PROXY}/v0/${BASE}/tblnIzwWQjOjht1S5`;
+const CAG_API = `${PROXY}/v0/${BASE}/tblAqnwHQtY9sVyfi`;
+const REG_API = `${PROXY}/v0/${BASE}/tblsQspnWWDKxB0pg`;
+const PAR_ANNEE = 2027;
+const PAR_COMPTES = {
+  'Belgique':   {benef:'Educpass', iban:'BE58 7554 3146 8379', bic:'AXABBE22 (Crelan)'},
+  'Luxembourg': {benef:'Educpass', iban:'BE58 7554 3146 8379', bic:'AXABBE22 (Crelan)'},   // 2026-11-04 (Marc) : Luxembourg → compte belge
+  'France':     {benef:'EDUCPASS-FRANCE', iban:'FR76 1027 8027 2100 0443 9580 186', bic:'CMCIFR2A (Crédit Mutuel)'}   // 2026-11-05 (Marc) : France ouverte
+};
+let _par = { parrain:null, liste:[], credit:10, modeles:{} };
+// 2026-11-05 (Marc) : textes des 2 mails de parrainage modifiables dans MAILS STANDARDS
+//   (Message ID FP_Parrainage = mail au filleul, FP_ParrainageMerci = merci au parrain).
+//   Relus à chaque ouverture de la fenêtre ; si Airtable ne répond pas → texte intégré ci-dessous.
+const PAR_MODELES_URL = `${PROXY}/v0/${BASE}/tblAMEhp4oxOO9hja`;
+async function parChargerModeles(){
+  try{
+    const d = await atFetch(PAR_MODELES_URL+'?pageSize=10&filterByFormula='+encodeURIComponent("OR({Message ID}='FP_Parrainage',{Message ID}='FP_ParrainageMerci')"));
+    const m = {};
+    (d.records||[]).forEach(r=>{ const x = r.fields||{};
+      if(x['Actif'] && x['Corps HTML'] && typeof fpHtmlVersTexte==='function') m[x['Message ID']] = { sujet: x['Sujet']||'', corps: fpHtmlVersTexte(x['Corps HTML']) }; });
+    _par.modeles = m;
+  }catch(e){ console.warn('[parrainage] modèles MAILS STANDARDS non chargés, texte intégré utilisé :', e); _par.modeles = {}; }
+}
+function parFusion(t, v){
+  return String(t||'').replace(/\[%Par:([A-Za-z]+)%\]/g, (m,k)=> (k in v) ? String(v[k]) : m)
+    .replace(/[ ]{2,}/g,' ').replace(/ +([,.])/g,'$1').replace(/ +\n/g,'\n');
+}
+function parValeurs(o){
+  const c = PAR_COMPTES[o.pays] || PAR_COMPTES['Belgique'], Z = o.pays==='France' ? PAR_ZONES.FR : PAR_ZONES.BE;
+  return { Filleul:o.nom||'', Parrain:o.parrain||'Un collègue', NParrain:o.nParrain||'', Prix:o.prix, PrixNormal:Z.normal, Code:Z.code,
+           Annee: o.pays==='France' ? '' : PAR_ANNEE, Beneficiaire:c.benef, IBAN:c.iban, BIC:c.bic,
+           Communication:'PARRAINAGE '+(o.nParrain||'')+' '+(o.nom||''), Credit:o.credit||'' };
+}   // 2026-11-04 (Marc) : cagnotte SANS limite de temps
+const PAR_LIEN = 'https://flasschoen.github.io/fiches-profs-2026/parrainage.html?p=';
+function parFrancais(f){ return Number((f||{})['N° membre']||0) >= 400000 || /^\s*8/.test(String((f||{})['N° matricule']||'')); }
+function parEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function parEuros(n){ return (Math.round((Number(n)||0)*100)/100).toFixed(2).replace('.',',')+' €'; }
+function parIso(d){ const p=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function parJour(iso){ const m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3]+'/'+m[2]+'/'+m[1] : ''; }
+function parAgent(){ try{ return sessionStorage.getItem('auth_agent') || window.EDU_AGENT || ''; }catch(e){ return window.EDU_AGENT || ''; } }
+// 2026-11-05 (Marc) : BELUX → filleul 30 € au lieu de 45 € (code PARRAINAGE), parrain en ordre 2027 ;
+//                     FRANCE → filleul 20 € au lieu de 25 € (code PARRAIN), parrain en ordre 2026 ou 2027.
+const PAR_ZONES = { BE:{prix:30, normal:45, code:'PARRAINAGE', anneeMin:2027}, FR:{prix:20, normal:25, code:'PARRAIN', anneeMin:2026} };
+function parZone(f){ return PAR_ZONES[parFrancais(f) ? 'FR' : 'BE']; }
+function parAnnee(f){ let n = Number(String((f||{})['Année']||'').trim()); if(n > 0 && n < 100) n += 2000; return n; }
+function parPeutParrainer(f){ return parAnnee(f) >= parZone(f).anneeMin; }
+function parEnOrdre(f){ let n = Number(String((f||{})['Année']||'').trim()); if(n > 0 && n < 100) n += 2000; return n >= (parFrancais(f) ? PAR_ZONES.FR.anneeMin : PAR_ANNEE); }   // FR : 2026 ou 2027 — champ Année = 27 (2 chiffres) ou 2027
+function parFormule(s){ return encodeURIComponent(s); }
+async function parReglages(){
+  try{
+    const d = await atFetch(REG_API+'?pageSize=100');
+    (d.records||[]).forEach(r=>{ const f=r.fields||{};
+      if(f['Paramètre']==='Crédit parrain par filleul' && Number(f['Valeur'])>0) _par.credit = Number(f['Valeur']);
+    });
+  }catch(e){ /* valeur par défaut : 10 € */ }
+}
+async function openParrainage(){
+  if(!curId){ setSt('❌ Ouvrez d\'abord la fiche du parrain.'); return; }
+  document.getElementById('overlay-parrain').classList.remove('hidden');
+  document.getElementById('par-entete').textContent = '⏳ Chargement…';
+  document.getElementById('par-liste').textContent = '';
+  document.getElementById('par-statut').textContent = ''; document.getElementById('par-statut-liste').textContent = '';
+  ['par-f-nom','par-f-email'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('par-f-prix').value = '30'; delete document.getElementById('par-f-prix').dataset.manuel;
+  try{
+    await parReglages();
+    await parChargerModeles();
+    _par.parrain = await atFetch(API+'/'+curId);
+    await parChargerListe();
+    parAfficher();
+    parPreparerMail();
+  }catch(e){ document.getElementById('par-entete').textContent = '❌ '+e.message; }
+}
+
+// ══════════════════════════════════════════════════════════
+//  💰 CAGNOTTE (2026-11-06, demande de Marc) : tout sur la fiche du prof — solde, historique des mouvements,
+//  filleuls parrainés, visites de classes, commandes boutique. Correction manuelle (+/−, raison obligatoire)
+//  réservée à MARC (code PIN demandé en ligne) → mouvement « Correction ».
+// ══════════════════════════════════════════════════════════
+const CAG_MVT_API = `${PROXY}/v0/${BASE}/tblAqnwHQtY9sVyfi`;
+const CAG_VIS_API = `${PROXY}/v0/${BASE}/tblti6u1UtIsMXWrZ`;
+const CAG_CMD_API = `${PROXY}/v0/${BASE}/tblnzfRcsr7GXUG2f`;
+const CAG_ART_API = `${PROXY}/v0/${BASE}/tbl8KCQePVoFQUXRd`;
+let _cag = { prof:null };
+function cagEsc(t){ return String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function cagChoix(v){ return (v && typeof v==='object') ? (v.name||'') : String(v==null?'':v); }
+function cagAgent(){ try{ return window.EDU_AGENT || sessionStorage.getItem('auth_agent') || ''; }catch(e){ return window.EDU_AGENT || ''; } }
+async function cagTout(api, formule, tri){
+  let out = [], offset = '';
+  do{ const p = new URLSearchParams({ pageSize:'100', filterByFormula: formule }); if(tri){ p.set('sort[0][field]', tri); p.set('sort[0][direction]','desc'); } if(offset) p.set('offset', offset);
+      const d = await atFetch(api+'?'+p.toString()); out = out.concat(d.records||[]); offset = d.offset||''; }while(offset);
+  return out;
+}
+function closeCagnotte(){ document.getElementById('overlay-cagnotte').classList.add('hidden'); }
+async function openCagnotte(){
+  if(!curId){ setSt('❌ Ouvrez d\'abord la fiche du prof.'); return; }
+  const ov = document.getElementById('overlay-cagnotte'), st = document.getElementById('cag-statut');
+  ov.classList.remove('hidden'); st.className='email-status'; st.textContent='⏳ Chargement…';
+  ['cag-kpis','cag-mvts','cag-par','cag-vis','cag-cmd','cag-corr-zone','cag-corr-btn'].forEach(id=>document.getElementById(id).innerHTML='');
+  try{
+    const prof = await atFetch(API+'/'+curId); _cag.prof = prof;
+    const f = prof.fields||{}, n = Number(f['N° membre'])||0;
+    document.getElementById('cag-titre').textContent = ((f['Prénom']||'')+' '+(f['Nom']||'')).trim()+' (N° '+(n||'—')+')';
+    if(!n){ st.textContent='❌ Ce prof n\'a pas de N° de membre.'; st.className='email-status err'; return; }
+    const [mvts, pars, vis, cmds] = await Promise.all([
+      cagTout(CAG_MVT_API, '{N° membre}='+n, 'Date'),
+      cagTout(PAR_API, '{N° membre parrain}='+n, 'Date inscription').catch(()=>[]),
+      cagTout(CAG_VIS_API, '{N° membre}='+n, 'Date visite').catch(()=>[]),
+      cagTout(CAG_CMD_API, '{N° membre}='+n, 'Date commande').catch(()=>[]),
+    ]);
+    // Noms des articles commandés
+    const idsArt = [...new Set(cmds.map(c=>(c.fields['Article']||[])[0]).filter(Boolean))], noms = {};
+    if(idsArt.length){ try{ (await cagTout(CAG_ART_API, 'OR('+idsArt.map(i=>"RECORD_ID()='"+i+"'").join(',')+')')).forEach(a=>{ noms[a.id] = a.fields['Nom']||''; }); }catch(e){} }
+    const gagne = mvts.reduce((t,m)=>t+Math.max(0,Number(m.fields['Montant'])||0),0), depense = mvts.reduce((t,m)=>t+Math.min(0,Number(m.fields['Montant'])||0),0);
+    const solde = (f['Solde cagnotte']!=null) ? Number(f['Solde cagnotte']) : gagne+depense;
+    const enAttente = cmds.filter(c=>cagChoix(c.fields['Statut'])==='Reçue').reduce((t,c)=>t+(Number(c.fields['Cagnotte utilisée'])||0),0);
+    document.getElementById('cag-kpis').innerHTML =
+      '<div class="cag-kpi solde"><b>'+parEuros(solde)+'</b><span>Solde de la cagnotte</span></div>'
+      + (enAttente>0 ? '<div class="cag-kpi"><b>'+parEuros(solde-enAttente)+'</b><span>Disponible (−'+parEuros(enAttente)+' de commandes à valider)</span></div>' : '')
+      + '<div class="cag-kpi"><b class="cag-plus">+'+parEuros(gagne)+'</b><span>Total gagné</span></div>'
+      + '<div class="cag-kpi"><b class="cag-moins">'+parEuros(depense)+'</b><span>Total utilisé / corrigé</span></div>'
+      + '<div class="cag-kpi"><b>'+pars.filter(p=>cagChoix(p.fields['Statut'])==='Crédité').length+' / '+pars.length+'</b><span>Filleuls crédités / parrainés</span></div>'
+      + '<div class="cag-kpi"><b>'+vis.filter(v=>cagChoix(v.fields['Statut'])==='Créditée').length+' / '+vis.length+'</b><span>Visites créditées / déclarées</span></div>';
+    // Historique
+    document.getElementById('cag-mvts').innerHTML = mvts.length
+      ? '<table class="cag-t"><tr><th>Date</th><th>Type</th><th style="text-align:right">Montant</th><th>Référence</th><th>Agent</th><th>Remarque</th></tr>'
+        + mvts.map(m=>{ const g=m.fields, v=Number(g['Montant'])||0;
+            return '<tr><td>'+parJour(g['Date'])+'</td><td>'+cagEsc(cagChoix(g['Type']))+'</td><td class="m '+(v>=0?'cag-plus':'cag-moins')+'">'+(v>0?'+':'')+parEuros(v)+'</td><td>'+cagEsc(g['Référence']||'')+'</td><td>'+cagEsc(g['Agent']||'')+'</td><td>'+cagEsc(g['Remarque']||'')+'</td></tr>'; }).join('')
+        + '</table>'
+      : '<div class="cag-vide">Aucun mouvement : la cagnotte est vide.</div>';
+    // Parrainages
+    document.getElementById('cag-par').innerHTML = pars.length
+      ? '<table class="cag-t"><tr><th>Date</th><th>Filleul</th><th>E-mail</th><th>Zone</th><th>Statut</th><th style="text-align:right">Crédit</th></tr>'
+        + pars.map(p=>{ const g=p.fields, s=cagChoix(g['Statut']); return '<tr><td>'+parJour(g['Date inscription'])+'</td><td>'+cagEsc(g['Nom filleul']||'')+'</td><td>'+cagEsc(g['Email filleul']||'')+'</td><td>'+cagEsc(cagChoix(g['Zone filleul']))+'</td><td>'+cagEsc(s)+'</td><td class="m">'+(s==='Crédité'?parEuros(g['Crédit parrain']||10):'')+'</td></tr>'; }).join('')
+        + '</table>' : '<div class="cag-vide">Aucun filleul.</div>';
+    // Visites
+    document.getElementById('cag-vis').innerHTML = vis.length
+      ? '<table class="cag-t"><tr><th>Date</th><th>Partenaire</th><th>École / classe</th><th style="text-align:right">Élèves</th><th>Justificatif</th><th>Statut</th><th style="text-align:right">Crédit</th></tr>'
+        + vis.map(v=>{ const g=v.fields, s=cagChoix(g['Statut']), j=(g['Justificatif']||[])[0];
+            return '<tr><td>'+parJour(g['Date visite'])+'</td><td>'+cagEsc(g['Partenaire']||'')+'</td><td>'+cagEsc(g['École']||'')+' — '+cagEsc(g['Classe / niveau']||'')+'</td><td class="m">'+(g['Nbr élèves']||'')+'</td><td>'+(j?'<a href="'+cagEsc(j.url)+'" target="_blank">📎 voir</a>':'—')+'</td><td>'+cagEsc(s)+'</td><td class="m">'+(s==='Créditée'?parEuros(g['Crédit']):'')+'</td></tr>'; }).join('')
+        + '</table>' : '<div class="cag-vide">Aucune visite de classe.</div>';
+    // Commandes
+    document.getElementById('cag-cmd').innerHTML = cmds.length
+      ? '<table class="cag-t"><tr><th>Date</th><th>Référence</th><th>Article</th><th style="text-align:right">Qté</th><th style="text-align:right">Total</th><th style="text-align:right">Cagnotte</th><th style="text-align:right">Virement</th><th>Statut</th></tr>'
+        + cmds.map(c=>{ const g=c.fields; return '<tr><td>'+parJour(g['Date commande'])+'</td><td>'+cagEsc(g['Référence']||'')+'</td><td>'+cagEsc(noms[(g['Article']||[])[0]]||'')+'</td><td class="m">'+(g['Quantité']||1)+'</td><td class="m">'+parEuros(g['Prix total'])+'</td><td class="m">'+parEuros(g['Cagnotte utilisée'])+'</td><td class="m">'+(Number(g['Reste à payer'])>0?parEuros(g['Reste à payer']):'')+'</td><td>'+cagEsc(cagChoix(g['Statut']))+'</td></tr>'; }).join('')
+        + '</table>' : '<div class="cag-vide">Aucune commande boutique.</div>';
+    if(cagAgent()==='MARC') document.getElementById('cag-corr-btn').innerHTML = '<button class="btn btn-yellow" style="padding:4px 10px;font-size:12px;" onclick="cagOuvrirCorrection()">➕➖ Corriger le solde</button>';
+    st.textContent = ''; st.className = 'email-status';
+  }catch(e){ st.textContent='❌ '+e.message; st.className='email-status err'; }
+}
+function cagOuvrirCorrection(){
+  document.getElementById('cag-corr-zone').innerHTML = '<div class="cag-corr">'
+    + '<div><label>Montant (€) — négatif pour retirer</label><input id="cag-corr-montant" inputmode="decimal" placeholder="ex. 10 ou -25" style="width:150px;"></div>'
+    + '<div style="flex:1;min-width:220px;"><label>Raison (obligatoire)</label><input id="cag-corr-raison" maxlength="200" placeholder="ex. geste commercial, annulation d\'un test…" style="width:100%;"></div>'
+    + '<button class="btn btn-save" id="cag-corr-ok" onclick="cagCorriger()">💾 Enregistrer la correction</button>'
+    + '<button class="btn" onclick="document.getElementById(\'cag-corr-zone\').innerHTML=\'\'">Annuler</button></div>';
+  document.getElementById('cag-corr-montant').focus();
+}
+async function cagCorriger(){
+  const st = document.getElementById('cag-statut'), prof = _cag.prof; if(!prof) return;
+  if(cagAgent()!=='MARC'){ st.textContent='❌ Correction réservée à MARC.'; st.className='email-status err'; return; }
+  const montant = Math.round(Number(String(document.getElementById('cag-corr-montant').value).replace(',','.'))*100)/100;
+  const raison = document.getElementById('cag-corr-raison').value.trim();
+  if(!montant || !isFinite(montant) || Math.abs(montant) > 1000){ st.textContent='❌ Montant invalide (entre −1000 et 1000 €, sans 0).'; st.className='email-status err'; return; }
+  if(!raison){ st.textContent='❌ Indiquez la raison de la correction.'; st.className='email-status err'; return; }
+  const f = prof.fields||{}, nom = ((f['Prénom']||'')+' '+(f['Nom']||'')).trim(), solde = Number(f['Solde cagnotte'])||0;
+  if(solde + montant < 0 && !confirm('⚠️ Le solde deviendrait négatif ('+parEuros(solde+montant)+'). Continuer ?')) return;
+  if(!confirm((montant>0?'Ajouter ':'Retirer ')+parEuros(Math.abs(montant))+(montant>0?' à':' de')+' la cagnotte de '+nom+' ?\nRaison : '+raison+'\n\nSolde : '+parEuros(solde)+' → '+parEuros(solde+montant))) return;
+  if(typeof window.eduConfirmerPin==='function' && !(await window.eduConfirmerPin('Corriger la cagnotte de '+nom+' ('+(montant>0?'+':'')+parEuros(montant)+').'))) return;
+  const btn = document.getElementById('cag-corr-ok'); if(btn) btn.disabled = true;
+  st.textContent='⏳ Enregistrement…'; st.className='email-status';
+  try{
+    const auj = parIso(new Date());
+    await atFetch(CAG_MVT_API, {method:'POST', body: JSON.stringify({ typecast:true, records:[{ fields:{
+      'Référence':'CAG-CORR-'+(f['N° membre']||'')+'-'+Date.now().toString(36).toUpperCase().slice(-5), 'Prof':[prof.id], 'N° membre':Number(f['N° membre'])||0,
+      'Date':auj, 'Type':'Correction', 'Montant':montant, 'Agent':cagAgent(), 'Remarque':'Correction manuelle : '+raison } }] })});
+    await openCagnotte();
+    st.textContent = '✅ Correction enregistrée ('+(montant>0?'+':'')+parEuros(montant)+').'; st.className='email-status ok';
+  }catch(e){ st.textContent='❌ '+e.message; st.className='email-status err'; if(btn) btn.disabled = false; }
+}
+
+function closeParrainage(){ document.getElementById('overlay-parrain').classList.add('hidden'); }
+async function parChargerListe(){
+  const n = _par.parrain.fields['N° membre'];
+  const d = await atFetch(PAR_API+'?pageSize=100&filterByFormula='+parFormule('{N° membre parrain}='+Number(n||0)));
+  _par.liste = (d.records||[]).sort((a,b)=>String(b.fields['Date inscription']||'').localeCompare(String(a.fields['Date inscription']||'')));
+  try{ await parRattacherAuto(_par.liste); }catch(e){ console.warn('Rattachement auto :', e); }
+}
+// 2026-12-03 (demande de Marc) : plus besoin de taper le N° du filleul. Pour chaque parrainage en cours, on cherche
+// sa fiche dans le fichier Profs (lien déjà fait, sinon même adresse e-mail). Trouvée → le parrainage est relié
+// tout seul à la fiche et son N° est déjà rempli : il ne reste qu'à cliquer « ✅ Créditer » (si la cotisation est payée).
+async function parRattacherAuto(liste){
+  const actifs = liste.filter(r=>{ const st=(r.fields['Statut']&&r.fields['Statut'].name)||r.fields['Statut']||''; return st==='En attente' || st==='Filleul payé'; });
+  if(!actifs.length) return;
+  const ids = [...new Set(actifs.map(r=>(r.fields['Filleul']||[])[0]).filter(Boolean).map(x=>typeof x==='string'?x:x.id))];
+  const mails = [...new Set(actifs.filter(r=>!(r.fields['Filleul']||[]).length).map(r=>String(r.fields['Email filleul']||'').trim().toLowerCase()).filter(m=>/@/.test(m)))];
+  const conds = ids.map(id=>"RECORD_ID()='"+id+"'").concat(mails.map(m=>"LOWER(TRIM({Email}))='"+m.replace(/'/g,"\\'")+"'"));
+  if(!conds.length) return;
+  const trouves = [];
+  for(let i=0;i<conds.length;i+=30){
+    const d = await atFetch(API+'?pageSize=100&filterByFormula='+parFormule('OR('+conds.slice(i,i+30).join(',')+')'));
+    trouves.push(...(d.records||[]));
+  }
+  for(const r of actifs){
+    const lien = (r.fields['Filleul']||[])[0], idLien = lien && (typeof lien==='string' ? lien : lien.id);
+    const mail = String(r.fields['Email filleul']||'').trim().toLowerCase();
+    const fil = idLien ? trouves.find(p=>p.id===idLien) : trouves.find(p=>String(p.fields['Email']||'').trim().toLowerCase()===mail);
+    if(!fil || fil.id===curId) continue;
+    r._fil = fil;
+    if(!idLien){
+      try{ await atFetch(PAR_API+'/'+r.id, {method:'PATCH', body: JSON.stringify({ fields:{ 'Filleul':[fil.id] } })}); r.fields['Filleul']=[fil.id]; }
+      catch(e){ console.warn('Lien filleul non enregistré :', e); }
+    }
+  }
+}
+function parAfficher(){
+  const f = _par.parrain.fields, fr = parFrancais(f), Z = parZone(f), ok = parPeutParrainer(f);
+  document.getElementById('par-titre').textContent = ((f['Prénom']||'')+' '+(f['Nom']||'')).trim()+' (N° '+(f['N° membre']||'—')+')';
+  const solde = Number(f['Solde cagnotte']||0);
+  document.getElementById('par-entete').innerHTML =
+    '💰 <b>Cagnotte :</b> '+parEuros(solde)+' &nbsp;·&nbsp; 🎁 '+parEuros(_par.credit)+' par filleul (sans limite de temps)'
+    + '<br>' + (ok ? '✅ '+(fr?'Membre France':'Membre Belux')+' en ordre (Année : '+parEsc(f['Année']||'')+') : peut parrainer — filleul '+Z.prix+' € au lieu de '+Z.normal+' € (code '+Z.code+').'
+                   : '<span style="color:#c00000;font-weight:700;">⛔ Cotisation pas en ordre (Année : '+parEsc(f['Année']||'vide')+' ; minimum '+Z.anneeMin+' pour '+(fr?'la France':'le Belux')+') : ce membre ne peut pas parrainer.</span>')
+    + (ok ? '<div style="margin-top:6px;">🔗 <b>Son lien de parrainage :</b> <input type="text" id="par-lien" readonly value="'+parEsc(PAR_LIEN+f['N° membre'])+'" style="width:430px;max-width:100%;padding:4px 6px;font-size:12.5px;"> <button type="button" class="btn btn-blue" style="padding:4px 10px;" onclick="parCopierLien()">📋 Copier</button> <span id="par-lien-ok" style="color:#1a7a3d;font-weight:700;"></span></div>' : '');
+  document.getElementById('par-nouveau').classList.toggle('hidden', !ok);
+  const selPays = document.getElementById('par-f-pays');
+  selPays.innerHTML = fr ? '<option>France</option>' : '<option>Belgique</option><option>Luxembourg</option>';
+  if(!document.getElementById('par-f-prix').dataset.manuel) document.getElementById('par-f-prix').value = String(Z.prix);
+  document.getElementById('par-ferme-seul').classList.toggle('hidden', ok);
+  document.getElementById('btn-par-enregistrer-haut').classList.toggle('hidden', !ok);
+  const L = _par.liste;
+  if(!L.length){ document.getElementById('par-liste').innerHTML = '<i>Aucun filleul pour l\'instant.</i>'; return; }
+  document.getElementById('par-liste').innerHTML = '<table style="width:100%;border-collapse:collapse;">'
+    + '<tr style="background:#eef1f7;"><th style="text-align:left;padding:4px;">Réf.</th><th style="text-align:left;padding:4px;">Filleul</th><th style="text-align:left;padding:4px;">Pays</th><th style="text-align:left;padding:4px;">Date</th><th style="text-align:left;padding:4px;">Statut</th><th style="padding:4px;"></th></tr>'
+    + L.map((r,i)=>{ const g=r.fields, st=(g['Statut']&&g['Statut'].name)||g['Statut']||'';
+        const actif = st==='En attente' || st==='Filleul payé';
+        return '<tr style="border-bottom:1px solid #e3e3e3;"><td style="padding:4px;">'+parEsc(g['Référence']||'')+'</td>'
+          + '<td style="padding:4px;">'+parEsc(g['Nom filleul']||'')+'<br><span style="color:#666;">'+parEsc(g['Email filleul']||'')+'</span></td>'
+          + '<td style="padding:4px;">'+parEsc((g['Zone filleul']&&g['Zone filleul'].name)||g['Zone filleul']||'')+'</td>'
+          + '<td style="padding:4px;">'+parJour(g['Date inscription'])+'</td>'
+          + '<td style="padding:4px;font-weight:700;color:'+(st==='Crédité'?'#1a7a3d':st==='Refusé'?'#c00000':st==='Supprimé'?'#888':'#a35d00')+';">'+parEsc(st)+(st==='Crédité'&&g['Crédit parrain']?' (+'+parEuros(g['Crédit parrain'])+')':'')+'</td>'
+          + '<td style="padding:4px;white-space:nowrap;">'+(actif
+              ? parInfoFilleul(r)+'<input type="text" id="par-nm-'+i+'" placeholder="N° membre filleul" value="'+parEsc(r._fil?(r._fil.fields['N° membre']||''):'')+'" style="width:130px;padding:4px;"> <button class="btn btn-save" style="padding:4px 9px;" onclick="parCrediter('+i+')">✅ Créditer +'+parEuros(_par.credit)+'</button> <button class="btn btn-cancel" style="padding:4px 9px;" onclick="parRefuser('+i+')">✖ Refuser</button>'
+              : '')+parBoutonsCorbeille(i, st)+'</td></tr>'; }).join('')
+    + '</table><div style="font-size:12px;color:#666;margin-top:4px;">Créditer : quand le filleul a payé sa cotisation '+PAR_ANNEE+'. Son N° est rempli tout seul dès que sa fiche est dans le fichier Profs (même e-mail) ; sinon, tapez-le.</div>';
+}
+async function parCopierLien(){
+  const i = document.getElementById('par-lien'); if(!i) return;
+  try{ await navigator.clipboard.writeText(i.value); }catch(e){ i.select(); document.execCommand('copy'); }
+  document.getElementById('par-lien-ok').textContent = '✓ copié';
+}
+function parTexteFilleul(o){
+  const M = (_par.modeles||{})['FP_Parrainage']; if(M) return parFusion(M.corps, parValeurs(o));
+  const c = PAR_COMPTES[o.pays] || PAR_COMPTES['Belgique'], Z = o.pays==='France' ? PAR_ZONES.FR : PAR_ZONES.BE;
+  return 'Bonjour ' + (o.nom||'') + ',\n\n'
+    + (o.parrain||'Un collègue') + ', membre Educpass, vous parraine : vous pouvez devenir membre Educpass' + (o.pays==='France' ? '' : ' ' + PAR_ANNEE) + ' pour **' + o.prix + ' € au lieu de ' + Z.normal + ' €**.\n\n'
+    + '**Inscrivez-vous maintenant : vous payez la cotisation 2027 et vous profitez gratuitement de votre passeport dès aujourd\'hui, pour le reste de 2026.**\n\n'
+    + 'Avec votre passeport Educpass, vous profitez d\'entrées gratuites chez nos partenaires (musées, parcs d\'attractions…) pour préparer vos sorties scolaires.\n\n'
+    + 'Pour en profiter :\n'
+    + '1) Inscrivez-vous sur notre site : https://www.educpass.eu/FR/Connexion.awp (bouton Inscription), avec cette adresse e-mail. Au moment du paiement, indiquez le code promo **' + Z.code + '** : la cotisation passe à ' + o.prix + ' € au lieu de ' + Z.normal + ' € et vous pouvez payer en ligne.\n'
+    + '2) Ou, si vous préférez le virement, versez **' + o.prix + ' €** :\n'
+    + '   - Bénéficiaire : ' + c.benef + '\n'
+    + '   - IBAN : ' + c.iban + '\n'
+    + '   - BIC : ' + c.bic + '\n'
+    + '   - Communication : PARRAINAGE ' + o.nParrain + ' ' + (o.nom||'') + '\n\n'
+    + 'Dès réception de votre paiement, votre carte de membre' + (o.pays==='France' ? '' : ' ' + PAR_ANNEE) + ' et vos coupons seront activés dans votre espace « Mon compte ».\n\n'
+    + 'Pour toute question : info@educpass.eu.\n\n'
+    + 'Au plaisir de vous compter parmi nos membres,\n'
+    + 'L\'équipe d\'Educpass';
+}
+function parPreparerMail(){
+  if(!_par.parrain) return;
+  const f = _par.parrain.fields;
+  const o = { nom: document.getElementById('par-f-nom').value.trim() || '[prénom et nom du filleul]', pays: document.getElementById('par-f-pays').value,
+    prix: (document.getElementById('par-f-prix').value||'30').replace('.',','), parrain: ((f['Prénom']||'')+' '+(f['Nom']||'')).trim(), nParrain: f['N° membre']||'' };
+  const M = (_par.modeles||{})['FP_Parrainage'];
+  document.getElementById('par-mail-objet').value = (M && M.sujet) ? parFusion(M.sujet, parValeurs(o)) : 'Educpass — ' + o.parrain + ' vous parraine : votre passeport' + (o.pays==='France' ? '' : ' ' + PAR_ANNEE) + ' à ' + o.prix + ' €';
+  document.getElementById('par-mail-corps').value = parTexteFilleul(o);
+}
+document.addEventListener('input', e=>{ if(e.target && e.target.id==='par-f-nom') parPreparerMail(); });
+async function parEnvoyerMail(to, subject, body, recordId){
+  const r = await fetch(EMAIL_API, {method:'POST', headers:HDRS, body: JSON.stringify({ type:'parrainage', to, subject, body, html: bodyToHtml(body), recordId: recordId||undefined })});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok || d.ok===false) throw new Error(d.error||('HTTP '+r.status));
+}
+async function parEnregistrerHaut(b){ b.disabled = true; try{ await parEnregistrer(); } finally { b.disabled = false; } }
+async function parEnregistrer(){
+  const st = document.getElementById('par-statut'), btn = document.getElementById('btn-par-enregistrer');
+  const f = _par.parrain && _par.parrain.fields;
+  if(!f || !parPeutParrainer(f)){ st.textContent='❌ Le parrain doit être en ordre de cotisation ('+parZone(f||{}).anneeMin+' minimum).'; st.className='email-status err'; return; }
+  const nom = document.getElementById('par-f-nom').value.trim(), email = document.getElementById('par-f-email').value.trim().toLowerCase();
+  const pays = document.getElementById('par-f-pays').value, prix = Number(String(document.getElementById('par-f-prix').value).replace(',','.'));
+  if(!nom || !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)){ st.textContent='❌ Indiquez le prénom, le nom et une adresse e-mail valide du filleul.'; st.className='email-status err'; return; }
+  if(!(prix>0)){ st.textContent='❌ Prix invalide.'; st.className='email-status err'; return; }
+  btn.disabled = true; st.className='email-status'; st.textContent='⏳ Vérifications…';
+  try{
+    // Filleul = NOUVEAU membre : son adresse ne doit pas déjà être dans le fichier, ni déjà parrainée
+    const q = email.replace(/'/g,"\\'");
+    const dejaProf = await atFetch(API+'?pageSize=5&filterByFormula='+parFormule("LOWER(TRIM({Email}))='"+q+"'"));
+    if((dejaProf.records||[]).length){ const g=dejaProf.records[0].fields;
+      throw new Error('Cette adresse est déjà celle d\'un membre ('+((g['Prénom']||'')+' '+(g['Nom']||'')).trim()+', N° '+(g['N° membre']||'—')+') : le parrainage est réservé aux nouveaux membres.'); }
+    const dejaPar = await atFetch(PAR_API+'?pageSize=5&filterByFormula='+parFormule("LOWER(TRIM({Email filleul}))='"+q+"'"));
+    if((dejaPar.records||[]).some(r=>{ const s=(r.fields['Statut']&&r.fields['Statut'].name)||r.fields['Statut']; return s!=='Refusé'; }))
+      throw new Error('Cette personne a déjà été parrainée (voir la table Parrainages).');
+    const envoyer = document.getElementById('par-mail-envoyer').checked;
+    if(!confirm('Enregistrer le parrainage de '+nom+' ('+email+') par '+((f['Prénom']||'')+' '+(f['Nom']||'')).trim()+(envoyer?' et lui envoyer le mail':'')+' ?')){ btn.disabled=false; st.textContent=''; return; }
+    const ref = 'PAR-'+f['N° membre']+'-'+String((_par.liste.length||0)+1).padStart(2,'0');
+    await atFetch(PAR_API, {method:'POST', body: JSON.stringify({ typecast:true, records:[{ fields:{
+      'Référence': ref, 'Parrain':[curId], 'N° membre parrain': Number(f['N° membre']), 'Nom filleul': nom, 'Email filleul': email,
+      'Zone filleul': pays==='France' ? 'France / Luxembourg' : 'Belgique', 'Date inscription': parIso(new Date()), 'Statut':'En attente',
+      'Avantage filleul': Math.max(0, (pays==='France' ? PAR_ZONES.FR.normal : PAR_ZONES.BE.normal)-prix), 'Remarque': 'Créé le '+parJour(parIso(new Date()))+(parAgent()?' par '+parAgent():'')+' — prix filleul '+prix+' € ('+pays+').' } }] }) });
+    let msg = '✅ Parrainage '+ref+' enregistré.';
+    if(envoyer){
+      st.textContent='⏳ Envoi du mail au filleul…';
+      try{ await parEnvoyerMail(email, document.getElementById('par-mail-objet').value, document.getElementById('par-mail-corps').value);
+           msg += ' Mail envoyé à '+email+'.'; try{ await mailHistAjouter(curId, 'parrainage', 'filleul '+email); }catch(e){} }
+      catch(e){ msg += ' ⚠️ Mail NON envoyé ('+e.message+').'; }
+    }
+    await parChargerListe(); parAfficher();
+    document.getElementById('par-f-nom').value=''; document.getElementById('par-f-email').value=''; parPreparerMail();
+    st.textContent = msg; st.className = 'email-status '+(msg.indexOf('⚠️')>=0?'err':'ok');
+  }catch(e){ st.textContent='❌ '+e.message; st.className='email-status err'; }
+  finally{ btn.disabled=false; }
+}
+async function parCrediter(i){
+  const r = _par.liste[i]; if(!r) return;
+  const st = document.getElementById('par-statut');
+  const nm = String((document.getElementById('par-nm-'+i)||{}).value||'').replace(/[\s.,'’-]/g,'');   // 2026-11-11 : « 54.297 » ou « 54 297 » acceptés
+  if(!/^\d+$/.test(nm)){ alert('Indiquez le N° de membre du filleul (il doit être inscrit et en ordre de cotisation).'); return; }
+  try{
+    const d = await atFetch(API+'?pageSize=3&filterByFormula='+parFormule('{N° membre}='+Number(nm)));
+    const fil = (d.records||[])[0];
+    // 2026-11-11 (demande de Marc) : jusqu'à la bascule du 17/01, les nouveaux inscrits WinDev ne sont pas encore
+    // dans Airtable → « crédit manuel » après vérification du paiement dans WinDev ; ligne marquée « À rattacher après bascule ».
+    let manuel = false;
+    if(fil && fil.id === curId){ alert('Le filleul ne peut pas être le parrain lui-même.'); return; }
+    if(fil && !parEnOrdre(fil.fields)){
+      const g0=fil.fields, n0=((g0['Prénom']||'')+' '+(g0['Nom']||'')).trim();
+      if(!confirm(n0+' (N° '+nm+') n\'apparaît pas encore en ordre de cotisation ici (Année : '+(g0['Année']||'vide')+').\n\nAvez-vous vérifié dans WinDev que sa cotisation est PAYÉE ?\n\nOK = crédit manuel (la ligne sera marquée « à rattacher après le 17/01 »)\nAnnuler = ne rien faire.')) return;
+      manuel = true;
+    }
+    if(!fil){
+      if(!confirm('Le N° '+nm+' n\'est pas encore dans la liste des profs (nouvel inscrit WinDev, importé après le 17/01).\n\nAvez-vous vérifié dans WinDev que ce filleul est inscrit et que sa cotisation est PAYÉE ?\n\nOK = crédit manuel (la ligne sera marquée « à rattacher après le 17/01 »)\nAnnuler = ne rien faire.')) return;
+      manuel = true;
+    }
+    const g = fil ? fil.fields : {}, nomFil = fil ? ((g['Prénom']||'')+' '+(g['Nom']||'')).trim() : String(r.fields['Nom filleul']||('N° '+nm));
+    const deja = await atFetch(PAR_API+'?pageSize=5&filterByFormula='+parFormule("AND({Statut}='Crédité',FIND('filleul N° "+Number(nm)+".',{Remarque}))"));
+    if((deja.records||[]).length){ alert('Ce filleul (N° '+nm+') a déjà rapporté un crédit à un parrain ('+(deja.records[0].fields['Référence']||'')+').'); return; }
+    const p = _par.parrain.fields;
+    if(!confirm('Créditer '+parEuros(_par.credit)+' dans la cagnotte de '+((p['Prénom']||'')+' '+(p['Nom']||'')).trim()+' pour le filleul '+nomFil+' (N° '+nm+') ?')) return;
+    st.className='email-status'; st.textContent='⏳ Crédit en cours…';
+    await atFetch(CAG_API, {method:'POST', body: JSON.stringify({ typecast:true, records:[{ fields:{
+      'Référence': 'CAG-'+(r.fields['Référence']||''), 'Prof':[curId], 'N° membre': Number(p['N° membre']), 'Date': parIso(new Date()), 'Type':'Gain parrainage',
+      'Montant': _par.credit, 'Parrainage':[r.id], 'Agent': parAgent(), 'Remarque': 'Parrainage de '+nomFil+' (N° '+nm+').'+(manuel?' Crédit manuel (paiement vérifié dans WinDev).':'') } }] }) });
+    const _pf = { 'Statut':'Crédité', 'Crédit parrain': _par.credit, 'À rattacher après bascule': manuel,
+      'Remarque': String(r.fields['Remarque']||'')+'\nCrédité le '+parJour(parIso(new Date()))+(parAgent()?' par '+parAgent():'')+' : filleul N° '+Number(nm)+'.'+(manuel?' CRÉDIT MANUEL (paiement vérifié dans WinDev) — à rattacher à la fiche du filleul après le 17/01.':'') };
+    if(fil) _pf['Filleul'] = [fil.id];
+    await atFetch(PAR_API+'/'+r.id, {method:'PATCH', body: JSON.stringify({ typecast:true, fields:_pf })});
+    let msg = '✅ +'+parEuros(_par.credit)+' crédités dans la cagnotte (sans limite de temps).';
+    const to = String(p['Email']||'').trim();
+    if(to && confirm('Envoyer le mail de remerciement au parrain ('+to+') ?')){
+      let subject = 'Educpass — Merci pour votre parrainage : +'+parEuros(_par.credit)+' dans votre cagnotte';
+      let body = 'Bonjour '+((p['Prénom']||'')+' '+(p['Nom']||'')).trim()+',\n\n'
+        + 'Grâce à vous, **'+nomFil+'** a rejoint Educpass. Merci !\n\n'
+        + 'Comme promis, **'+parEuros(_par.credit)+'** ont été ajoutés à votre cagnotte Educpass, sans limite de temps. Vous pourrez les utiliser pour renouveler votre cotisation ou dans la boutique Educpass.\n\n'
+        + 'N\'hésitez pas à parrainer d\'autres collègues !\n\n'
+        + 'L\'équipe d\'Educpass';
+      const MM = (_par.modeles||{})['FP_ParrainageMerci'];
+      if(MM){ const v = { Parrain:((p['Prénom']||'')+' '+(p['Nom']||'')).trim(), Filleul:nomFil, Credit:parEuros(_par.credit), NParrain:p['N° membre']||'' };
+        if(MM.sujet) subject = parFusion(MM.sujet, v); body = parFusion(MM.corps, v); }
+      try{ await parEnvoyerMail(to, subject, body, curId); msg += ' Mail envoyé au parrain.'; try{ await mailHistAjouter(curId, 'parrainageMerci', to); }catch(e){} }
+      catch(e){ msg += ' ⚠️ Mail au parrain NON envoyé ('+e.message+').'; }
+    }
+    _par.parrain = await atFetch(API+'/'+curId);
+    await parChargerListe(); parAfficher();
+    st.textContent = msg; st.className = 'email-status '+(msg.indexOf('⚠️')>=0?'err':'ok');
+  }catch(e){ st.textContent='❌ '+e.message; st.className='email-status err'; }
+}
+// ══════ 2026-11-13 (Marc) : supprimer un parrainage depuis la fiche (même règle que l'outil PARRAINAGE PROFS, case R) :
+// corbeille = statut « Supprimé » (restaurable) ; s'il était crédité, les 10 € sont retirés de la cagnotte du parrain
+// (mouvement « Correction » CAG-<réf>-ANNUL). Réservé à MARC.
+function parInfoFilleul(r){
+  const g = r._fil && r._fil.fields; if(!g) return '<div style="font-size:11.5px;color:#a35d00;margin-bottom:3px;">⏳ Pas encore dans le fichier Profs (même e-mail introuvable)</div>';
+  return '<div style="font-size:11.5px;margin-bottom:3px;color:'+(parEnOrdre(g)?'#1a7a3d':'#a35d00')+';">👤 Fiche trouvée : N° '+parEsc(g['N° membre']||'')+(parEnOrdre(g)?' — ✅ cotisation payée ('+parEsc(g['Sélection']||g['Année']||'')+')':' — ⏳ pas encore payé ('+parEsc(g['Sélection']||'—')+')')+'</div>';
+}
+function parBoutonsCorbeille(i, st){
+  if(st === 'Supprimé') return ' <button class="btn btn-blue" style="padding:4px 9px;" onclick="parRestaurer('+i+')" title="Remettre ce parrainage">♻️ Restaurer</button>';
+  return ' <button class="btn btn-cancel" style="padding:4px 9px;" onclick="parSupprimer('+i+')" title="Mettre ce parrainage à la corbeille">🗑️</button>';
+}
+async function parEstMarc(action){
+  if(parAgent() !== 'MARC'){ alert('❌ ' + action + ' : action réservée à MARC.'); return false; }
+  if(typeof window.eduConfirmerPin === 'function' && !(await window.eduConfirmerPin(action + '.'))) return false;
+  return true;
+}
+async function parMouvement(r, montant, remarque){
+  const f = _par.parrain.fields || {};
+  await atFetch(CAG_API, {method:'POST', body: JSON.stringify({ typecast:true, records:[{ fields:{
+    'Référence': 'CAG-' + (r.fields['Référence']||r.id) + (montant < 0 ? '-ANNUL' : '-RESTAUR'), 'Prof':[_par.parrain.id], 'N° membre': Number(f['N° membre'])||0,
+    'Date': parIso(new Date()), 'Type':'Correction', 'Montant': montant, 'Parrainage':[r.id], 'Agent': parAgent(), 'Remarque': remarque } }] })});
+}
+async function parRecharger(){
+  _par.parrain = await atFetch(API+'/'+_par.parrain.id);
+  await parChargerListe(); parAfficher();
+}
+async function parSupprimer(i){
+  const r = _par.liste[i]; if(!r) return;
+  const g = r.fields, st = (g['Statut']&&g['Statut'].name)||g['Statut']||'', ref = g['Référence']||'', credit = Number(g['Crédit parrain'])||0;
+  const credite = st === 'Crédité' && credit > 0, solde = Number((_par.parrain.fields||{})['Solde cagnotte'])||0;
+  let msg = 'Supprimer le parrainage ' + ref + ' (' + (g['Nom filleul']||'?') + ') ?\n\nIl sera mis à la corbeille (bouton « ♻️ Restaurer » pour le remettre).';
+  if(credite) msg += '\n\n⚠️ Ce parrainage est CRÉDITÉ : ' + parEuros(credit) + ' seront retirés de la cagnotte.\nSolde : ' + parEuros(solde) + ' → ' + parEuros(solde - credit) + (solde - credit < 0 ? '  (NÉGATIF !)' : '');
+  if(!confirm(msg)) return;
+  if(!(await parEstMarc('Supprimer le parrainage ' + ref))) return;
+  const stb = document.getElementById('par-statut-liste'); stb.textContent = '⏳ Suppression…'; stb.className = 'email-status';
+  try{
+    const auj = parJour(parIso(new Date()));
+    if(credite) await parMouvement(r, -credit, 'Annulation du parrainage ' + ref + ' (' + (g['Nom filleul']||'') + ') : suppression le ' + auj + ' par ' + parAgent() + '.');
+    await atFetch(PAR_API+'/'+r.id, {method:'PATCH', body: JSON.stringify({ typecast:true, fields:{ 'Statut':'Supprimé',
+      'Remarque': String(g['Remarque']||'') + '\nSupprimé le ' + auj + ' par ' + parAgent() + ' [ancien statut : ' + st + ']' + (credite ? ' – ' + parEuros(credit) + ' retirés de la cagnotte' : '') + '.' } })});
+    await parRecharger();
+    stb.textContent = '✅ Parrainage ' + ref + ' supprimé' + (credite ? ' et ' + parEuros(credit) + ' retirés de la cagnotte' : '') + '.'; stb.className = 'email-status ok';
+  }catch(e){ stb.textContent = '❌ Suppression impossible : ' + e.message; stb.className = 'email-status err'; }
+}
+async function parRestaurer(i){
+  const r = _par.liste[i]; if(!r) return;
+  const g = r.fields, ref = g['Référence']||'', rem = String(g['Remarque']||''), credit = Number(g['Crédit parrain'])||0;
+  const m = [...rem.matchAll(/\[ancien statut : ([^\]]+)\]/g)].pop(), ancien = m ? m[1] : 'En attente';
+  const recredit = ancien === 'Crédité' && /retirés de la cagnotte/.test(rem) && credit > 0;
+  if(!confirm('Restaurer le parrainage ' + ref + ' au statut « ' + ancien + ' » ?' + (recredit ? '\n\n' + parEuros(credit) + ' seront remis dans la cagnotte.' : ''))) return;
+  if(!(await parEstMarc('Restaurer le parrainage ' + ref))) return;
+  const stb = document.getElementById('par-statut-liste'); stb.textContent = '⏳ Restauration…'; stb.className = 'email-status';
+  try{
+    const auj = parJour(parIso(new Date()));
+    if(recredit) await parMouvement(r, credit, 'Restauration du parrainage ' + ref + ' (' + (g['Nom filleul']||'') + ') le ' + auj + ' par ' + parAgent() + '.');
+    await atFetch(PAR_API+'/'+r.id, {method:'PATCH', body: JSON.stringify({ typecast:true, fields:{ 'Statut': ancien,
+      'Remarque': rem + '\nRestauré le ' + auj + ' par ' + parAgent() + ' (statut « ' + ancien + ' »)' + (recredit ? ' – ' + parEuros(credit) + ' remis dans la cagnotte' : '') + '.' } })});
+    await parRecharger();
+    stb.textContent = '✅ Parrainage ' + ref + ' restauré.'; stb.className = 'email-status ok';
+  }catch(e){ stb.textContent = '❌ Restauration impossible : ' + e.message; stb.className = 'email-status err'; }
+}
+async function parRefuser(i){
+  const r = _par.liste[i]; if(!r) return;
+  const pourquoi = prompt('Refuser ce parrainage ('+(r.fields['Nom filleul']||'')+'). Raison :', '');
+  if(pourquoi===null) return;
+  try{
+    await atFetch(PAR_API+'/'+r.id, {method:'PATCH', body: JSON.stringify({ typecast:true, fields:{ 'Statut':'Refusé',
+      'Remarque': String(r.fields['Remarque']||'')+'\nRefusé le '+parJour(parIso(new Date()))+(parAgent()?' par '+parAgent():'')+(pourquoi?' : '+pourquoi:'')+'.' } })});
+    await parChargerListe(); parAfficher();
+  }catch(e){ alert('❌ '+e.message); }
+}
+
+// ══════════════════════════════════════════════════════════
+//  ENVOI GROUPÉ — même modèle de mail envoyé à tous les membres cochés dans
+//  RECHERCHE > Membres trouvés (2026-09-05, demande de Marc). Chaque destinataire
+//  reçoit sa propre version personnalisée (nom/prénom/paiement/adresse...), un par
+//  un, avec confirmation obligatoire avant l'envoi réel. En cas d'échec pour un
+//  destinataire (email invalide, erreur serveur...), sa case est décochée pour
+//  qu'il reste visible et que Marc puisse vérifier/réessayer ; les envois réussis
+//  restent cochés (donc masqués de la liste par la vue "Actifs" par défaut).
+// ══════════════════════════════════════════════════════════
+let _bulkRecipients = [];
+
+// Accesseur de champ à partir des fields Airtable bruts d'UN membre donné (et non de
+// la fiche actuellement ouverte à l'écran) — même clés que gv() côté fiche, pour que
+// les mêmes body() de EMAIL_TEMPLATES fonctionnent pour l'envoi individuel ET groupé.
+function templateFieldGetter(fields){
+  const MAP = { prenom:'Prénom', nom:'Nom', paye:'Payé', rue:'Rue', nmaison:'N° maison', cp:'CP', ville:'Ville', matricule:'N° matricule', email:'Email' };
+  return function(key){
+    const name = MAP[key];
+    let v = name ? fields[name] : null;
+    if(v && typeof v==='object' && v.name) v = v.name;
+    return (v==null || v==='') ? null : v;
+  };
+}
+
+// Destinataires potentiels de l'envoi groupé : les membres cochés parmi le dernier
+// résultat de recherche chargé (lastResults) — et non parmi les lignes actuellement
+// affichées (window._lastFiltered), puisque les cochés sont justement masqués par
+// défaut par la vue "Actifs". Seuls ceux avec une adresse email sont retenus.
+function getCheckedRecipients(){
+  const checkedSet = loadMailCheckedSet();
+  return lastResults.filter(r => checkedSet.has(r.id) && r.fields['Email']);
+}
+
+function updateBulkButton(){
+  try{ updateUncheckAllButton(); }catch(e){}
+  const btn = document.getElementById('btn-bulk-email');
+  if(!btn) return;
+  const n = getCheckedRecipients().length;
+  document.getElementById('bulk-email-count').textContent = n;
+  btn.style.display = n>0 ? '' : 'none';
+}
+
+// Bouton "Tout décocher" (2026-10-02, demande de Marc) : décoche d'un coup tous les
+// membres cochés parmi le dernier résultat de recherche (avec ou sans email), pour
+// qu'ils réapparaissent dans la vue "Actifs". Les cochés d'autres recherches restent.
+function getCheckedInResults(){
+  const checkedSet = loadMailCheckedSet();
+  return lastResults.filter(r => checkedSet.has(r.id));
+}
+function updateUncheckAllButton(){
+  const btn = document.getElementById('btn-uncheck-all');
+  if(!btn) return;
+  const n = getCheckedInResults().length;
+  document.getElementById('uncheck-all-count').textContent = n;
+  btn.style.display = n>0 ? '' : 'none';
+}
+function decocherTout(){
+  const list = getCheckedInResults();
+  if(!list.length) return;
+  if(!confirm('Décocher les ' + list.length + ' membre(s) coché(s) de cette recherche ?')) return;
+  const set = loadMailCheckedSet();
+  list.forEach(r => set.delete(r.id));
+  saveMailCheckedSet(set);
+  const sel = document.getElementById('f-coche');
+  if(sel) sel.value = 'non';
+  renderTable();
+}
+
+function openBulkEmailOverlay(){
+  _bulkRecipients = getCheckedRecipients();
+  if(!_bulkRecipients.length){
+    setSt('❌ Aucun membre coché (avec une adresse email) à qui envoyer.');
+    return;
+  }
+  updateBulkPreview();
+  const statusEl = document.getElementById('bulk-status');
+  statusEl.textContent = '';
+  statusEl.className = 'email-status';
+  document.getElementById('btn-bulk-send').disabled = false;
+  document.getElementById('overlay-bulk').classList.remove('hidden');
+}
+function closeBulkOverlay(){
+  document.getElementById('overlay-bulk').classList.add('hidden');
+}
+
+function updateBulkPreview(){
+  const type = document.getElementById('bulk-template').value;
+  const tpl = EMAIL_TEMPLATES[type];
+  if(!tpl || !_bulkRecipients.length) return;
+  document.getElementById('bulk-subject').value = tpl.subject;
+  const sample = _bulkRecipients[0];
+  document.getElementById('bulk-body-preview').value = tpl.body(templateFieldGetter(sample.fields));
+  const list = document.getElementById('bulk-recipients');
+  list.innerHTML = '<b>' + _bulkRecipients.length + ' destinataire(s) :</b><br>' +
+    _bulkRecipients.map(r => escapeHtml((r.fields['Prénom']||'')+' '+(r.fields['Nom']||'')+' — '+(r.fields['Email']||''))).join('<br>');
+}
+
+async function sendBulkEmails(){
+  const type = document.getElementById('bulk-template').value;
+  const tpl = EMAIL_TEMPLATES[type];
+  if(!tpl || !_bulkRecipients.length) return;
+  if(!confirm('Envoyer ce mail à ces ' + _bulkRecipients.length + ' membre(s) ? Cette action est irréversible.')) return;
+
+  const statusEl = document.getElementById('bulk-status');
+  document.getElementById('btn-bulk-send').disabled = true;
+  let ok = 0, fail = [];
+  for(let i=0; i<_bulkRecipients.length; i++){
+    const r = _bulkRecipients[i];
+    const g = templateFieldGetter(r.fields);
+    const to = r.fields['Email'];
+    const subject = tpl.subject;
+    const body = tpl.body(g);
+    const nomComplet = (r.fields['Prénom']||'') + ' ' + (r.fields['Nom']||'');
+    statusEl.textContent = '⏳ Envoi ' + (i+1) + '/' + _bulkRecipients.length + ' — ' + nomComplet + '...';
+    statusEl.className = 'email-status';
+    try{
+      const html = bodyToHtml(body);
+      const resp = await fetch(EMAIL_API, {
+        method: 'POST',
+        headers: HDRS,
+        body: JSON.stringify({ type, to, subject, body, html, recordId: r.id })
+      });
+      const data = await resp.json().catch(()=>({}));
+      if(!resp.ok || data.ok === false){ throw new Error(data.error || ('Erreur '+resp.status)); }
+      ok++;
+      try{ await mailHistAjouter(r.id, type, to); }catch(eh){ console.warn('Historique mails non noté pour', r.id, eh); }
+      // Envoi réussi : la case reste cochée (le membre reste masqué par la vue "Actifs").
+    }catch(e){
+      fail.push({ nom: nomComplet, msg: e.message });
+      // Échec : on décoche pour que la ligne redevienne visible (à vérifier/réessayer).
+      setMailChecked(r.id, false);
+    }
+  }
+  renderTable();
+  if(fail.length){
+    statusEl.textContent = '⚠️ ' + ok + ' envoyé(s), ' + fail.length + ' échec(s) : ' + fail.map(f=>f.nom+' ('+f.msg+')').join(', ');
+    statusEl.className = 'email-status err';
+  } else {
+    statusEl.textContent = '✅ ' + ok + ' email(s) envoyé(s) avec succès.';
+    statusEl.className = 'email-status ok';
+    setTimeout(closeBulkOverlay, 1800);
+  }
+  document.getElementById('btn-bulk-send').disabled = false;
+}
+
+function buildResaForm(){
+  const wrap = document.getElementById('resa-fields');
+  wrap.innerHTML = '';
+  RESA_SECTIONS.forEach(([fid,key,label,type])=>{
+    const item = document.createElement('div'); item.className='fitem';
+    const lab = document.createElement('label'); lab.textContent = label; item.appendChild(lab);
+    let input;
+    if(type.startsWith('select:')){
+      const ck = type.split(':')[1];
+      input = document.createElement('select');
+      const empty=document.createElement('option'); empty.value=''; empty.textContent='—'; input.appendChild(empty);
+      RESA_CHOICES[ck].forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; input.appendChild(o); });
+    } else if(type==='textarea'){
+      input = document.createElement('textarea');
+    } else {
+      input = document.createElement('input');
+      input.type = (type==='number') ? 'number' : (type==='date' ? 'date' : 'text');
+    }
+    input.id = 'fr-'+key;
+    input.dataset.fieldId = fid;
+    item.appendChild(input);
+    wrap.appendChild(item);
+  });
+}
+
+function grv(key){ const el=document.getElementById('fr-'+key); return el ? el.value : ''; }
+function srv(key, v){
+  const el = document.getElementById('fr-'+key); if(!el) return;
+  if(v && typeof v==='object' && v.name) v = v.name;
+  el.value = (v==null) ? '' : v;
+}
+
+function coordProfText(){
+  const prenom=gv('prenom')||'', nom=gv('nom')||'', rue=gv('rue')||'', nmaison=gv('nmaison')||'', cp=gv('cp')||'', ville=gv('ville')||'';
+  return (prenom+' '+nom).trim()+' — '+(rue+' '+nmaison).trim()+', '+(cp+' '+ville).trim();
+}
+
+async function refreshResaSelect(fields){
+  resaLinkedIds = (fields['Réservations & Confirmations'] || []).slice();
+  const sel = document.getElementById('resa-select');
+  sel.innerHTML = '<option value="">— Sélectionnez —</option>';
+  const optNew = document.createElement('option'); optNew.value='__new__'; optNew.textContent='+ Nouvelle réservation'; sel.appendChild(optNew);
+  document.getElementById('resa-panel').classList.add('hidden');
+  curResaId = null;
+  if(!resaLinkedIds.length) return;
+  try{
+    const recs = await Promise.all(resaLinkedIds.map(id=>atFetch(RESA_API+'/'+id)));
+    recs.forEach(r=>{
+      const o=document.createElement('option');
+      o.value=r.id;
+      const type=(r.fields['Type']&&r.fields['Type'].name)||'';
+      o.textContent=(r.fields['Référence']||'(sans référence)')+(type?' — '+type:'');
+      sel.appendChild(o);
+    });
+  }catch(e){ setSt('❌ Réservations : '+e.message); }
+}
+
+async function onResaSelect(){
+  const val = document.getElementById('resa-select').value;
+  const panel = document.getElementById('resa-panel');
+  if(!val){ panel.classList.add('hidden'); curResaId=null; return; }
+  buildResaForm();
+  document.getElementById('resa-prof-coord').textContent = coordProfText();
+  if(val==='__new__'){
+    curResaId = null;
+    panel.classList.remove('hidden');
+    return;
+  }
+  curResaId = val;
+  setSt('⏳ Chargement de la réservation...');
+  try{
+    const data = await atFetch(RESA_API+'/'+val);
+    RESA_SECTIONS.forEach(([fid,key,label])=> srv(key, data.fields[label]));
+    panel.classList.remove('hidden');
+    setSt('');
+  }catch(e){ setSt('❌ '+e.message); }
+}
+
+function closeResaPanel(){
+  const ref = grv('referenceresa');
+  if(!ref || !ref.trim()){
+    if(!confirm('⚠️ Le N° de réservation (Référence) est vide. Cette réservation ne sera pas enregistrée si tu fermes maintenant. Fermer quand même ?')) return;
+  }
+  document.getElementById('resa-panel').classList.add('hidden');
+  document.getElementById('resa-select').value = '';
+  curResaId = null;
+}
+
+async function saveResa(){
+  if(!curId){ setSt('❌ Enregistre d\'abord la fiche du prof avant d\'ajouter une réservation.'); return; }
+  const ref = grv('referenceresa');
+  if(!ref || !ref.trim()){
+    alert('⚠️ Le N° de réservation (Référence) est obligatoire — il ne peut pas être vide.');
+    return;
+  }
+  const fields = {};
+  RESA_SECTIONS.forEach(([fid,key,label,type])=>{
+    let v = grv(key);
+    if(v==='') return;
+    if(type==='number') v = Number(v);
+    fields[label] = v;
+  });
+  document.getElementById('sync-pending').classList.add('show');
+  try{
+    if(curResaId){
+      await atFetch(RESA_API+'/'+curResaId, {method:'PATCH', body: JSON.stringify({fields})});
+      setSt('✅ Réservation enregistrée.');
+    } else {
+      fields['Prof'] = [curId];
+      const res = await atFetch(RESA_API, {method:'POST', body: JSON.stringify({records:[{fields}]})});
+      curResaId = res.records[0].id;
+      setSt('✅ Nouvelle réservation créée et liée au prof.');
+      const updated = await atFetch(API+'/'+curId);
+      await refreshResaSelect(updated.fields);
+      document.getElementById('resa-select').value = curResaId;
+      document.getElementById('resa-panel').classList.remove('hidden');
+    }
+  }catch(e){ setSt('❌ '+e.message); }
+  finally{ document.getElementById('sync-pending').classList.remove('show'); }
+}
+
+// ══════════════════════════════════════════════════════════
+//  PAIEMENTS — bouton "paiement manuel" sur la fiche prof (2026-09-09)
+//  Alimente directement la table Airtable "Paiements" (tblphJSzrHNaYPco1,
+//  base appWCfo8WBkMGUuc2), la même que l'écran séparé PAIEMENTS.html
+//  (rapport journalier + synchro Mollie, table complète avec lien Article).
+//  Ce bouton sert à la saisie RAPIDE d'un paiement pendant qu'on regarde
+//  la fiche d'un prof (ex. virement manuel reçu) — pas de sélection d'Article
+//  (Produits) ici, volontairement simplifié : le rapprochement avec un produit
+//  se fait dans PAIEMENTS.html si besoin. Origine par défaut = "Paiement manuel".
+// ══════════════════════════════════════════════════════════
+const PAIEMENT_TBL = 'tblphJSzrHNaYPco1';
+const PAIEMENT_API = `${PROXY}/v0/${BASE}/${PAIEMENT_TBL}`;
+
+const PAIEMENT_CHOICES = {
+  statut: ['Payé','En attente','Échoué','Remboursé','Annulé'],
+  origine: ['Synchro Mollie','Paiement manuel','Virement manuel']
+};
+
+const PAIEMENT_SECTIONS = [
+  ['fldDzVwLsQXS1lTjY','datepaiement','Date','date'],
+  ['fldCheCHHasdY9UYV','montant','Montant','number'],
+  ['fldJzlubpeWttG8Kx','statut','Statut','select:statut'],
+  ['flduJQ82yLCzgETNN','origine','Origine','select:origine'],
+  ['fldeVsI1Cv7Uab4OE','ntransaction','N° Transaction','text'],
+  ['fldyIxzRcnWmUnFXJ','libelle','Libellé','text'],
+  ['fldxaQxPAtWtorpRa','nmembre','N° Membre','number'],
+  ['fldtK43p1olrQvlE8','matricule','Matricule','text'],
+  ['fldpHUTtuiUBP2W5X','nom','Nom','text'],
+  ['fldzaNlFMjvd05baB','codepromo','Code Promo','text'],
+  ['fldy7E7V4DeMp2LOP','remarque','Remarque','textarea'],
+];
+
+let paiementLinkedIds = [];
+let curPaiementId = null;
+
+function openPaiementsOverlay(){
+  document.getElementById('overlay-paiement').classList.remove('hidden');
+}
+function closePaiementsOverlay(){
+  document.getElementById('overlay-paiement').classList.add('hidden');
+}
+
+function buildPaiementForm(){
+  const wrap = document.getElementById('paiement-fields');
+  wrap.innerHTML = '';
+  PAIEMENT_SECTIONS.forEach(([fid,key,label,type])=>{
+    const item = document.createElement('div'); item.className='fitem';
+    const lab = document.createElement('label'); lab.textContent = label; item.appendChild(lab);
+    let input;
+    if(type.startsWith('select:')){
+      const ck = type.split(':')[1];
+      input = document.createElement('select');
+      const empty=document.createElement('option'); empty.value=''; empty.textContent='—'; input.appendChild(empty);
+      PAIEMENT_CHOICES[ck].forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=c; input.appendChild(o); });
+    } else if(type==='textarea'){
+      input = document.createElement('textarea');
+    } else {
+      input = document.createElement('input');
+      input.type = (type==='number') ? 'number' : (type==='date' ? 'date' : 'text');
+    }
+    input.id = 'fp-'+key;
+    input.dataset.fieldId = fid;
+    item.appendChild(input);
+    wrap.appendChild(item);
+  });
+}
+
+function gpv(key){ const el=document.getElementById('fp-'+key); return el ? el.value : ''; }
+function spv(key, v){
+  const el = document.getElementById('fp-'+key); if(!el) return;
+  if(v && typeof v==='object' && v.name) v = v.name;
+  el.value = (v==null) ? '' : v;
+}
+
+async function refreshPaiementSelect(fields){
+  paiementLinkedIds = (fields['Paiements'] || []).slice();
+  const sel = document.getElementById('paiement-select');
+  sel.innerHTML = '<option value="">— Sélectionnez —</option>';
+  const optNew = document.createElement('option'); optNew.value='__new__'; optNew.textContent='+ Nouveau paiement'; sel.appendChild(optNew);
+  document.getElementById('paiement-panel').classList.add('hidden');
+  curPaiementId = null;
+  if(!paiementLinkedIds.length) return;
+  try{
+    const recs = await Promise.all(paiementLinkedIds.map(id=>atFetch(PAIEMENT_API+'/'+id)));
+    // Plus récents d'abord (date décroissante) — plus pratique pour retrouver le dernier paiement.
+    recs.sort((a,b)=> (b.fields['Date']||'').localeCompare(a.fields['Date']||''));
+    recs.forEach(r=>{
+      const o=document.createElement('option');
+      o.value=r.id;
+      const d = r.fields['Date'] || '(sans date)';
+      const m = (r.fields['Montant']!=null) ? r.fields['Montant']+' €' : '';
+      const s = (r.fields['Statut']&&r.fields['Statut'].name) || r.fields['Statut'] || '';
+      o.textContent = [d,m,s].filter(Boolean).join(' — ');
+      sel.appendChild(o);
+    });
+  }catch(e){ setSt('❌ Paiements : '+e.message); }
+}
+
+async function onPaiementSelect(){
+  const val = document.getElementById('paiement-select').value;
+  const panel = document.getElementById('paiement-panel');
+  if(!val){ panel.classList.add('hidden'); curPaiementId=null; return; }
+  buildPaiementForm();
+  if(val==='__new__'){
+    curPaiementId = null;
+    // Pré-remplissage pratique : coordonnées du prof + valeurs par défaut d'un paiement manuel.
+    const nmembreTxt = document.getElementById('f-nmembre-disp').textContent;
+    spv('nmembre', (nmembreTxt && nmembreTxt!=='—') ? nmembreTxt : '');
+    spv('matricule', gv('matricule'));
+    spv('nom', ((gv('prenom')||'')+' '+(gv('nom')||'')).trim());
+    spv('statut', 'Payé');
+    spv('origine', 'Paiement manuel');
+    spv('datepaiement', new Date().toISOString().slice(0,10));
+    panel.classList.remove('hidden');
+    return;
+  }
+  curPaiementId = val;
+  setSt('⏳ Chargement du paiement...');
+  try{
+    const data = await atFetch(PAIEMENT_API+'/'+val);
+    PAIEMENT_SECTIONS.forEach(([fid,key,label])=> spv(key, data.fields[label]));
+    panel.classList.remove('hidden');
+    setSt('');
+  }catch(e){ setSt('❌ '+e.message); }
+}
+
+function closePaiementPanel(){
+  document.getElementById('paiement-panel').classList.add('hidden');
+  document.getElementById('paiement-select').value = '';
+  curPaiementId = null;
+}
+
+async function savePaiement(){
+  if(!curId){ setSt('❌ Enregistre d\'abord la fiche du prof avant d\'ajouter un paiement.'); return; }
+  const montant = gpv('montant');
+  if(montant==='' || isNaN(Number(montant))){
+    alert('⚠️ Le montant est obligatoire et doit être un nombre.');
+    return;
+  }
+  const fields = {};
+  PAIEMENT_SECTIONS.forEach(([fid,key,label,type])=>{
+    let v = gpv(key);
+    if(v==='') return;
+    if(type==='number') v = Number(v);
+    fields[label] = v;
+  });
+  document.getElementById('sync-pending').classList.add('show');
+  try{
+    if(curPaiementId){
+      await atFetch(PAIEMENT_API+'/'+curPaiementId, {method:'PATCH', body: JSON.stringify({fields})});
+      setSt('✅ Paiement enregistré.');
+    } else {
+      fields['Membre'] = [curId];
+      const res = await atFetch(PAIEMENT_API, {method:'POST', body: JSON.stringify({records:[{fields}]})});
+      const newId = res.records[0].id;
+      setSt('✅ Nouveau paiement créé et lié au prof.');
+      const updated = await atFetch(API+'/'+curId);
+      // refreshPaiementSelect() remet curPaiementId à null (nouvelle liste rechargée) —
+      // on le réaffecte donc APRÈS, sinon le select ne repointerait jamais vers le
+      // paiement qu'on vient de créer.
+      await refreshPaiementSelect(updated.fields);
+      curPaiementId = newId;
+      document.getElementById('paiement-select').value = newId;
+      document.getElementById('paiement-panel').classList.remove('hidden');
+    }
+  }catch(e){ setSt('❌ '+e.message); }
+  finally{ document.getElementById('sync-pending').classList.remove('show'); }
+}
+
+// ══════════════════════════════════════════════════════════
+//  SYSTÈME PIN — AUTHENTIFICATION (identique au site Attractions)
+//  Valeurs par défaut au 1er déploiement — MARC peut les changer via 🔑
+// ══════════════════════════════════════════════════════════
+const AGENT_PINS_DEFAULT = { 'MARC':'1111', 'MAÏTE':'2222', 'VANESSA':'4444' };
+let AGENT_PINS = (function(){
+  try{
+    const stored = localStorage.getItem('educpass_profs_pins');
+    if(stored){ const p=JSON.parse(stored); if(p&&p.MARC) return p; }
+  }catch(e){}
+  return Object.assign({}, AGENT_PINS_DEFAULT);
+})();
+
+function _setAgentSession(agent){
+  sessionStorage.setItem('auth_agent', agent);
+  document.getElementById('header-agent').textContent = agent;
+  document.getElementById('btn-pin-mgr').style.display = (agent==='MARC') ? '' : 'none';
+  setDeleteVisible(agent==='MARC');
+  // Rechercher/Remplacer et Exporter CSV réservés à MARC (2026-08-29) —
+  // écriture en masse dans Airtable et extraction de données jugées trop
+  // sensibles pour les autres sessions.
+  const btnReplace = document.getElementById('btn-replace');
+  if(btnReplace) btnReplace.style.display = (agent==='MARC') ? '' : 'none';
+  const btnExport = document.getElementById('btn-export');
+  if(btnExport) btnExport.style.display = (agent==='MARC') ? '' : 'none';
+  // Réinitialisation de mot de passe réservée à MARC (2026-09-14) — action sensible
+  // (remplace le mot de passe de l'enseignant), même logique que Supprimer/Exporter.
+  const btnResetPw = document.getElementById('btn-reset-password');
+  if(btnResetPw) btnResetPw.style.display = (agent==='MARC') ? '' : 'none';
+  updateMatriculeEditable();
+}
+
+// Matricule modifiable uniquement par MARC et VANESSA (demande de Marc, 2026-08-21).
+function updateMatriculeEditable(){
+  const agent = sessionStorage.getItem('auth_agent');
+  const canEdit = (agent==='MARC' || agent==='VANESSA');
+  const el = document.getElementById('f-matricule');
+  if(el) el.disabled = !canEdit;
+  // Date de naissance verrouillée à MARC uniquement (2026-08-29) : le
+  // matricule dépend de la date de naissance pour son contrôle, donc éviter
+  // toute modification accidentelle par les autres agents (Vanessa incluse).
+  const canEditNaissance = (agent==='MARC');
+  const elN = document.getElementById('f-naissance');
+  if(elN) elN.disabled = !canEditNaissance;
+}
+function loginPin(){
+  const agent = document.getElementById('pin-agent').value;
+  const pin = document.getElementById('pin-code').value;
+  const err = document.getElementById('pin-error');
+  err.textContent='';
+  if(!agent){ err.textContent='Sélectionnez votre nom.'; return; }
+  if(pin.length!==4){ err.textContent='Le code doit contenir 4 chiffres.'; return; }
+  if(AGENT_PINS[agent]!==pin){
+    err.textContent='❌ Code incorrect — réessayez.';
+    document.getElementById('pin-code').value=''; document.getElementById('pin-code').focus();
+    return;
+  }
+  document.getElementById('overlay-pin').classList.add('hidden');
+  _setAgentSession(agent);
+  init();
+}
+function logoutPin(){
+  if(!confirm('Se déconnecter ?')) return;
+  sessionStorage.removeItem('auth_agent');
+  location.reload();
+}
+function showGestionPins(){
+  if(sessionStorage.getItem('auth_agent')!=='MARC') return;
+  document.getElementById('pm-marc').value = AGENT_PINS['MARC']||'';
+  document.getElementById('pm-maite').value = AGENT_PINS['MAÏTE']||'';
+  document.getElementById('pm-vanessa').value = AGENT_PINS['VANESSA']||'';
+  document.getElementById('pm-msg').textContent='';
+  document.getElementById('overlay-pin-mgr').classList.remove('hidden');
+}
+function closeGestionPins(){ document.getElementById('overlay-pin-mgr').classList.add('hidden'); }
+function saveGestionPins(){
+  const pins = {
+    MARC: document.getElementById('pm-marc').value.trim(),
+    'MAÏTE': document.getElementById('pm-maite').value.trim(),
+    VANESSA: document.getElementById('pm-vanessa').value.trim(),
+  };
+  for(const [agent,pin] of Object.entries(pins)){
+    if(pin && !/^\d{4}$/.test(pin)){
+      document.getElementById('pm-msg').style.color='#c0392b';
+      document.getElementById('pm-msg').textContent='❌ PIN de '+agent+' invalide — 4 chiffres requis.';
+      return;
+    }
+    if(!pin) pins[agent]=AGENT_PINS[agent];
+  }
+  try{
+    localStorage.setItem('educpass_profs_pins', JSON.stringify(pins));
+    Object.assign(AGENT_PINS, pins);
+    document.getElementById('pm-msg').style.color='#27ae60';
+    document.getElementById('pm-msg').textContent='✅ Codes PIN enregistrés !';
+    setTimeout(closeGestionPins, 1200);
+  }catch(e){
+    document.getElementById('pm-msg').style.color='#c0392b';
+    document.getElementById('pm-msg').textContent='❌ Erreur : '+e.message;
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════
+function init(){
+  buildFicheForm();
+  populateFilterSelects();
+  showView('liste');
+  setSt('Tape un nom, une ville ou un N° de membre ci-dessus pour commencer une recherche.');
+  ouvrirDepuisURL();
+}
+
+// Ouvre directement une fiche si l'URL contient ?rec=recXXXXXXXXXXXXXX
+// (utilisé par le bouton "🔙 Retour à la fiche membre" de RESERVATIONS.html).
+function ouvrirDepuisURL(){
+  try{
+    const q = new URLSearchParams(location.search), recId = q.get('rec');
+    if(recId) Promise.resolve(loadMember(recId)).then(()=>{ if(q.get('parrainage')==='1' && typeof openParrainage==='function') openParrainage(); }).catch(()=>{});   // 2026-12-03
+  }catch(e){}
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  const saved = sessionStorage.getItem('auth_agent');
+  if(saved && AGENT_PINS[saved]){
+    _setAgentSession(saved);
+    init();
+  } else {
+    document.getElementById('overlay-pin').classList.remove('hidden');
+  }
+});
+</script>
+
+<script>
+// 2026-09-29 : bouton « Tableau de Bord » valable partout — sur l'ordinateur (fichier local : MEMBRES - Documents\TABLEAU DE BORD.html)
+// et sur le site web (TABLEAU DE BORD.html dans le même dossier que cet outil).
+document.querySelectorAll('a[data-tdb]').forEach(function(a){ a.setAttribute('href', location.protocol==='file:' ? '../../TABLEAU DE BORD.html' : 'TABLEAU DE BORD.html'); });
+</script>
+<!-- EDU-CHARGEMENT-CENTRE (2026-09-29) : messages « en cours » en texte seul au centre de l'écran -->
+<style>
+#overlay-loading{background:transparent !important;}
+#overlay-loading .loading-box{background:transparent !important;box-shadow:none !important;border:none !important;padding:0 !important;min-width:0 !important;}
+#overlay-loading .loading-box,#sync-pending.show,#edu-centre{font-size:22px !important;font-weight:700 !important;color:var(--navy,#1e3a6e) !important;text-shadow:0 0 4px #fff,0 0 10px #fff,0 0 18px #fff;}
+#sync-pending.show{position:fixed !important;top:50%;left:50%;transform:translate(-50%,-50%);background:transparent !important;padding:0 !important;z-index:1001;animation:none !important;pointer-events:none;white-space:nowrap;}
+body.edu-ov #sync-pending.show{visibility:hidden;}
+#edu-centre{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1001;pointer-events:none;white-space:nowrap;display:none;}
+body.edu-cnt:not(.edu-ov):not(.edu-sp) #edu-centre{display:block;}
+</style>
+<div id="edu-centre">⏳ Chargement…</div>
+<script>
+(function(){
+  function tick(){
+    var b=document.body; if(!b) return;
+    var ov=document.getElementById('overlay-loading');
+    var sp=document.getElementById('sync-pending');
+    var cnt=false, els=document.querySelectorAll('[id$="-count"],[id^="count-"]');
+    for(var i=0;i<els.length;i++){ if((els[i].textContent||'').trim()==='⏳'){ cnt=true; break; } }
+    b.classList.toggle('edu-ov', !!(ov && !ov.classList.contains('hidden') && getComputedStyle(ov).display!=='none'));
+    b.classList.toggle('edu-sp', !!(sp && sp.classList.contains('show')));
+    b.classList.toggle('edu-cnt', cnt);
+  }
+  setInterval(tick, 150); tick();
+})();
+</script>
+
+<script>
+/* 2026-10-01 (demande de Marc) : textes de base des 5 mails du FICHIER PROFS modifiables
+   sans programmation, dans l'outil MAILS STANDARDS (table Airtable « Mails standards »,
+   Message ID FP_…). Relus avant chaque ouverture d'aperçu (individuel ou groupé).
+   Balises : [%Mbr:Prenom%] [%Mbr:Nom%] [%Mbr:Matricule%] [%Mbr:Adresse%] [%Mbr:CodePostal%]
+   [%Mbr:Localite%] [%Mbr:Email%] [%Cmd:Montant%]. Mise en forme gardée : gras / italique /
+   souligné (convertis en **, *, __ dans l'aperçu, comme avant). Si Airtable ne répond pas,
+   l'outil garde le texte intégré (secours). */
+(function(){
+  var FP_IDS = { adresse:'FP_AdresseIncorrecte', paiement:'FP_PaiementRecu', rappel:'FP_RappelPaiement',
+                 franceRenouv:'FP_FranceRenouvellement', echecPaiement:'FP_PaiementEchoue' };
+  var MAILS_URL = PROXY + '/v0/' + BASE + '/tblAMEhp4oxOO9hja';
+  var SECOURS = {}; Object.keys(EMAIL_TEMPLATES).forEach(function(k){ SECOURS[k] = { subject:EMAIL_TEMPLATES[k].subject, body:EMAIL_TEMPLATES[k].body }; });
+  var dernierChargement = 0;
+
+  function decoder(t){ var ta=document.createElement('textarea'); ta.innerHTML=t; return ta.value; }
+  window.fpHtmlVersTexte = function(h){
+    var s = String(h||'');
+    s = s.replace(/>\s*\n\s*</g,'><').replace(/\r?\n/g,' ');
+    s = s.replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n\n').replace(/<\/div>/gi,'\n').replace(/<\/li>/gi,'\n').replace(/<li[^>]*>/gi,'- ');
+    s = s.replace(/<(b|strong)(\s[^>]*)?>/gi,'**').replace(/<\/(b|strong)>/gi,'**');
+    s = s.replace(/<(i|em)(\s[^>]*)?>/gi,'*').replace(/<\/(i|em)>/gi,'*');
+    s = s.replace(/<u(\s[^>]*)?>/gi,'__').replace(/<\/u>/gi,'__');
+    s = s.replace(/<a\s[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, function(m,href,txt){
+      var t = decoder(txt.replace(/<[^>]+>/g,'')).trim(); href = decoder(href);
+      if(!href || t===href || /^(CONNEXION|COTISATION)$/.test(t)) return t;
+      return t + ' (' + href + ')';
+    });
+    s = s.replace(/<[^>]+>/g,'');
+    s = decoder(s).replace(/ /g,' ');
+    s = s.replace(/\*\*\s*\*\*/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+    return s.trim();
+  };
+  window.fpFusionner = function(texte, g){
+    g = g || gv;
+    var v = function(k){ var x=g(k); return (x==null)?'':String(x); };
+    var rep = {
+      'Mbr:Prenom':v('prenom'), 'Mbr:Nom':v('nom'), 'Mbr:Matricule':v('matricule'), 'Mbr:Email':v('email'),
+      'Mbr:Adresse':(v('rue')+' '+v('nmaison')).trim(), 'Mbr:CodePostal':v('cp'), 'Mbr:Localite':v('ville'),
+      'Cmd:Montant':(v('paye')||'0')
+    };
+    var s = texte.replace(/\[%([A-Za-z]+:[A-Za-z]+)%\]/g, function(m,k){ return (k in rep) ? rep[k] : m; });
+    // nettoyage quand une donnée manque : « () », virgules orphelines, doubles espaces
+    s = s.replace(/[ \t]*\([ \t]*\)/g,'').replace(/,([ \t]*,)+/g,',').replace(/,[ \t]*\./g,'.').replace(/ :[ \t]*,[ \t]*/g,' : ').replace(/[ ]{2,}/g,' ');
+    return s;
+  };
+  window.fpChargerModeles = async function(force){
+    if(!force && Date.now()-dernierChargement < 20000) return;
+    try{
+      var f = encodeURIComponent("LEFT({Message ID},3)='FP_'");
+      var r = await fetch(MAILS_URL + '?pageSize=100&filterByFormula=' + f, { headers: HDRS });
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      var d = await r.json(); var parId = {};
+      (d.records||[]).forEach(function(rec){ var x=rec.fields||{}; if(x['Actif'] && x['Message ID']) parId[x['Message ID']] = x; });
+      Object.keys(FP_IDS).forEach(function(type){
+        var x = parId[FP_IDS[type]]; var tpl = EMAIL_TEMPLATES[type]; if(!tpl) return;
+        if(x && x['Corps HTML']){
+          var texte = fpHtmlVersTexte(x['Corps HTML']);
+          tpl.subject = x['Sujet'] || SECOURS[type].subject;
+          tpl.body = function(g){ return fpFusionner(texte, g); };
+          tpl.source = 'MAILS STANDARDS';
+        } else { tpl.subject = SECOURS[type].subject; tpl.body = SECOURS[type].body; tpl.source = 'texte intégré'; }
+      });
+      dernierChargement = Date.now();
+    }catch(e){
+      console.warn('[mails] modèles MAILS STANDARDS non chargés, texte intégré utilisé :', e);
+      try{ setSt('⚠️ Textes de base MAILS STANDARDS indisponibles — texte intégré utilisé.'); }catch(_){}
+    }
+  };
+  var _open = openEmailOverlay;
+  openEmailOverlay = async function(type){ await fpChargerModeles(); var r=_open.apply(this, arguments); fpLienModifier('email-titre', type); return r; };
+  var _openBulk = openBulkEmailOverlay;
+  openBulkEmailOverlay = async function(){ await fpChargerModeles(); return _openBulk.apply(this, arguments); };
+  function fpLienModifier(idTitre, type){
+    var t = document.getElementById(idTitre); if(!t) return;
+    var a = document.getElementById('fp-lien-modele');
+    if(!a){ a=document.createElement('a'); a.id='fp-lien-modele'; a.target='_blank'; a.href='MAILS STANDARDS.html';
+      a.setAttribute('style','display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:#1e3a6e;text-decoration:underline;');
+      a.textContent='✏️ Modifier le texte de base'; t.parentNode.insertBefore(a, t.nextSibling); }
+    a.title = 'Ouvre MAILS STANDARDS (onglet ' + (type==='franceRenouv'?'France':'Belge (FR)') + ', modèle ' + FP_IDS[type] + ')';
+  }
+  fpChargerModeles(true);
+})();
+</script>
+<script>/* EDU-AGENT-AUTO-FIN (2026-10-01) */
+(function(){
+  var A = window.EDU_AGENT; if(!A) return;
+  var PINS_DEF = {'MARC':'1111','MAÏTE':'2222','ANTOINE':'3333','VANESSA':'4444'};
+  // 1) L'agent reconnu est accepté par l'outil, même s'il n'était pas dans sa liste de codes
+  try{ if(typeof AGENT_PINS!=='undefined' && AGENT_PINS && !AGENT_PINS[A]) AGENT_PINS[A] = PINS_DEF[A] || '----'; }catch(e){}
+  // 2) Plannings Brochures annuelles / News (code demandé à chaque ouverture) : entrée directe
+  try{
+    if(typeof checkPin==='function' && typeof buildTabs==='function' && typeof loadData==='function' && typeof ouvrir!=='function'){
+      document.addEventListener('DOMContentLoaded', function(){
+        try{ agent = A; }catch(e){}
+        var o=document.getElementById('pin-overlay'); if(o) o.style.display='none';
+        var app=document.getElementById('app'); if(app) app.style.display='block';
+        var b=document.getElementById('agent-badge'); if(b) b.textContent='Agent : '+A;
+        buildTabs(); loadData();
+      });
+    }
+  }catch(e){}
+  // 3) Code PIN conservé pour les actions sensibles (validité 2 minutes après saisie)
+  var okJusqua = 0;
+  function pinAttendu(){ try{ if(typeof AGENT_PINS!=='undefined' && AGENT_PINS && AGENT_PINS[A] && AGENT_PINS[A]!=='----') return String(AGENT_PINS[A]); }catch(e){} return PINS_DEF[A] || null; }
+  function demanderPin(libelle){
+    return new Promise(function(fin){
+      var essais = 0;
+      var fond = document.createElement('div');
+      fond.setAttribute('style','position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2147483000;display:flex;align-items:center;justify-content:center;font-family:Calibri,Arial,sans-serif');
+      fond.innerHTML = '<div style="background:#fff;border-radius:12px;padding:26px 30px;min-width:300px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)">'
+        + '<div style="font-size:17px;font-weight:800;color:#1e3a6e;margin-bottom:6px">🔒 Action protégée</div>'
+        + '<div style="font-size:13px;color:#555;margin-bottom:14px">'+libelle+'<br>Code PIN de <b>'+A+'</b> :</div>'
+        + '<input type="password" inputmode="numeric" maxlength="8" autocomplete="off" style="font-size:24px;letter-spacing:8px;width:140px;text-align:center;border:2px solid #ccc;border-radius:8px;padding:6px 10px">'
+        + '<div class="edu-pin-err" style="color:#c0392b;font-size:12.5px;min-height:18px;margin-top:8px"></div>'
+        + '<div style="margin-top:10px;display:flex;gap:10px;justify-content:center">'
+        + '<button type="button" class="edu-pin-ok" style="background:#1e3a6e;color:#fff;border:none;border-radius:6px;padding:8px 22px;font-weight:700;cursor:pointer">Valider</button>'
+        + '<button type="button" class="edu-pin-annuler" style="background:#eee;color:#333;border:none;border-radius:6px;padding:8px 18px;font-weight:700;cursor:pointer">Annuler</button></div></div>';
+      document.body.appendChild(fond);
+      var inp = fond.querySelector('input'), err = fond.querySelector('.edu-pin-err');
+      function fermer(r){ fond.remove(); fin(r); }
+      function valider(){
+        var attendu = pinAttendu();
+        if(attendu && inp.value === attendu){ okJusqua = Date.now() + 120000; fermer(true); return; }
+        essais++; inp.value=''; inp.focus();
+        if(essais >= 3){ err.textContent = '3 essais incorrects — action annulée.'; setTimeout(function(){ fermer(false); }, 1200); }
+        else err.textContent = 'Code incorrect ('+essais+'/3)';
+      }
+      fond.querySelector('.edu-pin-ok').onclick = valider;
+      fond.querySelector('.edu-pin-annuler').onclick = function(){ fermer(false); };
+      inp.addEventListener('keydown', function(e){ if(e.key==='Enter') valider(); if(e.key==='Escape') fermer(false); });
+      setTimeout(function(){ inp.focus(); }, 50);
+    });
+  }
+  window.eduConfirmerPin = async function(libelle){ if(Date.now() < okJusqua) return true; return await demanderPin(libelle); };
+  var SENSIBLES = {
+    genererDocument: 'Générer une facture / note de crédit (numéro définitif).',
+    corrigerDerniereFacture: 'Corriger la dernière facture (le numéro est réutilisé).',
+    executerControleMollie: 'Exécuter la synchronisation des paiements Mollie.',
+    confirmerValidation: 'Valider une inscription (création du n° de membre).'
+  };
+  Object.keys(SENSIBLES).forEach(function(n){
+    var f = window[n]; if(typeof f !== 'function') return;
+    window[n] = async function(){ if(!(await window.eduConfirmerPin(SENSIBLES[n]))) return; return f.apply(this, arguments); };
+  });
+})();
+</script>
+<script>/* EDU-VERSION (2026-11-04) */(function(){
+if(location.protocol!=='https:'||!window.fetch) return;
+var MOI='a0d72039e9cb', CHEMIN='/FICHIER PROFS 2026.html', vu=0, fait=false;
+function bandeau(){ if(fait) return; fait=true; var go=function(){
+  var b=document.createElement('div'); b.id='edu-nouvelle-version';
+  b.setAttribute('style','position:fixed;left:0;right:0;bottom:0;z-index:2147483645;background:#1e3a6e;color:#fff;font:700 15px Calibri,Arial,sans-serif;padding:10px 16px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -3px 12px rgba(0,0,0,.35)');
+  b.innerHTML='🆕 Une nouvelle version de cette page est en ligne. Enregistrez votre travail en cours, puis rechargez.'
+    +'<button type="button" style="background:#f4c430;color:#1e3a6e;border:none;border-radius:6px;padding:6px 16px;font-weight:800;cursor:pointer">🔄 Recharger maintenant</button>'
+    +'<button type="button" title="Masquer ce bandeau (il reviendra au prochain chargement)" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;padding:5px 12px;font-weight:700;cursor:pointer">✕ Plus tard</button>';
+  var bts=b.querySelectorAll('button');
+  bts[0].onclick=function(){ fetch(location.href,{cache:'reload',credentials:'same-origin'}).catch(function(){}).then(function(){ location.reload(); }); };
+  /* 2026-11-10 (Marc) : le bandeau cachait les boutons du bas -> place réservée en bas de page + bouton « Plus tard » */
+  var pb=document.body.style.paddingBottom;
+  bts[1].onclick=function(){ b.remove(); document.body.style.paddingBottom=pb; };
+  document.body.appendChild(b);
+  document.body.style.paddingBottom=(b.offsetHeight+12)+'px'; };
+  if(document.body) go(); else document.addEventListener('DOMContentLoaded',go); }
+function verifier(){ var t=Date.now(); if(fait||t-vu<60000) return; vu=t;
+  fetch('/version.json?t='+t,{cache:'no-store',credentials:'same-origin'}).then(function(r){ return r.ok?r.json():null; })
+  .then(function(d){ if(d&&d.pages&&d.pages[CHEMIN]&&d.pages[CHEMIN]!==MOI) bandeau(); }).catch(function(){}); }
+verifier(); setInterval(verifier,300000);
+window.addEventListener('focus',verifier);
+window.addEventListener('pageshow',function(e){ if(e.persisted){ vu=0; verifier(); } });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
+})();</script>
+</body>
+</html>
