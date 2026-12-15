@@ -336,13 +336,13 @@ body.cp-ouvert{overflow:hidden;}
   .hero-3col.sans-video .hero-actions{grid-template-columns:1fr;align-content:stretch;}
   .hero-3col.sans-video .hero-action-btn{flex-direction:column;gap:4px;}
   #hero-video{grid-area:video;}
-  .hero-actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:end;}
+  .hero-actions{grid-area:actions;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:stretch;}
   .hero-action-btn{flex-direction:row;gap:8px;padding:10px 8px;font-size:13px;border-radius:12px;min-height:50px;box-shadow:0 6px 18px rgba(19,36,32,.18);}
   .hero-action-btn .hab-icon{font-size:20px;}
   .banner-col{grid-area:banner;}
   .sponsor-block{grid-area:sponsor;}
   .hero-3col.sans-sponsor .banner-col{grid-column:1 / -1;}
-  .carousel{aspect-ratio:auto;height:clamp(150px,27vh,200px);max-height:none;margin-bottom:0;}
+  .carousel{aspect-ratio:auto;height:clamp(150px,27vh,200px);max-height:none;margin-bottom:0;width:100%;}
   .hero-3col.sans-sponsor .carousel{max-height:none;}
   .carousel-note{display:none;}
 }
@@ -573,6 +573,7 @@ function renderVideo(rec){
   const box = document.getElementById('hero-video'), grille = document.getElementById('hero-3col');
   const id = rec ? idYoutube(rec.fields['URL vidéo']) : '';
   box.classList.toggle('masque', !id); grille.classList.toggle('sans-video', !id);
+  if(typeof ajusterHauteurs==='function') setTimeout(ajusterHauteurs,0);
   if(id === _videoId) return;
   _videoId = id;
   box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
@@ -1087,6 +1088,32 @@ document.addEventListener('DOMContentLoaded', function(){
     }
   }
 });
+</script>
+<script>
+/* 2026-12-15 (Marc) : hauteurs calculées d'après la fenêtre — la photo prend toute la place disponible
+   (moins écrasée), la bannière garde ~ son format 4:1, et tout reste visible sans défiler sur PC. */
+function ajusterHauteurs(){
+  const ph=document.getElementById('hero-photos'), car=document.getElementById('carousel'), col=car&&car.parentElement;
+  if(!ph||!car) return;
+  if(window.innerWidth<=760){ ph.style.height=''; car.style.height=''; const a0=document.querySelector('.hero-actions'); if(a0) a0.style.height=''; return; }
+  const H=window.innerHeight, w=col.getBoundingClientRect().width;
+  const hBan=Math.round(Math.max(130, Math.min(w/4, H*0.30)));          // bannière : format 4:1, 30 % de l'écran au plus
+  car.style.height=hBan+'px';
+  const haut=ph.getBoundingClientRect().top + window.scrollY;           // sous l'en-tête et la phrase d'accueil
+  const label=(document.getElementById('lbl-offres')||{offsetHeight:16}).offsetHeight + 5;
+  const dispo=H - haut - 12 - label - hBan - 14;
+  const wPh=ph.getBoundingClientRect().width;
+  ph.style.height=Math.round(Math.max(240, Math.min(dispo, wPh*0.56)))+'px'; // jamais plus haut que 16:9
+  // les 4 boutons remplissent la hauteur restante sous la vidéo (pas de trou)
+  const act=document.querySelector('.hero-actions'), vid=document.getElementById('hero-video');
+  if(act){ const hv=(vid && !vid.classList.contains('masque')) ? vid.getBoundingClientRect().height + 12 : 0;
+    act.style.height=Math.max(110, parseFloat(ph.style.height) - hv)+'px'; }
+  if(typeof alignerSponsor==='function') alignerSponsor();
+}
+window.addEventListener('resize', ajusterHauteurs);
+window.addEventListener('load', ajusterHauteurs);
+document.addEventListener('DOMContentLoaded', ajusterHauteurs);
+setTimeout(ajusterHauteurs, 600);
 </script>
 </body>
 </html>
