@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accueil — Educpass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Work+Sans:wght@400;500;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap">
 <style>
 :root{
   --paper:#faf5e8;
@@ -42,6 +42,10 @@ body{
 .firework-bg .fw{position:absolute;fill:none;stroke-linecap:round;}
 .firework-bg .fw-gold{stroke:var(--gold);}
 .firework-bg .fw-green{stroke:var(--green-dark);}
+.firework-bg .st{position:absolute;overflow:visible;fill:#1a6b3c;opacity:0;animation:edFile 5s linear infinite;}
+.firework-bg .st .q{stroke:url(#edQueue);stroke-width:12;stroke-linecap:round;}
+@keyframes edFile{0%{opacity:0;translate:0 0}6%{opacity:.8}30%{opacity:.8;translate:var(--dx) var(--dy)}38%{opacity:0;translate:calc(var(--dx)*1.18) calc(var(--dy)*1.18)}100%{opacity:0;translate:calc(var(--dx)*1.18) calc(var(--dy)*1.18)}}
+@media (prefers-reduced-motion:reduce){.firework-bg .st{animation:none;opacity:.5}.firework-bg .st .q{display:none}}
 
 h1.title{
   font-family:'Fraunces',serif;
@@ -80,6 +84,9 @@ h1.title{
   color:var(--paper-2);padding:9px 11px;border-radius:8px;cursor:pointer;
   opacity:.9;white-space:nowrap;
 }
+/* 2026-11-29 : 6 menus (ORGANISATIONS ajouté) → plus serrés pour rester sur une ligne */
+@media (min-width:861px) and (max-width:1440px){ .nav-trigger{padding:9px 6px;font-size:12px;gap:3px;} .site-nav{gap:0;} }
+@media (min-width:861px) and (max-width:1100px){ .nav-trigger{padding:8px 4px;font-size:11px;} .nav-trigger .nouveau{display:none;} }
 .nav-trigger .caret{font-size:9px;opacity:.7;transition:transform .15s ease;}
 .nav-trigger:hover{background:rgba(250,245,232,.08);opacity:1;}
 .nav-item.open .nav-trigger{background:rgba(250,245,232,.14);opacity:1;}
@@ -242,6 +249,17 @@ h1.title{
   transition:transform .12s ease,filter .12s ease;
 }
 .sponsor-block .sponsor-action-btn:hover{filter:brightness(1.06);transform:translateY(-1px);}
+/* 2026-12-02 (Marc) : vidéo de promotion — clic sur l'image du bloc = la vidéo s'ouvre en grand */
+.sponsor-block{position:relative;}
+.sponsor-block .sponsor-logo.avec-video{cursor:pointer;transition:transform .15s ease;}
+.sponsor-block .sponsor-logo.avec-video:hover{transform:scale(1.03);}
+.sponsor-play{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:2px solid #fff;background:#c81e28;color:#fff;font-size:12px;line-height:28px;text-align:center;padding:0 0 0 3px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);}   /* 2026-12-02 : petit bouton dans le coin bas-droit de l'image (ne la cache plus) */
+.sponsor-play[hidden]{display:none;}
+.promo-video{position:fixed;inset:0;z-index:3000;background:rgba(10,20,20,.82);display:flex;align-items:center;justify-content:center;padding:20px;}
+.promo-video[hidden]{display:none;}
+.promo-video .pv-cadre{position:relative;width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5);}
+.promo-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.promo-video .pv-fermer{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#0f3d3e;font-size:20px;font-weight:800;cursor:pointer;}
 .carousel{
   position:relative;
   border-radius:14px;
@@ -262,6 +280,11 @@ h1.title{
 .carousel-slide.active{opacity:1;pointer-events:auto;}
 .carousel-slide a, .carousel-slide .cs-inner{display:block;width:100%;height:100%;}
 .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+/* 2026-12-02 (Marc) : bannière aux proportions différentes du cadre (ex. Plopsa) = affichée entière, réduite,
+   sur un fond flou tiré de la même image (au lieu d'être coupée sur les côtés) */
+.carousel-slide.ajuste > a,.carousel-slide.ajuste > .cs-inner{position:relative;overflow:hidden;}
+.carousel-slide.ajuste > a::before,.carousel-slide.ajuste > .cs-inner::before{content:'';position:absolute;inset:-24px;background:var(--fond) center/cover no-repeat;filter:blur(18px) brightness(.85);}
+.carousel-slide.ajuste img{position:relative;object-fit:contain;}
 .carousel-empty{
   display:flex;align-items:center;justify-content:center;height:100%;
   color:var(--off);font-size:13.5px;text-align:center;padding:20px;
@@ -314,7 +337,31 @@ h1.title{
 /* 2026-11-13 (réunion d'équipe) : fenêtre « Qui êtes-vous ? » à l'arrivée sur le site */
 #choix-pays{position:fixed;inset:0;z-index:10000;background:rgba(8,40,40,.72);display:flex;align-items:center;justify-content:center;padding:16px;}
 #choix-pays[hidden]{display:none;}
-#choix-pays .cp-boite{background:#fff4c2;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.4);max-width:520px;width:100%;padding:22px 20px 18px;text-align:center;max-height:calc(100vh - 32px);overflow:auto;}
+/* 2026-11-30 (Marc) — validé sur ACCUEIL-TEST : étoile CRÈME encore plus grande, texte Bienvenue plus grand (cadre VERT FONCÉ, lettres crème) DANS l'étoile, logo Educpass dessous ;
+   1) étoile 4 s, 2) cadre, 3) logo, 4) langues. Sur ordinateur : langues sur 2 colonnes pour garder une grande étoile. */
+#choix-pays{padding:8px;}
+#choix-pays .cp-boite{--S:820px;position:relative;max-width:max(760px,var(--S));width:100%;text-align:center;max-height:calc(100vh - 16px);overflow:auto;overflow-x:hidden;}
+#choix-pays .cp-zone-etoile{position:relative;height:calc(var(--S)*.94);width:var(--S);margin:0 calc((100% - var(--S))/2) calc(var(--S)*-.22);}
+#choix-pays .cp-etoile{position:absolute;left:0;top:0;width:var(--S);height:var(--S);fill:#fff4c2;filter:drop-shadow(0 10px 22px rgba(0,0,0,.4));animation:cpEtoile 4s cubic-bezier(.25,.7,.3,1) both;}
+#choix-pays .cp-entete{position:absolute;z-index:1;left:0;right:0;margin:0 auto;top:calc(var(--S)*.384);width:calc(var(--S)*.6);box-sizing:border-box;background:#0f4a2a;border-radius:calc(var(--S)*.014);padding:calc(var(--S)*.008) 4px;box-shadow:0 4px 12px rgba(0,0,0,.3);animation:cpApparait .6s ease-out 4s both;}
+#choix-pays .cp-entete .cp-ligne{font:800 calc(var(--S)*.0272) 'Work Sans',Arial,sans-serif;color:#fff4c2;margin:0;line-height:1.28;white-space:nowrap;}
+#choix-pays .cp-logo{position:absolute;z-index:1;left:0;right:0;margin:0 auto;top:calc(var(--S)*.53);width:calc(var(--S)*.28);box-sizing:border-box;background:#faf5e8;border-radius:8px;padding:calc(var(--S)*.009) calc(var(--S)*.014);box-shadow:0 3px 10px rgba(0,0,0,.25);animation:cpApparait .6s ease-out 4.6s both;}
+#choix-pays .cp-logo img{display:block;width:100%;height:auto;}
+#choix-pays .cp-choix{position:relative;z-index:2;max-width:760px;margin:0 auto;background:#fff;border-radius:16px;padding:12px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:cpApparait .6s ease-out 5.2s both;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;}
+#choix-pays .cp-choix .cp-btn{margin:5px 0;}
+#choix-pays .cp-choix .cp-btn:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);}
+@keyframes cpEtoile{0%{opacity:0;transform:scale(.05) rotate(-360deg)}15%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes cpApparait{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
+#choix-pays.cp-vite .cp-etoile,#choix-pays.cp-vite .cp-entete,#choix-pays.cp-vite .cp-logo,#choix-pays.cp-vite .cp-choix{animation:none}
+@media (prefers-reduced-motion:reduce){#choix-pays .cp-etoile,#choix-pays .cp-entete,#choix-pays .cp-logo,#choix-pays .cp-choix{animation:none}}
+@media (max-height:1000px){#choix-pays .cp-boite{--S:700px}}
+@media (max-height:820px){#choix-pays .cp-boite{--S:620px}}
+@media (max-height:700px){#choix-pays .cp-boite{--S:560px}}
+/* GSM : une seule colonne de langues, boutons compacts */
+@media (max-width:640px){#choix-pays{padding:0}#choix-pays .cp-boite{--S:540px;max-height:100vh}#choix-pays .cp-zone-etoile{margin-bottom:calc(var(--S)*-.3)}
+  #choix-pays .cp-choix .cp-btn:last-child{width:100%}#choix-pays .cp-choix{display:block;border-radius:16px 16px 0 0;padding:8px 12px 10px}#choix-pays .cp-choix .cp-btn{padding:7px 10px;margin:5px 0;font-size:14px;gap:10px}#choix-pays .cp-btn small{font-size:11px}#choix-pays .cp-btn .drapeau{width:26px;height:17px}}
+@media (max-width:640px) and (max-height:700px){#choix-pays .cp-boite{--S:500px}}
+@media (max-width:640px) and (max-height:600px){#choix-pays .cp-boite{--S:420px}}
 #choix-pays .cp-titre{font:800 22px 'Work Sans',Arial,sans-serif;color:var(--teal-dark,#0b4f4f);margin:2px 0 4px;}
 #choix-pays .cp-sous{font:500 13.5px 'Work Sans',Arial,sans-serif;color:#556;margin:0 0 14px;}
 #choix-pays .cp-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:2px solid #d8d2bf;border-radius:11px;background:#fff;cursor:pointer;font:600 15.5px 'Work Sans',Arial,sans-serif;color:#1d2a2a;transition:border-color .15s,background .15s,transform .1s;}
@@ -324,6 +371,11 @@ h1.title{
 #choix-pays .cp-btn small{display:block;font-weight:500;font-size:12px;color:#778;margin-top:1px;}
 body.cp-ouvert{overflow:hidden;}
 </style>
+<script>/* 2026-11-28 (demande de Marc) : polices autorisées dans les textes mis en forme */
+const ED_POLICES = {'work sans':"'Work Sans',Arial,sans-serif", 'fraunces':"'Fraunces',Georgia,serif", 'arial':"Arial,Helvetica,sans-serif",
+  'georgia':"Georgia,serif", 'montserrat':"'Montserrat',Arial,sans-serif", 'playfair display':"'Playfair Display',Georgia,serif"};
+function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').trim().toLowerCase(); return ED_POLICES[f]||''; }
+</script>
 <style id="accueil-compact-2026-12-15">
 /* 2026-12-15 (Marc) : accueil compact — tout visible sans défiler sur un PC ; vidéo (lecture automatique, son coupé) au-dessus des boutons */
 @media (min-width:761px){
@@ -356,23 +408,57 @@ body.cp-ouvert{overflow:hidden;}
 <!-- 2026-11-13 (réunion d'équipe) : choix obligatoire du profil à chaque visite (1 fois par session) -->
 <div id="choix-pays" role="dialog" aria-modal="true" aria-labelledby="cp-titre" hidden>
   <div class="cp-boite">
-    <div class="cp-titre" id="cp-titre">Bienvenue chez Educpass, qui êtes-vous ?</div>
-    <p class="cp-sous">Welkom bij Educpass, wie bent u? · Willkommen bei Educpass, wer sind Sie?</p>
+    <div class="cp-zone-etoile">
+      <svg class="cp-etoile" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+      <div class="cp-entete" id="cp-titre">
+        <div class="cp-ligne" lang="fr">Bienvenue chez Educpass, qui êtes-vous ?</div>
+        <div class="cp-ligne" lang="nl">Welkom bij Educpass, wie bent u?</div>
+        <div class="cp-ligne" lang="de">Willkommen bei Educpass, wer sind Sie?</div>
+      </div>
+      <div class="cp-logo"><img alt="Educpass"></div>
+    </div>
+    <div class="cp-choix">
     <button type="button" class="cp-btn" data-choix="BE-fr"><span class="drapeau be"></span><span>Je suis enseignant ou éducateur belge<small>Belgique · français</small></span></button>
     <button type="button" class="cp-btn" data-choix="BE-nl"><span class="drapeau be"></span><span>Ik ben een Belgische leraar of opvoeder<small>België · Nederlands</small></span></button>
     <button type="button" class="cp-btn" data-choix="FR-fr"><span class="drapeau fr"></span><span>Je suis enseignant français<small>France</small></span></button>
     <button type="button" class="cp-btn" data-choix="LU-fr"><span class="drapeau lu"></span><span>Je suis enseignant luxembourgeois<small>Luxembourg</small></span></button>
     <button type="button" class="cp-btn" data-choix="BE-de"><span class="drapeau be"></span><span>Ich bin ein deutschsprachiger Lehrer aus Belgien<small>Belgien · Deutsch</small></span></button>
+    </div>
   </div>
 </div>
 <div class="firework-bg" aria-hidden="true">
-  <svg class="fw fw-gold" style="top:4%;left:5%;width:50px;height:50px;opacity:.14;transform:rotate(-10deg);" viewBox="0 0 100 100"><g stroke-width="3"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/><line x1="90" y1="50" x2="96" y2="44"/><line x1="90" y1="50" x2="96" y2="56"/><line x1="50" y1="10" x2="44" y2="16"/><line x1="50" y1="10" x2="56" y2="16"/></g></svg>
-  <svg class="fw fw-green" style="top:8%;left:87%;width:60px;height:60px;opacity:.16;transform:rotate(15deg);" viewBox="0 0 100 100"><g stroke-width="2.6"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/><line x1="10" y1="50" x2="4" y2="44"/><line x1="10" y1="50" x2="4" y2="56"/><line x1="50" y1="90" x2="44" y2="96"/><line x1="50" y1="90" x2="56" y2="96"/></g></svg>
-  <svg class="fw fw-gold" style="top:21%;left:45%;width:38px;height:38px;opacity:.12;transform:rotate(6deg);" viewBox="0 0 100 100"><g stroke-width="3"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/></g></svg>
-  <svg class="fw fw-green" style="top:37%;left:10%;width:65px;height:65px;opacity:.15;transform:rotate(-20deg);" viewBox="0 0 100 100"><g stroke-width="2.6"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/><line x1="50" y1="10" x2="44" y2="16"/><line x1="50" y1="10" x2="56" y2="16"/><line x1="90" y1="50" x2="96" y2="44"/><line x1="90" y1="50" x2="96" y2="56"/></g></svg>
-  <svg class="fw fw-gold" style="top:54%;left:82%;width:55px;height:55px;opacity:.16;transform:rotate(25deg);" viewBox="0 0 100 100"><g stroke-width="2.8"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/><line x1="10" y1="50" x2="4" y2="44"/><line x1="10" y1="50" x2="4" y2="56"/></g></svg>
-  <svg class="fw fw-green" style="top:71%;left:18%;width:70px;height:70px;opacity:.14;transform:rotate(10deg);" viewBox="0 0 100 100"><g stroke-width="2.4"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/><line x1="50" y1="90" x2="44" y2="96"/><line x1="50" y1="90" x2="56" y2="96"/></g></svg>
-  <svg class="fw fw-gold" style="top:89%;left:63%;width:50px;height:50px;opacity:.15;transform:rotate(-15deg);" viewBox="0 0 100 100"><g stroke-width="3"><line x1="50" y1="50" x2="90" y2="50"/><line x1="50" y1="50" x2="78.3" y2="21.7"/><line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="21.7" y2="21.7"/><line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="21.7" y2="78.3"/><line x1="50" y1="50" x2="50" y2="90"/><line x1="50" y1="50" x2="78.3" y2="78.3"/><line x1="90" y1="50" x2="96" y2="44"/><line x1="90" y1="50" x2="96" y2="56"/></g></svg>
+  <!-- 2026-11-30 (demande de Marc) : étoiles vertes filantes à la place des feux d'artifice -->
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="edQueue" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1a6b3c" stop-opacity=".7"/><stop offset="1" stop-color="#1a6b3c" stop-opacity="0"/></linearGradient></defs></svg>
+  <svg class="st" style="top:2.3%;left:8.4%;width:24px;height:24px;transform:rotate(31deg);--dx:125px;--dy:217px;animation-duration:5.7s;animation-delay:-5.2s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:5.9%;left:35.5%;width:12px;height:12px;transform:rotate(155deg);--dx:-249px;--dy:-18px;animation-duration:6.3s;animation-delay:-6.6s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:8.1%;left:45.4%;width:24px;height:24px;transform:rotate(43deg);--dx:80px;--dy:237px;animation-duration:6.1s;animation-delay:-6.5s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:8.9%;left:65.8%;width:24px;height:24px;transform:rotate(265deg);--dx:101px;--dy:-229px;animation-duration:3.6s;animation-delay:-3.3s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:12.2%;left:94.7%;width:36px;height:36px;transform:rotate(-16deg);--dx:243px;--dy:57px;animation-duration:6.8s;animation-delay:-4.5s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:26.3%;left:6.4%;width:24px;height:24px;transform:rotate(288deg);--dx:184px;--dy:-170px;animation-duration:6.7s;animation-delay:-0.8s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:22.9%;left:23.6%;width:36px;height:36px;transform:rotate(214deg);--dx:-115px;--dy:-222px;animation-duration:5.1s;animation-delay:-1.7s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:27.0%;left:50.8%;width:12px;height:12px;transform:rotate(146deg);--dx:-249px;--dy:23px;animation-duration:5.4s;animation-delay:-4.0s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:19.8%;left:73.4%;width:36px;height:36px;transform:rotate(187deg);--dx:-202px;--dy:-148px;animation-duration:3.5s;animation-delay:-1.5s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:18.7%;left:96.8%;width:12px;height:12px;transform:rotate(164deg);--dx:-244px;--dy:-53px;animation-duration:4.5s;animation-delay:-6.4s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:43.1%;left:5.4%;width:24px;height:24px;transform:rotate(83deg);--dx:-92px;--dy:233px;animation-duration:6.2s;animation-delay:-1.1s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:41.3%;left:33.0%;width:12px;height:12px;transform:rotate(212deg);--dx:-122px;--dy:-218px;animation-duration:6.3s;animation-delay:-1.0s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:36.8%;left:41.6%;width:12px;height:12px;transform:rotate(100deg);--dx:-155px;--dy:196px;animation-duration:5.7s;animation-delay:-0.9s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:40.1%;left:62.4%;width:12px;height:12px;transform:rotate(255deg);--dx:58px;--dy:-243px;animation-duration:3.5s;animation-delay:-6.1s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:41.3%;left:86.4%;width:12px;height:12px;transform:rotate(18deg);--dx:171px;--dy:183px;animation-duration:4.2s;animation-delay:-1.5s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:58.0%;left:11.2%;width:36px;height:36px;transform:rotate(231deg);--dx:-42px;--dy:-246px;animation-duration:6.9s;animation-delay:-6.1s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:60.4%;left:28.4%;width:12px;height:12px;transform:rotate(4deg);--dx:209px;--dy:137px;animation-duration:4.5s;animation-delay:-6.7s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:56.2%;left:44.8%;width:36px;height:36px;transform:rotate(141deg);--dx:-246px;--dy:45px;animation-duration:5.4s;animation-delay:-4.7s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:53.6%;left:71.2%;width:24px;height:24px;transform:rotate(302deg);--dx:218px;--dy:-122px;animation-duration:4.2s;animation-delay:-6.6s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:54.8%;left:91.6%;width:36px;height:36px;transform:rotate(247deg);--dx:26px;--dy:-249px;animation-duration:5.9s;animation-delay:-6.8s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:70.7%;left:7.9%;width:12px;height:12px;transform:rotate(126deg);--dx:-226px;--dy:107px;animation-duration:6.6s;animation-delay:-2.1s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:78.7%;left:36.8%;width:12px;height:12px;transform:rotate(-30deg);--dx:250px;--dy:-5px;animation-duration:4.8s;animation-delay:-1.2s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:71.3%;left:55.9%;width:24px;height:24px;transform:rotate(232deg);--dx:-41px;--dy:-247px;animation-duration:4.0s;animation-delay:-0.5s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:73.3%;left:61.4%;width:24px;height:24px;transform:rotate(305deg);--dx:224px;--dy:-111px;animation-duration:4.6s;animation-delay:-4.2s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:76.8%;left:85.7%;width:36px;height:36px;transform:rotate(-21deg);--dx:247px;--dy:36px;animation-duration:3.5s;animation-delay:-4.7s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:87.1%;left:5.1%;width:36px;height:36px;transform:rotate(77deg);--dx:-70px;--dy:240px;animation-duration:4.7s;animation-delay:-2.2s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:86.6%;left:25.7%;width:36px;height:36px;transform:rotate(307deg);--dx:228px;--dy:-103px;animation-duration:6.4s;animation-delay:-3.4s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:84.7%;left:45.0%;width:24px;height:24px;transform:rotate(121deg);--dx:-217px;--dy:125px;animation-duration:4.6s;animation-delay:-3.4s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:92.6%;left:63.2%;width:36px;height:36px;transform:rotate(55deg);--dx:26px;--dy:249px;animation-duration:6.0s;animation-delay:-0.4s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
+  <svg class="st" style="top:87.2%;left:95.0%;width:24px;height:24px;transform:rotate(69deg);--dx:-33px;--dy:248px;animation-duration:6.9s;animation-delay:-0.2s;" viewBox="0 0 100 100"><line class="q" x1="50" y1="50" x2="-90" y2="-27"/><path d="M50 4 L61.8 37.6 L97.6 38.2 L69 59.8 L79.4 94 L50 73.6 L20.6 94 L31 59.8 L2.4 38.2 L38.2 37.6 Z"/></svg>
 </div>
 <header class="site-header">
   <div class="site-header-inner">
@@ -410,12 +496,11 @@ body.cp-ouvert{overflow:hidden;}
     <div class="hero-video masque" id="hero-video"></div>
     <div class="hero-actions">
       <div class="hero-action-wrap" id="educpass-wrap">
-        <button type="button" class="hero-action-btn btn-educpass" onclick="toggleHeroDropdown('educpass-dropdown', event)">
+        <button type="button" class="hero-action-btn btn-educpass" onclick="location.href='QUI SOMMES NOUS.html'"><!-- 2026-11-30 (Marc) : lien direct, plus de menu déroulant -->
           <span class="hab-icon">🎓</span><span class="hab-label" id="lbl-educpass">Qui sommes-nous ?</span>
         </button>
-        <div class="hero-dropdown" id="educpass-dropdown">
+        <div class="hero-dropdown" id="educpass-dropdown" hidden>
           <a href="QUI SOMMES NOUS.html">Qui sommes-nous ?</a>
-          <a href="javascript:void(0)">Passeport Educpass<span class="soon">Bientôt disponible</span></a>
         </div>
       </div>
       <div class="hero-action-wrap" id="avantages-wrap">
@@ -479,6 +564,7 @@ body.cp-ouvert{overflow:hidden;}
     <div class="sponsor-block" id="sponsor-block">
       <div class="sponsor-titre" id="sponsor-titre" hidden></div>
       <img src="assets/logo-credit-mutuel.png" alt="Sponsor" class="sponsor-logo" id="sponsor-logo-img">
+      <button type="button" class="sponsor-play" id="sponsor-play" aria-label="Voir la vidéo de promotion" hidden>▶</button>
       <button type="button" class="sponsor-action-btn" id="sponsor-action-btn">Action</button>
     </div>
   </div>
@@ -607,22 +693,27 @@ function buildSlideList(records, emplacement){
 let NAV_GROUPS = [];
 function construireNav(){
   NAV_GROUPS = [
-    { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), items: [
+    { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), direct: true, items: [
       { label: T("NOS ÉDITIONS","ONZE EDITIES", "UNSERE AUSGABEN"), href: "NOS EDITIONS.html" },
     ]},
-    { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), items: [
-      { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), href: "INFOS PROFS RELAIS.html" },
+    { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), direct: true, items: [
+      { label: T("PROFS RELAIS","CONTACTLEERKRACHTEN", "KONTAKTLEHRER"), href: "INFOS PROFS RELAIS.html?pays=" + PAYS + "&lang=" + LANG },
     ]},
-    { label: T("VIDÉOS","VIDEO'S","VIDEOS"), items: [
-      { label: T("VIDÉOS","VIDEO'S","VIDEOS"), href: "VIDEOS.html" },
-    ]},
+    // 2026-11-30 (Marc) : menu VIDÉOS retiré
     // 2026-11-08 : nouveaux outils 2027 (parrainage, boutique, visites de classes) réunis sous CAGNOTTE
     { label: T("CAGNOTTE","SPAARPOT", "SPARTOPF"), nouveau: true, items: [
       { label: T("🤝 Parrainage : +10 € par collègue","🤝 Aanbrengen: +10 € per collega", "🤝 Empfehlung: +10 € pro Kollege"), href: lienParrainage() },
       { label: T("🏫 Visites de classes : +25 €","🏫 Klasbezoeken: +25 €", "🏫 Klassenbesuche: +25 €"), href: lienVisites() },
       { label: T("🛍️ Boutique : dépenser ma cagnotte","🛍️ Shop: mijn spaarpot gebruiken", "🛍️ Shop: meinen Spartopf nutzen"), href: lienBoutique() },
     ]},
-    { label: "CONTACTS", items: [
+    // 2026-11-29 (Marc) : menu ORGANISATIONS
+    { label: T("ORGANISATIONS","ORGANISATIES", "VERANSTALTUNGEN"), items: [
+      { label: "Educ-Jour", soon: T("À venir","Binnenkort", "Demnächst") },
+      { label: "Profs-Contacts", href: "noel-en-fete.html" },
+      { label: "Educ-Week-end", soon: T("À venir","Binnenkort", "Demnächst") },
+      { label: T("✈️ Voyages (Eductour)","✈️ Reizen (Eductour)", "✈️ Reisen (Eductour)"), href: "voyages.html" + (PAYS === 'FR' ? '?pays=FR' : '?lang=' + LANG) },
+    ]},
+    { label: "CONTACTS", direct: true, items: [
       { label: "CONTACT", href: "CONTACTS.html" },
     ]},
   ];
@@ -639,9 +730,14 @@ function renderNav(){
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'nav-trigger';
-    trigger.innerHTML = esc(group.label) + (group.nouveau ? '<span class="nouveau">' + T('NOUVEAU','NIEUW', 'NEU') + '</span>' : '') + ' <span class="caret">▾</span>';
-    trigger.onclick = (e) => { e.stopPropagation(); toggleNavItem(i); };
+    // 2026-12-02 (Marc) : onglets à une seule page (direct:true) = lien direct, sans menu déroulant (comme Qui sommes-nous)
+    const lienDirect = group.direct && group.items.length === 1 && group.items[0].href;
+    trigger.innerHTML = esc(group.label) + (group.nouveau ? '<span class="nouveau">' + T('NOUVEAU','NIEUW', 'NEU') + '</span>' : '') + (lienDirect ? '' : ' <span class="caret">▾</span>');
+    trigger.onclick = lienDirect
+      ? (e) => { e.stopPropagation(); location.href = group.items[0].href; }
+      : (e) => { e.stopPropagation(); toggleNavItem(i); };
     item.appendChild(trigger);
+    if (lienDirect) { nav.appendChild(item); return; }
 
     const dropdown = document.createElement('div');
     dropdown.className = 'nav-dropdown';
@@ -652,7 +748,7 @@ function renderNav(){
         a.innerHTML = esc(sub.label);
       } else {
         a.href = 'javascript:void(0)';
-        a.innerHTML = esc(sub.label) + '<span class="soon">' + T('Bientôt disponible','Binnenkort beschikbaar', 'Demnächst verfügbar') + '</span>';
+        a.innerHTML = esc(sub.label) + '<span class="soon">' + esc(sub.soon || T('Bientôt disponible','Binnenkort beschikbaar', 'Demnächst verfügbar')) + '</span>';
       }
       dropdown.appendChild(a);
     });
@@ -783,7 +879,7 @@ function renderCarousel(){
     const slide = document.createElement('div');
     slide.className = 'carousel-slide' + (i===0 ? ' active' : '');
     slide.dataset.index = i;
-    const img = '<img src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'">';
+    const img = '<img src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'" onload="ajusterBanniere(this)">';
     slide.innerHTML = s.url
       ? '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+img+'</a>'
       : '<div class="cs-inner">'+img+'</div>';
@@ -802,6 +898,16 @@ function renderCarousel(){
 
   startRotation();
 }
+
+// 2026-12-02 (Marc) : si l'image n'a pas les proportions du cadre (écart > 6 %), on l'affiche entière (voir CSS .ajuste)
+function ajusterBanniere(img){
+  const slide = img.closest('.carousel-slide'); if(!slide || !img.naturalWidth || !img.naturalHeight) return;
+  const w = slide.clientWidth, h = slide.clientHeight; if(!w || !h) return;
+  const ecart = Math.abs((img.naturalWidth / img.naturalHeight) / (w / h) - 1);
+  slide.classList.toggle('ajuste', ecart > 0.06);
+  if(ecart > 0.06) slide.style.setProperty('--fond', 'url("' + String(img.currentSrc || img.src).replace(/"/g, '%22') + '")');
+}
+window.addEventListener('resize', () => document.querySelectorAll('.carousel-slide img').forEach(ajusterBanniere));
 
 function goToSlide(i){
   if(!slides.length) return;
@@ -842,8 +948,10 @@ function phraseNettoyer(html){
         const nm=at.name.toLowerCase();
         if(c.tagName==='A' && nm==='href'){ if(!/^(https?:|mailto:|tel:)/i.test(at.value.trim())) c.removeAttribute('href'); return; }
         if(c.tagName==='FONT' && (nm==='color'||nm==='size')) return;
+        if(c.tagName==='FONT' && nm==='face'){ const pf=edPolice(at.value); if(pf) c.setAttribute('face', pf.replace(/'/g,'')); else c.removeAttribute('face'); return; }
         if(nm==='style'){
           const keep=[]; at.value.split(';').forEach(d=>{ const p=d.split(':'); if(p.length<2) return; const k=p[0].trim().toLowerCase(), v=p.slice(1).join(':').trim();
+            if(k==='font-family'){ const pf=edPolice(v); if(pf) keep.push('font-family:'+pf); return; }
             if(/^(color|background-color|font-weight|font-style|text-decoration|text-decoration-line|font-size)$/.test(k) && !/url\(|expression/i.test(v)) keep.push(k+':'+v); });
           if(keep.length) c.setAttribute('style',keep.join(';')); else c.removeAttribute('style'); return;
         }
@@ -879,10 +987,11 @@ function alignerSponsor(){
   if(!bloc || !car) return;
   const col = car.parentElement;
   const cote = bloc.getBoundingClientRect().left > col.getBoundingClientRect().right - 1;
-  if(!cote){ bloc.classList.remove('aligne'); bloc.style.height=''; bloc.style.marginTop=''; return; }
+  if(!cote){ bloc.classList.remove('aligne'); bloc.style.height=''; bloc.style.marginTop=''; if(typeof placerPlay === 'function') placerPlay(); return; }
   bloc.classList.add('aligne');
   bloc.style.marginTop = Math.round(car.getBoundingClientRect().top - col.getBoundingClientRect().top) + 'px';
   bloc.style.height = car.offsetHeight + 'px';
+  if(typeof placerPlay === 'function') placerPlay();
 }
 window.addEventListener('resize', alignerSponsor);
 window.addEventListener('load', alignerSponsor);
@@ -891,17 +1000,51 @@ if(window.ResizeObserver){
   document.addEventListener('DOMContentLoaded', ()=>{ const c=document.getElementById('carousel'); if(c){ _roSponsor.observe(c); _roSponsor.observe(c.parentElement); } alignerSponsor(); });
 }
 let _sponsorDemande = 0;
-function afficherSponsor(logo, texte, lien, titre){
+// 2026-12-02 (Marc) : vidéo de promotion du bloc sponsor (champ « Vidéo » de la fiche, back-office ACCUEIL)
+function promoEmbed(url){
+  try{ const u = new URL(String(url||'').trim()); const h = u.hostname.replace(/^www\.|^m\./,''); let id = '';
+    if(h === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+    else if(/youtube(-nocookie)?\.com$/.test(h)){ id = u.searchParams.get('v') || ''; const m = u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/); if(!id && m) id = m[2]; }
+    if(id && /^[\w-]{6,}$/.test(id)) return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    if(/vimeo\.com$/.test(h)){ const m = u.pathname.match(/(\d{5,})/); if(m) return 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1'; } }catch(e){}
+  return '';
+}
+let _promoSrc = '';
+function placerPlay(){
+  const b = document.getElementById('sponsor-play'), img = document.getElementById('sponsor-logo-img'), bloc = document.getElementById('sponsor-block');
+  if(!b || b.hidden || !img || !bloc) return;
+  const ri = img.getBoundingClientRect(), rb = bloc.getBoundingClientRect();
+  b.style.left = Math.round(ri.right - rb.left - 4) + 'px'; b.style.top = Math.round(ri.bottom - rb.top - 4) + 'px';   // coin bas-droit de l'image
+}
+function ouvrirPromo(){
+  if(!_promoSrc) return;
+  let m = document.getElementById('promo-video');
+  if(!m){ m = document.createElement('div'); m.id = 'promo-video'; m.className = 'promo-video'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-label', 'Vidéo de promotion');
+    m.innerHTML = '<button type="button" class="pv-fermer" aria-label="Fermer">✖</button><div class="pv-cadre"></div>';
+    m.addEventListener('click', e => { if(e.target === m || e.target.closest('.pv-fermer')) fermerPromo(); });
+    document.body.appendChild(m); }
+  m.querySelector('.pv-cadre').innerHTML = '<iframe src="' + esc(_promoSrc) + '" title="Vidéo de promotion" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  m.hidden = false; m.querySelector('.pv-fermer').focus();
+}
+function fermerPromo(){ const m = document.getElementById('promo-video'); if(!m) return; m.hidden = true; m.querySelector('.pv-cadre').innerHTML = ''; }
+document.addEventListener('keydown', e => { if(e.key === 'Escape') fermerPromo(); });
+window.addEventListener('resize', placerPlay);
+function afficherSponsor(logo, texte, lien, titre, video){
   const tt = document.getElementById('sponsor-titre');
   if(tt){ tt.textContent = titre || ''; tt.hidden = !titre; }
   const img = document.getElementById('sponsor-logo-img');
   const btn = document.getElementById('sponsor-action-btn');
   const visible = !!logo;
   if(img){ if(logo) img.src = logo; img.alt = texte || 'Sponsor'; }
+  _promoSrc = promoEmbed(video);
+  const play = document.getElementById('sponsor-play');
+  if(img){ img.classList.toggle('avec-video', !!_promoSrc); img.onclick = _promoSrc ? ouvrirPromo : null; img.title = _promoSrc ? 'Voir la vidéo' : '';
+    img.onload = () => { alignerSponsor(); placerPlay(); }; }
+  if(play){ play.hidden = !_promoSrc; play.onclick = ouvrirPromo; }
   if(btn){ btn.textContent = texte || 'Action'; btn.onclick = lien ? () => window.open(lien, '_blank', 'noopener') : null; }
   document.getElementById('sponsor-block').classList.toggle('masque', !visible);
   document.getElementById('hero-3col').classList.toggle('sans-sponsor', !visible);
-  if(visible) setTimeout(alignerSponsor, 0);
+  if(visible) setTimeout(() => { alignerSponsor(); placerPlay(); }, 0);
 }
 async function chargerSponsor(){
   const n = ++_sponsorDemande;                       // ignore une réponse arrivée après un changement de pays
@@ -919,7 +1062,7 @@ async function chargerSponsor(){
     if(f['Lien bouton']) lien = f['Lien bouton'];
     if(f['Titre']) titre = f['Titre'];
     if(!f['Actif']) logo = '';                       // case « Afficher ce bloc » décochée au back-office : bloc masqué
-    afficherSponsor(logo, texte, lien, titre);
+    afficherSponsor(logo, texte, lien, titre, f['Vidéo']);
   }catch(e){
     // Silencieux : les valeurs par défaut restent affichées.
   }
@@ -993,15 +1136,14 @@ function remplirMenusHero(){
   const pays = [
     { p:'BE', ins:T('Enseignant belge','Belgische leerkracht', 'Belgische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : null, insSoon: avantBascule() ? null : ouv },
     { p:'LU', ins:T('Enseignant luxembourgeois','Luxemburgse leerkracht', 'Luxemburgische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : null, insSoon: avantBascule() ? null : ouv },
-    { p:'FR', ins:T('Enseignant français','Franse leerkracht', 'Französische Lehrkraft'), insHref:'inscription-fr.html' },
+    { p:'FR', ins:T('Enseignant français','Franse leerkracht', 'Französische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : 'inscription-fr.html' }, // 2026-11-28 (Marc) : jusqu'au 17/01/2027, les profs français s'inscrivent aussi sur WinDev
   ];
   // le pays choisi en premier
   pays.sort((a,b) => (a.p === PAYS ? -1 : b.p === PAYS ? 1 : 0));
   document.getElementById('educpass-dropdown').innerHTML =
-      lien('QUI SOMMES NOUS.html', T('Qui sommes-nous ?','Wie zijn we?', 'Wer sind wir?'))
-    + lien(null, T('Passeport Educpass','De Educpass-pas', 'Der Educpass-Pass'), { soon:T('Bientôt disponible','Binnenkort beschikbaar', 'Demnächst verfügbar') });
+      lien('QUI SOMMES NOUS.html', T('Qui sommes-nous ?','Wie zijn we?', 'Wer sind wir?'));   // 2026-11-30 (Marc) : « Passeport Educpass » retiré
   document.getElementById('avantages-dropdown').innerHTML =
-      lien('AVANTAGES ENSEIGNANTS.html', T('Avantages partenaires','Voordelen van de partners', 'Vorteile der Partner'))   // 2026-11-13 (Marc)
+      lien(avantBascule() ? lienWinDev() : 'AVANTAGES ENSEIGNANTS.html', T('Avantages partenaires','Voordelen van de partners', 'Vorteile der Partner'))   // 2026-11-13 (Marc) ; 2026-12-06 (Marc) : jusqu'à la bascule du 17/01/2027, vers WinDev (partenaires du nouveau site pas tous prêts)
     + lien('ESPACE VIP.html', T('Espace VIP','VIP-ruimte', 'VIP-Bereich'))
     + '<div class="sep">' + T('Nouveau en 2027','Nieuw in 2027', 'Neu in 2027') + '</div>'
     + lien(lienParrainage(), T('🤝 Parrainage : un collègue à ','🤝 Aanbrengen: een collega voor ', '🤝 Empfehlung: ein Kollege für ') + (PAYS === 'FR' ? '20 €' : '30 €'), { nouveau:true })
@@ -1009,7 +1151,7 @@ function remplirMenusHero(){
     + lien(lienBoutique(), T('🛍️ Boutique (cagnotte)','🛍️ Shop (spaarpot)', '🛍️ Shop (Spartopf)'), { nouveau:true });
   document.getElementById('inscription-dropdown').innerHTML =
       pays.map(x => lien(x.insHref, x.ins, { soon:x.insSoon, choisi:x.p === PAYS })).join('')
-    + (PAYS === 'BE' ? lien(avantBascule() ? lienWinDev() : null, T('Éducateur sans matricule','Opvoeder zonder stamnummer', 'Erzieher ohne Matrikelnummer'), avantBascule() ? {} : { soon:ouv }) : '')
+    + (PAYS === 'BE' ? lien(avantBascule() ? lienWinDev() : null, T('Éducateur sans matricule','Opvoeder zonder stamboeknummer', 'Erzieher ohne Matrikelnummer'), avantBascule() ? {} : { soon:ouv }) : '')
     + '<div class="sep">' + T('Parrainage','Aanbrengen', 'Empfehlung') + '</div>'
     + lien(lienParrainage(), T('🤝 Parrainé(e) par un collègue ?','🤝 Aangebracht door een collega?', '🤝 Von einem Kollegen empfohlen?'));
   document.getElementById('connexion-dropdown').innerHTML =
@@ -1050,7 +1192,10 @@ document.addEventListener('DOMContentLoaded', function(){
 function ouvrirChoixPays(){
   const m = document.getElementById('choix-pays'); if(!m) return;
   m.hidden = false; document.body.classList.add('cp-ouvert');
-  const b = m.querySelector('.cp-btn'); if(b) setTimeout(() => b.focus(), 50);
+  const lg = m.querySelector('.cp-logo img'), hl = document.getElementById('header-logo'); if(lg && hl) lg.src = hl.src;   // même logo que l'en-tête
+  const b = m.querySelector('.cp-btn'); if(b) setTimeout(() => b.focus({preventScroll:true}), 5900);
+  // un clic pendant l'animation la termine tout de suite
+  m.addEventListener('pointerdown', function vite(){ m.classList.add('cp-vite'); m.removeEventListener('pointerdown', vite); });
 }
 function choisirProfil(code){
   const [p, l] = code.split('-');
@@ -1064,7 +1209,11 @@ document.addEventListener('DOMContentLoaded', function(){
   document.getElementById('choix-pays').addEventListener('keydown', e => { if(e.key === 'Escape') e.preventDefault(); });
   let deja = false; try{ deja = sessionStorage.getItem('edu_choix_fait') === '1'; }catch(e){}
   const parLien = new URLSearchParams(location.search).has('pays');
-  if(!deja && !parLien) ouvrirChoixPays();
+  // 2026-12-02 (Marc) : pas d'étoile en revenant d'une autre page du site (« Retour à l'accueil »),
+  // même si le visiteur était arrivé par un lien direct (?pays=…) ou dans un nouvel onglet
+  let interne = false; try{ interne = !!document.referrer && new URL(document.referrer).host === location.host; }catch(e){}
+  if(parLien || interne){ try{ sessionStorage.setItem('edu_choix_fait', '1'); }catch(e){} }
+  if(!deja && !parLien && !interne) ouvrirChoixPays();
 });
 
 function toggleMenu(){
@@ -1089,6 +1238,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 });
 </script>
+<!-- 2026-12-01 : Cloudflare Web Analytics (statistiques de visite, sans cookie) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc7c9f26feb3483aa18c7b670f5e3a7f"}'></script>
 <script>
 /* 2026-12-15 (Marc) : hauteurs calculées d'après la fenêtre — la photo prend toute la place disponible
    (moins écrasée), la bannière garde ~ son format 4:1, et tout reste visible sans défiler sur PC. */
