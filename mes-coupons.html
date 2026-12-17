@@ -374,6 +374,32 @@ const NON_CLASSE = 'NON CLASSÉ';
 const FORMULES_2027_ACTIVES = false;   // false tant que les nouvelles formules ne sont pas lancées : E/W/C/Z = tout
 const VIP_PAR_PAYS_ACTIF = true;       // règle VIP (pays + « VIP accepté ») appliquée dès maintenant
 const PREMIUM_VISIBLE = false;         // bouton « Passer au Premium » caché jusqu'au feu vert de Marc
+// 2026-12-17 (Marc) : COUPON BE / COUPON FR dans la fiche membre. Tant que false : rien ne change.
+// true : enseignant BE/LU (ou passeport BELUX) → « Coupon BE accepté » = 1 requis ; enseignant FR (ou passeport France)
+// → « Coupon FR accepté » = 1 requis ; Premium → l'un ou l'autre. VIP : règle VIP habituelle + zone.
+// À ACTIVER seulement quand les fiches partenaires ont été complétées (Coupon BE / Coupon FR).
+const COUPON_ZONES_ACTIF = false;
+function lu1(v){ const x = Array.isArray(v) ? v[0] : v; return x===1 || x==='1' || x===true; }
+function luNbr(v){ const x = Array.isArray(v) ? v[0] : v; const n = Number(x); return (x==null || x==='' || isNaN(n)) ? null : n; }
+function zoneCouponProf(){
+  const type = typePasseport(compte.selection), pays = paysProf(compte.cp, compte.federation);
+  if(type==='PREMIUM') return 'TOUS';
+  if(type==='FRANCE') return 'FR';
+  if(type==='BELUX') return 'BE';
+  return pays==='FR' ? 'FR' : 'BE';
+}
+function couponZoneOk(c){
+  if(!COUPON_ZONES_ACTIF || !compte) return true;
+  const be = lu1(c.fields['Coupon BE accepté (via Attraction)']), fr = lu1(c.fields['Coupon FR accepté (via Attraction)']);
+  const z = zoneCouponProf();
+  return z==='TOUS' ? (be || fr) : (z==='FR' ? fr : be);
+}
+function nbrEntreesGratuites(c){
+  if(!COUPON_ZONES_ACTIF || !compte) return null;
+  const z = zoneCouponProf();
+  const be = luNbr(c.fields['Coupon BE nombre (via Attraction)']), fr = luNbr(c.fields['Coupon FR nombre (via Attraction)']);
+  return z==='FR' ? fr : z==='BE' ? be : (fr!=null ? fr : be);
+}
 function typePasseport(sel){
   const s = String(sel||'').trim().toUpperCase(); if(!s) return '';
   if(/^555/.test(s)) return 'VIP';
@@ -394,6 +420,7 @@ function zonePartenaire(v){
 }
 function accesCoupon(c){
   if(!compte) return 'ok';
+  if(!couponZoneOk(c)) return 'zone';   // 2026-12-17 : inactif tant que COUPON_ZONES_ACTIF = false
   const type = typePasseport(compte.selection), pays = paysProf(compte.cp, compte.federation);
   const zc = zonePartenaire(c.fields['Pays (via Attraction)']);
   if(type==='VIP'){
@@ -407,6 +434,7 @@ function accesCoupon(c){
   return (zc && zc!==zp) ? 'pays' : 'ok';
 }
 function libelleAcces(a){
+  if(a==='zone') return T('🔒 Coupon non proposé pour votre pays','🔒 Coupon niet beschikbaar voor jouw land');
   return a==='vip' ? T('🔒 Non accessible avec la carte VIP','🔒 Niet toegankelijk met de VIP-kaart') : T('🔒 Hors de votre passeport','🔒 Niet inbegrepen in je pas') + (PREMIUM_VISIBLE ? T(' — disponible avec le Premium',' — beschikbaar met Premium') : '');
 }
 function afficherMonPasseport(){
@@ -615,6 +643,7 @@ function rendreListe(){
       + `<div class="nom">${escHtml(nomDe(c))}</div>`
       + `<div class="pays">${escHtml(libellePays(paysDe(c)))}</div>`
       + (avantageDe(c) ? `<div class="av">${escHtml(avantageDe(c))}</div>` : '')
+      + (nbrEntreesGratuites(c)!=null ? `<div class="av">${T('🎟️ Entrées gratuites : ','🎟️ Gratis toegang: ')}${escHtml(String(nbrEntreesGratuites(c)))}</div>` : '')
       + (validations[c.id]!==undefined ? `<div class="utilise">✔ ${(validationsInfo[c.id]||{}).mode==='Coupon papier' ? T('Imprimé','Afgedrukt') : ((validationsInfo[c.id]||{}).mode==='Demande de réservation' ? T('Demandé','Aangevraagd') : T('Utilisé','Gebruikt'))}${dateCourte(validations[c.id]) ? T(' le ',' op ')+dateCourte(validations[c.id]) : ''}${(validationsInfo[c.id]||{}).autre ? T(' à ',' bij ')+escHtml(validationsInfo[c.id].autre) : ''}</div>`
         : (enOrdre && modeDe(c)==='Standard' && nonValableAujourdhui(c).bloque ? T('<div class="nonvalable">⛔ Non valable aujourd\'hui</div>','<div class="nonvalable">⛔ Vandaag niet geldig</div>') : ''))
       + (acces!=='ok' ? `<div class="horspass-lbl">${escHtml(libelleAcces(acces))}</div>` : '')
