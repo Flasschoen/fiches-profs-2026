@@ -401,6 +401,8 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
 .hero-video{position:relative;border-radius:14px;overflow:hidden;background:#0f2a22;aspect-ratio:16/9;box-shadow:0 8px 24px rgba(19,36,32,.22);}
 .hero-video iframe,.hero-video video{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .hero-video video{object-fit:cover;background:#0f2a22;}
+.hero-video .btn-son{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:16px;padding:5px 10px;font:bold 11.5px Arial,sans-serif;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;min-height:28px}
+.hero-video .btn-son:hover{background:rgba(0,0,0,.8)}
 .hero-video.masque{display:none;}
 @media (max-width:760px){ #hero-video{order:5;} }
 </style>
@@ -670,7 +672,12 @@ function renderVideo(rec){
   if(id === _videoId) return;
   _videoId = id;
   if(fic){ box.innerHTML = '<video src="'+esc(fic)+'" autoplay muted loop playsinline preload="auto" title="'+esc(rec.fields['Nom']||'Vidéo')+'"></video>';
-    const v = box.querySelector('video'); v.muted = true; const p = v.play && v.play(); if(p && p.catch) p.catch(function(){}); return; }
+    const v = box.querySelector('video'); v.muted = true; const p = v.play && v.play(); if(p && p.catch) p.catch(function(){});
+    // 2026-12-19 (Marc) : démarrage muet obligatoire (règle des navigateurs) → bouton pour activer / couper le son
+    const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'btn-son';
+    const lib = function(){ const L = {FR:['🔊 Activer le son','🔇 Couper le son'], NL:['🔊 Geluid aan','🔇 Geluid uit'], DE:['🔊 Ton einschalten','🔇 Ton ausschalten']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['🔊 Activer le son','🔇 Couper le son']; bs.textContent = v.muted ? L[0] : L[1]; bs.setAttribute('aria-label', bs.textContent); };
+    bs.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); v.muted = !v.muted; if(!v.muted){ try{ v.currentTime = 0; }catch(x){} const q = v.play(); if(q && q.catch) q.catch(function(){}); } lib(); });
+    lib(); box.appendChild(bs); return; }
   box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
 }
 function buildSlideList(records, emplacement){
