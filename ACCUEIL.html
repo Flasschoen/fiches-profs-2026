@@ -399,7 +399,8 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
   .carousel-note{display:none;}
 }
 .hero-video{position:relative;border-radius:14px;overflow:hidden;background:#0f2a22;aspect-ratio:16/9;box-shadow:0 8px 24px rgba(19,36,32,.22);}
-.hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.hero-video iframe,.hero-video video{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.hero-video video{object-fit:cover;background:#0f2a22;}
 .hero-video.masque{display:none;}
 @media (max-width:760px){ #hero-video{order:5;} }
 </style>
@@ -643,11 +644,16 @@ function idYoutube(u){
   const m = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/.exec(u);
   return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u) ? u : '');
 }
+// 2026-12-19 (Marc) : la vidéo peut aussi être un fichier .mp4 / .webm hébergé sur le site (ex. « noel_horizontal.mp4 »)
+function urlFichierVideo(u){
+  u = String(u||'').trim();
+  return /\.(mp4|webm)(\?.*)?$/i.test(u) ? u : '';
+}
 // Vidéo de l'accueil : la réservation partenaire du mois en priorité, sinon la vidéo Educpass permanente
 function choisirVideo(records){
   const NOM_PAYS = {BE:'Belgique', LU:'Luxembourg', FR:'France'}[PAYS];
   const ok = records.filter(rec => rec.fields['EstActif'] && rec.fields['Emplacement'] === "Vidéo d'accueil" && estEnCours(rec.fields)
-    && idYoutube(rec.fields['URL vidéo'])
+    && (idYoutube(rec.fields['URL vidéo']) || urlFichierVideo(rec.fields['URL vidéo']))
     && (!(rec.fields['Pays']||[]).length || (rec.fields['Pays']||[]).indexOf(NOM_PAYS) !== -1));
   const langue = ok.some(rec => (rec.fields['Langue']||'FR') === LANGUE_COURANTE) ? LANGUE_COURANTE : 'FR';
   const l = ok.filter(rec => (rec.fields['Langue']||'FR') === langue || !ok.some(r => (r.fields['Langue']||'FR') === langue));
@@ -657,11 +663,14 @@ function choisirVideo(records){
 let _videoId = '';
 function renderVideo(rec){
   const box = document.getElementById('hero-video'), grille = document.getElementById('hero-3col');
-  const id = rec ? idYoutube(rec.fields['URL vidéo']) : '';
+  const fic = rec ? urlFichierVideo(rec.fields['URL vidéo']) : '';
+  const id = rec ? (idYoutube(rec.fields['URL vidéo']) || (fic ? 'fichier:' + fic : '')) : '';
   box.classList.toggle('masque', !id); grille.classList.toggle('sans-video', !id);
   if(typeof ajusterHauteurs==='function') setTimeout(ajusterHauteurs,0);
   if(id === _videoId) return;
   _videoId = id;
+  if(fic){ box.innerHTML = '<video src="'+esc(fic)+'" autoplay muted loop playsinline preload="auto" title="'+esc(rec.fields['Nom']||'Vidéo')+'"></video>';
+    const v = box.querySelector('video'); v.muted = true; const p = v.play && v.play(); if(p && p.catch) p.catch(function(){}); return; }
   box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
 }
 function buildSlideList(records, emplacement){
