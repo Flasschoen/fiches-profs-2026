@@ -852,7 +852,7 @@ function nonValableAujourdhui(c){
   let reprise = '';
   const t = new Date(jour + 'T12:00:00Z');
   for(let i=1;i<=400;i++){ const j = new Date(t.getTime() + i*86400000).toISOString().slice(0,10); if(!jourBloque(regles, j)){ reprise = j; break; } }
-  let message = String(c.fields['Coupon — message non valable']||'').trim() || T('Coupon non valable pendant cette période.','Coupon niet geldig in deze periode.');
+  let message = msgNonValable(c).trim() || T('Coupon non valable pendant cette période.','Coupon niet geldig in deze periode.');
   if(reprise) message += T(' De nouveau valable à partir du ',' Opnieuw geldig vanaf ') + jjmmaaaa(reprise) + '.';
   return {bloque:true, message};
 }
@@ -869,7 +869,9 @@ function periodesLisibles(c){
 }
 // 2026-11-16 (Vanessa) : encadré « Restrictions » TOUJOURS visible sur le coupon : jours exclus, jours fériés,
 // périodes à venir + le « Message affiché » de la carte de visite (texte complet, retours à la ligne gardés).
-function messageRestriction(c){ return String(c.fields['Coupon — message non valable']||'').replace(/\r/g,'').trim(); }
+// 2026-12-21 (Marc) : message en néerlandais pour les profs NL (vide = texte français)
+function msgNonValable(c){ const nl=String(c.fields['Coupon — message non valable NL']||'').trim(); return (EDU_LANG==='nl' && nl) ? nl : String(c.fields['Coupon — message non valable']||''); }
+function messageRestriction(c){ return msgNonValable(c).replace(/\r/g,'').trim(); }
 function infoPeriodesHtml(c){
   const t = periodesLisibles(c), m = messageRestriction(c);
   if(!t && !m) return '';
@@ -1127,7 +1129,7 @@ function ouvrirFormResa(id){
     if(!v) return T('Choisissez la date de votre visite.','Kies de datum van je bezoek.');
     if(v < premierJourResa(c)) return T('Trop tôt : première date possible le ','Te vroeg: eerste mogelijke datum ') + jjmmaaaa(premierJourResa(c)) + '.';
     if(v.slice(0,4) !== String(anneeCoupons)) return T('La visite doit avoir lieu en ','Het bezoek moet plaatsvinden in ') + anneeCoupons + '.';
-    if(jourBloque(reglesPeriodes(c), v)) return (String(c.fields['Coupon — message non valable']||'').trim() || T('Coupon non valable pendant cette période.','Coupon niet geldig in deze periode.')) + T(' Choisissez une autre date.',' Kies een andere datum.');
+    if(jourBloque(reglesPeriodes(c), v)) return (msgNonValable(c).trim() || T('Coupon non valable pendant cette période.','Coupon niet geldig in deze periode.')) + T(' Choisissez une autre date.',' Kies een andere datum.');
     return '';
   };
   document.getElementById('r-date').addEventListener('change', ()=>{ const m = verifDate(); err.textContent = m; err.classList.toggle('hidden', !m || m === T('Choisissez la date de votre visite.','Kies de datum van je bezoek.')); });
