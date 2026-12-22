@@ -403,6 +403,10 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
 .hero-video video{object-fit:cover;background:#0f2a22;}
 .hero-video .btn-son{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:16px;padding:5px 10px;font:bold 11.5px Arial,sans-serif;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;min-height:28px}
 .hero-video .btn-son:hover{background:rgba(0,0,0,.8)}
+/* 2026-12-22 (Marc) : sur téléphone, la vidéo ne démarre que si le visiteur appuie (économie de données mobiles) */
+.hero-video .tel-lancer{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;color:#fff;background:linear-gradient(160deg,#16372d,#0f2a22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:bold 15px Arial,sans-serif;padding:12px;text-align:center}
+.hero-video .tel-lancer .rond{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f2a22;display:flex;align-items:center;justify-content:center;font-size:28px;padding-left:5px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.hero-video .tel-lancer small{font-weight:normal;opacity:.8;font-size:12px}
 .hero-video.masque{display:none;}
 @media (max-width:760px){ #hero-video{order:5;} }
 </style>
@@ -693,19 +697,39 @@ function renderVideos(liste){
 }
 function libelleSon(){ const L = {FR:['🔊 Activer le son','🔇 Couper le son'], NL:['🔊 Geluid aan','🔇 Geluid uit'], DE:['🔊 Ton einschalten','🔇 Ton ausschalten']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['🔊 Activer le son','🔇 Couper le son']; return _sonActif ? L[1] : L[0]; }
 function videoSuivante(){ if(!_videosListe.length) return; jouerVideoListe((_videoIdx + 1) % _videosListe.length); }
+// 2026-12-22 (Marc) : TÉLÉPHONE = démarrage au toucher. Sur petit écran (ou mode « économie de données »),
+// rien n'est téléchargé tant que le visiteur n'a pas appuyé sur ▶. Ensuite la boucle continue, avec le son.
+// Sur ordinateur : aucun changement (démarrage automatique, sans le son).
+const _modeTel = (function(){ try{ return matchMedia('(max-width:760px)').matches || !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } })();
+let _telLance = false;
+function nomVideoCourt(rec){ return String((rec && rec.fields['Nom']) || '').replace(/\s*\([^)]*\.(mp4|webm|mov)\)\s*$/i, '').trim(); }
+function afficherLancerTel(box, rec, quandAppui){
+  const L = {FR:['Voir la vidéo','Appuyez pour lancer (avec le son)'], NL:['Video bekijken','Tik om te starten (met geluid)'], DE:['Video ansehen','Tippen zum Starten (mit Ton)']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['Voir la vidéo','Appuyez pour lancer (avec le son)'];
+  box.innerHTML = '';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tel-lancer'; b.id = 'btn-tel-lancer';
+  b.innerHTML = '<span class="rond">▶</span><span>' + esc(nomVideoCourt(rec) || L[0]) + '</span><small>' + L[1] + '</small>';
+  b.setAttribute('aria-label', L[0]);
+  b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); _telLance = true; _sonActif = true; quandAppui(); });
+  box.appendChild(b);
+}
 function jouerVideoListe(i){
   const box = document.getElementById('hero-video'); if(!box || !_videosListe.length) return;
+  if(_modeTel && !_telLance){ _videoIdx = i; return afficherLancerTel(box, _videosListe[i], function(){ jouerVideoListe(i); }); }
   _videoIdx = i; const rec = _videosListe[i], u = rec.fields['URL vidéo'], titre = esc(rec.fields['Nom']||'Vidéo');
   if(_ytEcoute){ window.removeEventListener('message', _ytEcoute); _ytEcoute = null; }
   const fic = urlFichierVideo(u), yt = fic ? '' : idYoutube(u);
   box.innerHTML = '';
   if(fic){
-    const v = document.createElement('video');
-    v.src = fic; v.autoplay = true; v.muted = !_sonActif; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline',''); v.title = rec.fields['Nom']||'Vidéo';
+    // 2026-12-22 : si la vidéo a été préchargée pendant la précédente, on réutilise ce lecteur (démarrage immédiat)
+    const pre = (_pre && _pre.fic === fic) ? _pre.el : null; _pre = null;
+    const v = pre || document.createElement('video');
+    if(!pre) v.src = fic; v.autoplay = true; v.muted = !_sonActif; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline',''); v.title = rec.fields['Nom']||'Vidéo';
     v.addEventListener('ended', videoSuivante);
     surveillerVideo(v);   // 2026-12-22 : vidéo bloquée plus de 15 s (page affichée) → suivante
     v.addEventListener('error', function(){ setTimeout(videoSuivante, 1500); });   // fichier introuvable : on passe à la suivante
     box.appendChild(v);
+    if(pre && pre.error) setTimeout(videoSuivante, 1500);   // le préchargement avait échoué : on passe
+    v.addEventListener('playing', function(){ setTimeout(function(){ if(v.isConnected) prechargerSuivante(); }, 4000); }, {once:true});
     const p = v.play && v.play(); if(p && p.catch) p.catch(function(){ v.muted = true; _sonActif = false; majBoutonSon(); const q = v.play(); if(q && q.catch) q.catch(function(){}); });
   } else if(yt){
     const ifr = document.createElement('iframe');
@@ -736,6 +760,22 @@ function jouerVideoListe(i){
 // est affichée et la vidéo visible à l'écran, on la relance une fois, puis on passe à la suivante.
 // Onglet en arrière-plan ou vidéo hors de l'écran : on attend (le navigateur la met en pause), et on relance au retour.
 let _surv = null;
+// 2026-12-22 (Marc) : PRÉCHARGEMENT de la vidéo suivante (ordinateur seulement), 4 s après le début de la vidéo
+// en cours. Une seule vidéo d'avance. Au moment de changer, elle est prête : pas d'écran figé.
+let _pre = null;
+function prechargerSuivante(){
+  if(_modeTel || _videosListe.length < 2) return;
+  const j = (_videoIdx + 1) % _videosListe.length;
+  const fic = urlFichierVideo(_videosListe[j].fields['URL vidéo']);
+  if(!fic || (_pre && _pre.fic === fic)) return;
+  const cur = document.querySelector('#hero-video video');
+  if(cur && cur.getAttribute('src') === fic) return;   // même fichier que celui en cours
+  if(_pre){ try{ _pre.el.removeAttribute('src'); _pre.el.load(); }catch(e){} }
+  const el = document.createElement('video');
+  el.muted = true; el.playsInline = true; el.setAttribute('playsinline',''); el.preload = 'auto'; el.src = fic;
+  try{ el.load(); }catch(e){}
+  _pre = { fic: fic, el: el };
+}
 function surveillerVideo(v){
   if(_surv){ clearInterval(_surv); _surv = null; }
   let dernierT = -1, immobile = 0, relance = false;
@@ -766,14 +806,15 @@ function renderVideo(rec){
   if(typeof ajusterHauteurs==='function') setTimeout(ajusterHauteurs,0);
   if(id === _videoId) return;
   _videoId = id;
+  if(id && _modeTel && !_telLance){ return afficherLancerTel(box, rec, function(){ _videoId = ''; renderVideo(rec); }); }   // 2026-12-22 : téléphone
   if(fic){ box.innerHTML = '<video src="'+esc(fic)+'" autoplay muted loop playsinline preload="auto" title="'+esc(rec.fields['Nom']||'Vidéo')+'"></video>';
-    const v = box.querySelector('video'); v.muted = true; const p = v.play && v.play(); if(p && p.catch) p.catch(function(){});
+    const v = box.querySelector('video'); v.muted = !(_modeTel && _telLance); const p = v.play && v.play(); if(p && p.catch) p.catch(function(){ v.muted = true; const q = v.play(); if(q && q.catch) q.catch(function(){}); lib(); });
     // 2026-12-19 (Marc) : démarrage muet obligatoire (règle des navigateurs) → bouton pour activer / couper le son
     const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'btn-son';
     const lib = function(){ const L = {FR:['🔊 Activer le son','🔇 Couper le son'], NL:['🔊 Geluid aan','🔇 Geluid uit'], DE:['🔊 Ton einschalten','🔇 Ton ausschalten']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['🔊 Activer le son','🔇 Couper le son']; bs.textContent = v.muted ? L[0] : L[1]; bs.setAttribute('aria-label', bs.textContent); };
     bs.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); v.muted = !v.muted; if(!v.muted){ try{ v.currentTime = 0; }catch(x){} const q = v.play(); if(q && q.catch) q.catch(function(){}); } lib(); });
     lib(); box.appendChild(bs); return; }
-  box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
+  box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+((_modeTel && _telLance)?0:1)+'&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
 }
 function buildSlideList(records, emplacement){
   // 2026-11-08 : champ « Pays » (vide = tous les pays) ; en NL, repli sur les visuels FR s'il n'y en a pas en NL
