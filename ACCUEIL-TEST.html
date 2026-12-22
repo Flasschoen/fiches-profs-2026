@@ -1523,5 +1523,38 @@ goToHeroSlideAuto = function(i){ mixAller(i); };
 startHeroRotation = function(){};
 videoSuivante = function(){ mixSuivant(); };   // utilisé par la sécurité anti-blocage
 </script>
+
+<!-- TEST 2026-12-22 : diagnostic vidéo (seulement avec ?diag=1 dans l'adresse) -->
+<script>
+(function(){
+  if(!/[?&]diag=1/.test(location.search)) return;
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:10000;width:460px;max-height:46vh;overflow:auto;background:rgba(0,0,0,.85);color:#7CFC00;font:11px/1.35 Consolas,monospace;padding:8px;border-radius:6px;white-space:pre-wrap';
+  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(box));
+  if(document.body) document.body.appendChild(box);
+  const t0 = Date.now(), lignes = [];
+  const hms = () => { const s = Math.round((Date.now()-t0)/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+  const log = m => { lignes.push(hms()+'  '+m); if(lignes.length > 60) lignes.shift(); };
+  window._diagLog = log;
+  let dernier = null, dernierBattement = Date.now();
+  const EV = ['play','playing','pause','ended','waiting','stalled','suspend','error','abort','emptied'];
+  setInterval(() => {
+    const maint = Date.now(), trou = maint - dernierBattement; dernierBattement = maint;
+    if(trou > 4000) log('⚠️ PAGE FIGÉE pendant '+Math.round(trou/1000)+' s (le navigateur ne faisait plus rien tourner)');
+    const v = document.querySelector('.hero-slide video, #hero-video video');
+    if(v && v !== dernier){ dernier = v; const nom = (v.getAttribute('src')||'').split('/').pop(); log('▶ nouvelle vidéo : '+nom);
+      EV.forEach(e => v.addEventListener(e, () => log('   '+e+'  t='+v.currentTime.toFixed(1)+'s  état='+v.readyState+'/'+v.networkState+(v.error?' ERREUR '+v.error.code:'')))); }
+    let etat = 'aucune vidéo';
+    if(v){ const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : {totalVideoFrames:'?'};
+      etat = (v.getAttribute('src')||'').split('/').pop()+'  t='+v.currentTime.toFixed(1)+'/'+(isFinite(v.duration)?v.duration.toFixed(0):'?')+'s  '+(v.paused?'EN PAUSE':'lecture')+'  images='+q.totalVideoFrames+'  état='+v.readyState+'/'+v.networkState; }
+    box.textContent = 'DIAGNOSTIC VIDÉO ('+hms()+')  page '+document.visibilityState+(document.hasFocus()?' / active':' / pas active')+'\n'+etat+'\nlecteurs ouverts : '+document.querySelectorAll('video').length+'\n────────\n'+lignes.slice(-14).join('\n');
+  }, 1000);
+  document.addEventListener('visibilitychange', () => log('page '+document.visibilityState));
+  window.addEventListener('blur', () => log('fenêtre quittée'));
+  window.addEventListener('focus', () => log('fenêtre revenue'));
+  const playOrig = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function(){ const p = playOrig.apply(this, arguments); if(p && p.catch) p.catch(e => log('   lecture refusée : '+e.name)); return p; };
+})();
+</script>
 </body>
 </html>
