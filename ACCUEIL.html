@@ -703,6 +703,7 @@ function jouerVideoListe(i){
     const v = document.createElement('video');
     v.src = fic; v.autoplay = true; v.muted = !_sonActif; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline',''); v.title = rec.fields['Nom']||'Vidéo';
     v.addEventListener('ended', videoSuivante);
+    surveillerVideo(v);   // 2026-12-22 : vidéo bloquée plus de 15 s (page affichée) → suivante
     v.addEventListener('error', function(){ setTimeout(videoSuivante, 1500); });   // fichier introuvable : on passe à la suivante
     box.appendChild(v);
     const p = v.play && v.play(); if(p && p.catch) p.catch(function(){ v.muted = true; _sonActif = false; majBoutonSon(); const q = v.play(); if(q && q.catch) q.catch(function(){}); });
@@ -731,6 +732,30 @@ function jouerVideoListe(i){
   });
   box.appendChild(bs); majBoutonSon();
 }
+// 2026-12-22 (Marc) : SÉCURITÉ ANTI-BLOCAGE. Si la vidéo .mp4 n'avance plus pendant 15 s alors que la page
+// est affichée et la vidéo visible à l'écran, on la relance une fois, puis on passe à la suivante.
+// Onglet en arrière-plan ou vidéo hors de l'écran : on attend (le navigateur la met en pause), et on relance au retour.
+let _surv = null;
+function surveillerVideo(v){
+  if(_surv){ clearInterval(_surv); _surv = null; }
+  let dernierT = -1, immobile = 0, relance = false;
+  _surv = setInterval(function(){
+    if(!v.isConnected){ clearInterval(_surv); _surv = null; return; }
+    if(v.ended) return;
+    const r = v.getBoundingClientRect();
+    const visible = document.visibilityState === 'visible' && r.bottom > 0 && r.top < (window.innerHeight || 800) && r.width > 0;
+    if(!visible){ immobile = 0; return; }
+    if(v.currentTime !== dernierT){ dernierT = v.currentTime; immobile = 0; relance = false; return; }
+    immobile += 3;
+    if(immobile >= 6 && v.paused && !relance){ relance = true; const q = v.play(); if(q && q.catch) q.catch(function(){}); }
+    if(immobile >= 15){ clearInterval(_surv); _surv = null; videoSuivante(); }
+  }, 3000);
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState !== 'visible') return;
+  const v = document.querySelector('#hero-video video');
+  if(v && v.paused && !v.ended){ const q = v.play(); if(q && q.catch) q.catch(function(){}); }
+});
 function majBoutonSon(){ const b = document.getElementById('btn-son-boucle'); if(b) b.textContent = libelleSon(); }
 
 function renderVideo(rec){
