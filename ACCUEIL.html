@@ -727,6 +727,11 @@ function jouerVideoListe(i){
     if(!pre) v.src = fic; v.autoplay = true; v.muted = !_sonActif; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline',''); v.title = rec.fields['Nom']||'Vidéo';
     v.addEventListener('ended', videoSuivante);
     surveillerVideo(v);   // 2026-12-22 : vidéo bloquée plus de 15 s (page affichée) → suivante
+    // 2026-12-22 : si le navigateur met la vidéo en pause tout seul (page affichée), on la relance aussitôt
+    v.addEventListener('pause', function(){
+      if(v.ended || document.visibilityState !== 'visible') return;
+      setTimeout(function(){ if(v.isConnected && v.paused && !v.ended){ const q = v.play(); if(q && q.catch) q.catch(function(){}); } }, 400);
+    });
     v.addEventListener('error', function(){ setTimeout(videoSuivante, 1500); });   // fichier introuvable : on passe à la suivante
     box.appendChild(v);
     if(pre && pre.error) setTimeout(videoSuivante, 1500);   // le préchargement avait échoué : on passe
