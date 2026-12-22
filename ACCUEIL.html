@@ -1221,7 +1221,7 @@ async function chargerSponsor(){
     const l = f['Logo'] && f['Logo'][0];
     if(l && l.url) logo = (l.thumbnails && l.thumbnails.large && l.thumbnails.large.url) || l.url;
     if(f['Texte bouton']) texte = f['Texte bouton'];
-    if(f['Lien bouton']) lien = f['Lien bouton'];
+    lien = f['Lien bouton'] || '';                   // 2026-12-22 : lien vide au back-office = bouton sans lien (plus de lien par défaut)
     if(f['Titre']) titre = f['Titre'];
     if(!f['Actif']) logo = '';                       // case « Afficher ce bloc » décochée au back-office : bloc masqué
     afficherSponsor(logo, texte, lien, titre, f['Vidéo']);
