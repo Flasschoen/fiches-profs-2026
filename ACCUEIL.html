@@ -718,6 +718,7 @@ function jouerVideoListe(i){
   _videoIdx = i; const rec = _videosListe[i], u = rec.fields['URL vidéo'], titre = esc(rec.fields['Nom']||'Vidéo');
   if(_ytEcoute){ window.removeEventListener('message', _ytEcoute); _ytEcoute = null; }
   const fic = urlFichierVideo(u), yt = fic ? '' : idYoutube(u);
+  libererVideos(box);   // 2026-12-22 : on libère vraiment l'ancien lecteur avant d'en créer un autre
   box.innerHTML = '';
   if(fic){
     // 2026-12-22 : si la vidéo a été préchargée pendant la précédente, on réutilise ce lecteur (démarrage immédiat)
@@ -763,6 +764,15 @@ let _surv = null;
 // 2026-12-22 (Marc) : PRÉCHARGEMENT de la vidéo suivante (ordinateur seulement), 4 s après le début de la vidéo
 // en cours. Une seule vidéo d'avance. Au moment de changer, elle est prête : pas d'écran figé.
 let _pre = null;
+// 2026-12-22 : un lecteur vidéo retiré de la page garde son décodeur et sa connexion jusqu'au nettoyage
+// automatique du navigateur (parfois 1 minute). Sur certains PC, le nombre de décodeurs est limité :
+// après 3 vidéos, la 4e attend. On vide donc chaque ancien lecteur explicitement.
+function libererVideos(box){
+  (box ? box.querySelectorAll('video') : []).forEach(function(old){
+    if(_pre && _pre.el === old) return;
+    try{ old.pause(); old.removeAttribute('src'); old.load(); }catch(e){}
+  });
+}
 function prechargerSuivante(){
   if(_modeTel || _videosListe.length < 2) return;
   const j = (_videoIdx + 1) % _videosListe.length;
