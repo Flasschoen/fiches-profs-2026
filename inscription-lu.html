@@ -207,6 +207,8 @@ function appliquerLangue(){
   document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = t(el.getAttribute('data-t')); });
   document.querySelectorAll('#lang-bar button').forEach(b => b.classList.toggle('on', b.getAttribute('data-lang') === LANG));
   const r = document.getElementById('lien-retour'); if(r) r.href = 'ACCUEIL.html?pays=' + PAYS_PAGE + '&lang=' + LANG;
+  // 2026-12-29 (Marc) : conditions Educpass-Belux dans la langue choisie
+  document.querySelectorAll('a[href^="conditions-generales.html"]').forEach(l => { l.href = 'conditions-generales.html?pays=' + PAYS_PAGE + '&lang=' + LANG; });
   const fp = document.getElementById('f-fonction'); if(fp && TXT.fonction_ph) fp.placeholder = t('fonction_ph');
   document.title = t(TITRE_KEY).replace(/^Inscri[a-z]+ — /,'') + ' — Educpass';
   if(typeof apresLangue === 'function') apresLangue();
@@ -270,6 +272,7 @@ function emailOk(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
 function champsDossier(d){
   const f = {
     'Nom': d.nom, 'Prénom': d.prenom, 'Statut': 'En attente de validation',
+    'Version conditions': 'Educpass-Belux du 29/12/2026 (' + String(LANG).toUpperCase() + ')',   // 2026-12-29 : preuve d'acceptation (date ajoutée par le relais)
     'Genre': d.genre, 'Date de naissance': d.naissance, 'Email': d.email,
     'Rue': d.rue, 'N° maison': d.nmaison, 'CP': d.cp, 'Ville': d.ville,
     'Niveau(x)': d.niveaux, 'Branche(s)': d.branches, 'Autre(s) niveau(x)': d.autreniveau, 'Autre(s) branche(s)': d.autrebranche

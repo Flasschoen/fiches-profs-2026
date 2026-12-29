@@ -165,7 +165,7 @@ fieldset{background:#e6f3e2;border-color:#c5dcc0;}
 
       <div class="cgv-row">
         <input type="checkbox" id="f-cgv">
-        <label for="f-cgv">J'accepte les <a href="conditions-generales.html" target="_blank" rel="noopener">conditions générales</a> d'Educpass (RGPD, cotisation, coupons-éclaireurs). <span class="req">*</span></label>
+        <label for="f-cgv">J'accepte les <a href="conditions-generales.html?pays=FR" target="_blank" rel="noopener">conditions générales</a> d'Educpass (RGPD, cotisation, coupons-éclaireurs). <span class="req">*</span></label>
       </div>
 
       <button type="submit" class="btn-submit" id="btn-submit">S'inscrire</button>
@@ -279,6 +279,7 @@ async function creerDossierEnAttente(d){
     'Rue': d.adresse, 'CP': d.cp, 'Ville': d.ville,
     'Niveau(x)': d.niveaux, 'Branche(s)': d.branches, 'Autre(s) niveau(x)': d.autreniveau, 'Autre(s) branche(s)': d.autrebranche,
     'Remarque': d.remarque,
+    'Version conditions': 'Educpass-France (FR)',   // 2026-12-29 : preuve d'acceptation (date ajoutée par le relais)
   };
   return atFetch(INS_API, {method:'POST', body: JSON.stringify({typecast:true, records:[{fields}]})});
 }
