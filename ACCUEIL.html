@@ -202,10 +202,6 @@ h1.title{
 .hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease;}
 .hero-slide.active{opacity:1;}
 .hero-slide img{width:100%;height:100%;object-fit:cover;display:block;}
-/* 2026-12-29 (Marc) : case « Photo entière » (Bannières) — photo affichée en entier (badge NEW 2027 + nom visibles), côtés = même photo floue */
-.hero-slide.entiere{background:#1b2a27;overflow:hidden;}
-.hero-slide.entiere .hero-flou{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.75);transform:scale(1.05);}
-.hero-slide.entiere .hero-net{position:relative;object-fit:contain;}
 .hero-veil{position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,rgba(10,20,18,.45),rgba(10,20,18,0));pointer-events:none;}
 .hero-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;z-index:2;}
 .hero-dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.55);cursor:pointer;padding:0;}
@@ -403,14 +399,7 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
   .carousel-note{display:none;}
 }
 .hero-video{position:relative;border-radius:14px;overflow:hidden;background:#0f2a22;aspect-ratio:16/9;box-shadow:0 8px 24px rgba(19,36,32,.22);}
-.hero-video iframe,.hero-video video{position:absolute;inset:0;width:100%;height:100%;border:0;}
-.hero-video video{object-fit:cover;background:#0f2a22;}
-.hero-video .btn-son{position:absolute;right:8px;top:8px;z-index:2;border:0;border-radius:16px;padding:5px 10px;font:bold 11.5px Arial,sans-serif;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;min-height:28px}
-.hero-video .btn-son:hover{background:rgba(0,0,0,.8)}
-/* 2026-12-22 (Marc) : sur téléphone, la vidéo ne démarre que si le visiteur appuie (économie de données mobiles) */
-.hero-video .tel-lancer{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;color:#fff;background:linear-gradient(160deg,#16372d,#0f2a22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:bold 15px Arial,sans-serif;padding:12px;text-align:center}
-.hero-video .tel-lancer .rond{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f2a22;display:flex;align-items:center;justify-content:center;font-size:28px;padding-left:5px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.hero-video .tel-lancer small{font-weight:normal;opacity:.8;font-size:12px}
+.hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .hero-video.masque{display:none;}
 @media (max-width:760px){ #hero-video{order:5;} }
 </style>
@@ -519,9 +508,9 @@ function edPolice(v){ const f=String(v||'').split(',')[0].replace(/["']/g,'').tr
           <span class="hab-icon">🎁</span><span class="hab-label" id="lbl-avantages">Avantages</span>
         </button>
         <div class="hero-dropdown" id="avantages-dropdown">
-          <a href="AVANTAGES ENSEIGNANTS.html">Avantages Enseignants 2026</a>
-          <a href="ESPACE VIP.html">Espace VIP 2026</a>
-          <a href="javascript:void(0)">Partenaires 2026<span class="soon">Bientôt disponible</span></a>
+          <a href="AVANTAGES ENSEIGNANTS.html">Avantages Enseignants 2027</a>
+          <a href="ESPACE VIP.html">Espace VIP 2027</a>
+          <a href="javascript:void(0)">Partenaires 2027<span class="soon">Bientôt disponible</span></a>
         </div>
       </div>
       <div class="hero-action-wrap" id="inscription-wrap">
@@ -654,16 +643,11 @@ function idYoutube(u){
   const m = /(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/.exec(u);
   return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u) ? u : '');
 }
-// 2026-12-19 (Marc) : la vidéo peut aussi être un fichier .mp4 / .webm hébergé sur le site (ex. « noel_horizontal.mp4 »)
-function urlFichierVideo(u){
-  u = String(u||'').trim();
-  return /\.(mp4|webm)(\?.*)?$/i.test(u) ? u : '';
-}
 // Vidéo de l'accueil : la réservation partenaire du mois en priorité, sinon la vidéo Educpass permanente
 function choisirVideo(records){
   const NOM_PAYS = {BE:'Belgique', LU:'Luxembourg', FR:'France'}[PAYS];
   const ok = records.filter(rec => rec.fields['EstActif'] && rec.fields['Emplacement'] === "Vidéo d'accueil" && estEnCours(rec.fields)
-    && (idYoutube(rec.fields['URL vidéo']) || urlFichierVideo(rec.fields['URL vidéo']))
+    && idYoutube(rec.fields['URL vidéo'])
     && (!(rec.fields['Pays']||[]).length || (rec.fields['Pays']||[]).indexOf(NOM_PAYS) !== -1));
   const langue = ok.some(rec => (rec.fields['Langue']||'FR') === LANGUE_COURANTE) ? LANGUE_COURANTE : 'FR';
   const l = ok.filter(rec => (rec.fields['Langue']||'FR') === langue || !ok.some(r => (r.fields['Langue']||'FR') === langue));
@@ -671,169 +655,14 @@ function choisirVideo(records){
   return l[0] || null;
 }
 let _videoId = '';
-// ══════════════════════════════════════════════════════════
-// 2026-12-21 (Marc) : PLUSIEURS VIDÉOS EN BOUCLE. Toutes les fiches « Vidéo d'accueil » cochées
-// (EstActif, période en cours, pays, langue) passent l'une après l'autre, dans l'ordre du champ
-// « Ordre », puis on recommence. Une seule vidéo cochée = lecture en boucle, comme avant.
-// Fichiers .mp4/.webm : la suivante démarre à la fin (événement « ended »). Lien YouTube : fin
-// détectée par l'API du lecteur. Le son activé par le visiteur reste activé pour les suivantes.
-// ══════════════════════════════════════════════════════════
-function choisirVideos(records){
-  const NOM_PAYS = {BE:'Belgique', LU:'Luxembourg', FR:'France'}[PAYS];
-  const ok = records.filter(rec => rec.fields['EstActif'] && rec.fields['Emplacement'] === "Vidéo d'accueil" && estEnCours(rec.fields)
-    && (idYoutube(rec.fields['URL vidéo']) || urlFichierVideo(rec.fields['URL vidéo']))
-    && (!(rec.fields['Pays']||[]).length || (rec.fields['Pays']||[]).indexOf(NOM_PAYS) !== -1));
-  const langue = ok.some(rec => (rec.fields['Langue']||'FR') === LANGUE_COURANTE) ? LANGUE_COURANTE : 'FR';
-  const l = ok.filter(rec => (rec.fields['Langue']||'FR') === langue || !ok.some(r => (r.fields['Langue']||'FR') === langue));
-  return l.sort((a,b) => (a.fields['Ordre']||0) - (b.fields['Ordre']||0));
-}
-let _videosCle = '', _videosListe = [], _videoIdx = 0, _sonActif = false, _ytEcoute = null;
-function renderVideos(liste){
-  liste = liste || [];
-  if(liste.length <= 1){ _videosCle = ''; _videosListe = []; return renderVideo(liste[0] || null); }
-  const cle = liste.map(r => r.id + '|' + r.fields['URL vidéo']).join(',');
-  const box = document.getElementById('hero-video'), grille = document.getElementById('hero-3col');
-  box.classList.remove('masque'); grille.classList.remove('sans-video');
-  if(typeof ajusterHauteurs==='function') setTimeout(ajusterHauteurs,0);
-  if(cle === _videosCle) return;            // même liste qu'avant : on ne relance pas la vidéo en cours
-  _videosCle = cle; _videosListe = liste; _videoId = ''; _videoIdx = 0;
-  jouerVideoListe(0);
-}
-function libelleSon(){ const L = {FR:['🔊 Activer le son','🔇 Couper le son'], NL:['🔊 Geluid aan','🔇 Geluid uit'], DE:['🔊 Ton einschalten','🔇 Ton ausschalten']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['🔊 Activer le son','🔇 Couper le son']; return _sonActif ? L[1] : L[0]; }
-function videoSuivante(){ if(!_videosListe.length) return; jouerVideoListe((_videoIdx + 1) % _videosListe.length); }
-// 2026-12-22 (Marc) : TÉLÉPHONE = démarrage au toucher. Sur petit écran (ou mode « économie de données »),
-// rien n'est téléchargé tant que le visiteur n'a pas appuyé sur ▶. Ensuite la boucle continue, avec le son.
-// Sur ordinateur : aucun changement (démarrage automatique, sans le son).
-const _modeTel = (function(){ try{ return matchMedia('(max-width:760px)').matches || !!(navigator.connection && navigator.connection.saveData); }catch(e){ return false; } })();
-let _telLance = false;
-function nomVideoCourt(rec){ return String((rec && rec.fields['Nom']) || '').replace(/\s*\([^)]*\.(mp4|webm|mov)\)\s*$/i, '').trim(); }
-function afficherLancerTel(box, rec, quandAppui){
-  const L = {FR:['Voir la vidéo','Appuyez pour lancer (avec le son)'], NL:['Video bekijken','Tik om te starten (met geluid)'], DE:['Video ansehen','Tippen zum Starten (mit Ton)']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['Voir la vidéo','Appuyez pour lancer (avec le son)'];
-  box.innerHTML = '';
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'tel-lancer'; b.id = 'btn-tel-lancer';
-  b.innerHTML = '<span class="rond">▶</span><span>' + esc(nomVideoCourt(rec) || L[0]) + '</span><small>' + L[1] + '</small>';
-  b.setAttribute('aria-label', L[0]);
-  b.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); _telLance = true; _sonActif = true; quandAppui(); });
-  box.appendChild(b);
-}
-function jouerVideoListe(i){
-  const box = document.getElementById('hero-video'); if(!box || !_videosListe.length) return;
-  if(_modeTel && !_telLance){ _videoIdx = i; return afficherLancerTel(box, _videosListe[i], function(){ jouerVideoListe(i); }); }
-  _videoIdx = i; const rec = _videosListe[i], u = rec.fields['URL vidéo'], titre = esc(rec.fields['Nom']||'Vidéo');
-  if(_ytEcoute){ window.removeEventListener('message', _ytEcoute); _ytEcoute = null; }
-  const fic = urlFichierVideo(u), yt = fic ? '' : idYoutube(u);
-  libererVideos(box);   // 2026-12-22 : on libère vraiment l'ancien lecteur avant d'en créer un autre
-  box.innerHTML = '';
-  if(fic){
-    // 2026-12-22 : si la vidéo a été préchargée pendant la précédente, on réutilise ce lecteur (démarrage immédiat)
-    const pre = (_pre && _pre.fic === fic) ? _pre.el : null; _pre = null;
-    const v = pre || document.createElement('video');
-    if(!pre) v.src = fic; v.autoplay = true; v.muted = !_sonActif; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline',''); v.title = rec.fields['Nom']||'Vidéo';
-    v.addEventListener('ended', videoSuivante);
-    surveillerVideo(v);   // 2026-12-22 : vidéo bloquée plus de 15 s (page affichée) → suivante
-    // 2026-12-22 : si le navigateur met la vidéo en pause tout seul (page affichée), on la relance aussitôt
-    v.addEventListener('pause', function(){
-      if(v.ended || document.visibilityState !== 'visible') return;
-      setTimeout(function(){ if(v.isConnected && v.paused && !v.ended){ const q = v.play(); if(q && q.catch) q.catch(function(){}); } }, 400);
-    });
-    v.addEventListener('error', function(){ setTimeout(videoSuivante, 1500); });   // fichier introuvable : on passe à la suivante
-    box.appendChild(v);
-    if(pre && pre.error) setTimeout(videoSuivante, 1500);   // le préchargement avait échoué : on passe
-    v.addEventListener('playing', function(){ setTimeout(function(){ if(v.isConnected) prechargerSuivante(); }, 4000); }, {once:true});
-    const p = v.play && v.play(); if(p && p.catch) p.catch(function(){ v.muted = true; _sonActif = false; majBoutonSon(); const q = v.play(); if(q && q.catch) q.catch(function(){}); });
-  } else if(yt){
-    const ifr = document.createElement('iframe');
-    ifr.src = 'https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&mute='+(_sonActif?0:1)+'&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    ifr.title = rec.fields['Nom']||'Vidéo'; ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; ifr.allowFullscreen = true;
-    ifr.addEventListener('load', function(){ try{ ifr.contentWindow.postMessage(JSON.stringify({event:'listening', id:1}), '*'); ifr.contentWindow.postMessage(JSON.stringify({event:'command', func:'addEventListener', args:['onStateChange']}), '*'); }catch(e){} });
-    _ytEcoute = function(e){
-      if(!/youtube/.test(String(e.origin||''))) return;
-      let d = e.data; try{ if(typeof d === 'string') d = JSON.parse(d); }catch(x){ return; }
-      const etat = d && (d.event === 'onStateChange' ? d.info : (d.info && d.info.playerState));
-      if(etat === 0) videoSuivante();   // 0 = vidéo terminée
-    };
-    window.addEventListener('message', _ytEcoute);
-    box.appendChild(ifr);
-  } else { return videoSuivante(); }
-  // bouton son, commun à toutes les vidéos de la boucle
-  const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'btn-son'; bs.id = 'btn-son-boucle';
-  bs.addEventListener('click', function(e){
-    e.preventDefault(); e.stopPropagation(); _sonActif = !_sonActif;
-    const v = box.querySelector('video');
-    if(v){ v.muted = !_sonActif; if(_sonActif){ const q = v.play(); if(q && q.catch) q.catch(function(){}); } }
-    const f = box.querySelector('iframe'); if(f){ try{ f.contentWindow.postMessage(JSON.stringify({event:'command', func:_sonActif?'unMute':'mute', args:[]}), '*'); }catch(x){} }
-    majBoutonSon();
-  });
-  box.appendChild(bs); majBoutonSon();
-}
-// 2026-12-22 (Marc) : SÉCURITÉ ANTI-BLOCAGE. Si la vidéo .mp4 n'avance plus pendant 15 s alors que la page
-// est affichée et la vidéo visible à l'écran, on la relance une fois, puis on passe à la suivante.
-// Onglet en arrière-plan ou vidéo hors de l'écran : on attend (le navigateur la met en pause), et on relance au retour.
-let _surv = null;
-// 2026-12-22 (Marc) : PRÉCHARGEMENT de la vidéo suivante (ordinateur seulement), 4 s après le début de la vidéo
-// en cours. Une seule vidéo d'avance. Au moment de changer, elle est prête : pas d'écran figé.
-let _pre = null;
-// 2026-12-22 : un lecteur vidéo retiré de la page garde son décodeur et sa connexion jusqu'au nettoyage
-// automatique du navigateur (parfois 1 minute). Sur certains PC, le nombre de décodeurs est limité :
-// après 3 vidéos, la 4e attend. On vide donc chaque ancien lecteur explicitement.
-function libererVideos(box){
-  (box ? box.querySelectorAll('video') : []).forEach(function(old){
-    if(_pre && _pre.el === old) return;
-    try{ old.pause(); old.removeAttribute('src'); old.load(); }catch(e){}
-  });
-}
-function prechargerSuivante(){
-  if(_modeTel || _videosListe.length < 2) return;
-  const j = (_videoIdx + 1) % _videosListe.length;
-  const fic = urlFichierVideo(_videosListe[j].fields['URL vidéo']);
-  if(!fic || (_pre && _pre.fic === fic)) return;
-  const cur = document.querySelector('#hero-video video');
-  if(cur && cur.getAttribute('src') === fic) return;   // même fichier que celui en cours
-  if(_pre){ try{ _pre.el.removeAttribute('src'); _pre.el.load(); }catch(e){} }
-  const el = document.createElement('video');
-  el.muted = true; el.playsInline = true; el.setAttribute('playsinline',''); el.preload = 'auto'; el.src = fic;
-  try{ el.load(); }catch(e){}
-  _pre = { fic: fic, el: el };
-}
-function surveillerVideo(v){
-  if(_surv){ clearInterval(_surv); _surv = null; }
-  let dernierT = -1, immobile = 0, relance = false;
-  _surv = setInterval(function(){
-    if(!v.isConnected){ clearInterval(_surv); _surv = null; return; }
-    if(v.ended) return;
-    const r = v.getBoundingClientRect();
-    const visible = document.visibilityState === 'visible' && r.bottom > 0 && r.top < (window.innerHeight || 800) && r.width > 0;
-    if(!visible){ immobile = 0; return; }
-    if(v.currentTime !== dernierT){ dernierT = v.currentTime; immobile = 0; relance = false; return; }
-    immobile += 3;
-    if(immobile >= 6 && v.paused && !relance){ relance = true; const q = v.play(); if(q && q.catch) q.catch(function(){}); }
-    if(immobile >= 15){ clearInterval(_surv); _surv = null; videoSuivante(); }
-  }, 3000);
-}
-document.addEventListener('visibilitychange', function(){
-  if(document.visibilityState !== 'visible') return;
-  const v = document.querySelector('#hero-video video');
-  if(v && v.paused && !v.ended){ const q = v.play(); if(q && q.catch) q.catch(function(){}); }
-});
-function majBoutonSon(){ const b = document.getElementById('btn-son-boucle'); if(b) b.textContent = libelleSon(); }
-
 function renderVideo(rec){
   const box = document.getElementById('hero-video'), grille = document.getElementById('hero-3col');
-  const fic = rec ? urlFichierVideo(rec.fields['URL vidéo']) : '';
-  const id = rec ? (idYoutube(rec.fields['URL vidéo']) || (fic ? 'fichier:' + fic : '')) : '';
+  const id = rec ? idYoutube(rec.fields['URL vidéo']) : '';
   box.classList.toggle('masque', !id); grille.classList.toggle('sans-video', !id);
   if(typeof ajusterHauteurs==='function') setTimeout(ajusterHauteurs,0);
   if(id === _videoId) return;
   _videoId = id;
-  if(id && _modeTel && !_telLance){ return afficherLancerTel(box, rec, function(){ _videoId = ''; renderVideo(rec); }); }   // 2026-12-22 : téléphone
-  if(fic){ box.innerHTML = '<video src="'+esc(fic)+'" autoplay muted loop playsinline preload="auto" title="'+esc(rec.fields['Nom']||'Vidéo')+'"></video>';
-    const v = box.querySelector('video'); v.muted = !(_modeTel && _telLance); const p = v.play && v.play(); if(p && p.catch) p.catch(function(){ v.muted = true; const q = v.play(); if(q && q.catch) q.catch(function(){}); lib(); });
-    // 2026-12-19 (Marc) : démarrage muet obligatoire (règle des navigateurs) → bouton pour activer / couper le son
-    const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'btn-son';
-    const lib = function(){ const L = {FR:['🔊 Activer le son','🔇 Couper le son'], NL:['🔊 Geluid aan','🔇 Geluid uit'], DE:['🔊 Ton einschalten','🔇 Ton ausschalten']}[typeof LANGUE_COURANTE!=='undefined' ? LANGUE_COURANTE : 'FR'] || ['🔊 Activer le son','🔇 Couper le son']; bs.textContent = v.muted ? L[0] : L[1]; bs.setAttribute('aria-label', bs.textContent); };
-    bs.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); v.muted = !v.muted; if(!v.muted){ try{ v.currentTime = 0; }catch(x){} const q = v.play(); if(q && q.catch) q.catch(function(){}); } lib(); });
-    lib(); box.appendChild(bs); return; }
-  box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+((_modeTel && _telLance)?0:1)+'&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
+  box.innerHTML = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&playsinline=1&rel=0&modestbranding=1" title="'+esc(rec.fields['Nom']||'Vidéo')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="eager"></iframe>' : '';
 }
 function buildSlideList(records, emplacement){
   // 2026-11-08 : champ « Pays » (vide = tous les pays) ; en NL, repli sur les visuels FR s'il n'y en a pas en NL
@@ -852,7 +681,6 @@ function buildSlideList(records, emplacement){
         id: rec.id,
         nom: f['Nom'] || '',
         imgUrl,
-        entiere: !!f['Photo entière'],
         isFallback: !(att && att.length) && !!FALLBACK_IMAGES[rec.id],
         url: f['URL cible'] || null,
       };
@@ -1004,7 +832,7 @@ function renderHeroCarousel(){
   heroSlides.forEach((s,i)=>{
     const slide = document.createElement('div');
     slide.className = 'hero-slide' + (i===0 ? ' active' : '');
-    if(s.entiere) slide.classList.add('entiere'); slide.innerHTML = s.entiere ? '<img class="hero-flou" src="'+esc(s.imgUrl)+'" alt="" aria-hidden="true"><img class="hero-net" src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'">' : '<img src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'">';
+    slide.innerHTML = '<img src="'+esc(s.imgUrl)+'" alt="'+esc(s.nom)+'">';
     track.appendChild(slide);
     const dot = document.createElement('button');
     dot.setAttribute('aria-label','Photo '+(i+1));
@@ -1231,7 +1059,7 @@ async function chargerSponsor(){
     const l = f['Logo'] && f['Logo'][0];
     if(l && l.url) logo = (l.thumbnails && l.thumbnails.large && l.thumbnails.large.url) || l.url;
     if(f['Texte bouton']) texte = f['Texte bouton'];
-    lien = f['Lien bouton'] || '';                   // 2026-12-22 : lien vide au back-office = bouton sans lien (plus de lien par défaut)
+    if(f['Lien bouton']) lien = f['Lien bouton'];
     if(f['Titre']) titre = f['Titre'];
     if(!f['Actif']) logo = '';                       // case « Afficher ce bloc » décochée au back-office : bloc masqué
     afficherSponsor(logo, texte, lien, titre, f['Vidéo']);
@@ -1253,7 +1081,7 @@ async function loadAllBannieres(){
     } while(offset);
     heroSlides = buildSlideList(all, "Photo d'accueil");
     slides = buildSlideList(all, "Bannière promo");
-    try{ renderVideos(choisirVideos(all)); }catch(eV){}   // 2026-12-21 : toutes les vidéos cochées, en boucle
+    try{ renderVideo(choisirVideo(all)); }catch(eV){}
     renderHeroCarousel();
     renderCarousel();
   }catch(e){
@@ -1306,8 +1134,8 @@ function lienConnexion(){ return avantBascule() ? lienWinDev() : 'connexion-fr.h
 function remplirMenusHero(){
   const ouv = T('Ouverture le 17/01/2027', 'Opent op 17/01/2027', 'Eröffnung am 17.01.2027');
   const pays = [
-    { p:'BE', ins:T('Enseignant belge','Belgische leerkracht', 'Belgische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : 'inscription-be.html?lang=' + LANG },   // 2026-12-21 (Marc) : page belge après la bascule
-    { p:'LU', ins:T('Enseignant luxembourgeois','Luxemburgse leerkracht', 'Luxemburgische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : 'inscription-lu.html?lang=' + (LANG === 'de' ? 'de' : 'fr') },   // 2026-12-21 (Marc)
+    { p:'BE', ins:T('Enseignant belge','Belgische leerkracht', 'Belgische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : null, insSoon: avantBascule() ? null : ouv },
+    { p:'LU', ins:T('Enseignant luxembourgeois','Luxemburgse leerkracht', 'Luxemburgische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : null, insSoon: avantBascule() ? null : ouv },
     { p:'FR', ins:T('Enseignant français','Franse leerkracht', 'Französische Lehrkraft'), insHref: avantBascule() ? lienWinDev() : 'inscription-fr.html' }, // 2026-11-28 (Marc) : jusqu'au 17/01/2027, les profs français s'inscrivent aussi sur WinDev
   ];
   // le pays choisi en premier
@@ -1316,6 +1144,7 @@ function remplirMenusHero(){
       lien('QUI SOMMES NOUS.html', T('Qui sommes-nous ?','Wie zijn we?', 'Wer sind wir?'));   // 2026-11-30 (Marc) : « Passeport Educpass » retiré
   document.getElementById('avantages-dropdown').innerHTML =
       lien(avantBascule() ? lienWinDev() : 'AVANTAGES ENSEIGNANTS.html', T('Avantages partenaires','Voordelen van de partners', 'Vorteile der Partner'))   // 2026-11-13 (Marc) ; 2026-12-06 (Marc) : jusqu'à la bascule du 17/01/2027, vers WinDev (partenaires du nouveau site pas tous prêts)
+    + lien(PAYS === 'FR' ? 'avantages-france-2027.pdf' : 'avantages-belux-2027.pdf', T('📄 Liste des avantages 2027','📄 Lijst van de voordelen 2027', '📄 Liste der Vorteile 2027'), { nouveau:true })   // 2027-01-02 (Marc) : PDF de la liste des avantages (BELUX, ou FRANCE pour les profs français)
     + lien('ESPACE VIP.html', T('Espace VIP','VIP-ruimte', 'VIP-Bereich'))
     + '<div class="sep">' + T('Nouveau en 2027','Nieuw in 2027', 'Neu in 2027') + '</div>'
     + lien(lienParrainage(), T('🤝 Parrainage : un collègue à ','🤝 Aanbrengen: een collega voor ', '🤝 Empfehlung: ein Kollege für ') + (PAYS === 'FR' ? '20 €' : '30 €'), { nouveau:true })
@@ -1323,7 +1152,7 @@ function remplirMenusHero(){
     + lien(lienBoutique(), T('🛍️ Boutique (cagnotte)','🛍️ Shop (spaarpot)', '🛍️ Shop (Spartopf)'), { nouveau:true });
   document.getElementById('inscription-dropdown').innerHTML =
       pays.map(x => lien(x.insHref, x.ins, { soon:x.insSoon, choisi:x.p === PAYS })).join('')
-    + (PAYS === 'BE' ? lien(avantBascule() ? lienWinDev() : 'inscription-be.html?profil=edu&lang=' + LANG, T('Éducateur sans matricule','Opvoeder zonder stamboeknummer', 'Erzieher ohne Matrikelnummer')) : '')   // 2026-12-21 (Marc)
+    + (PAYS === 'BE' ? lien(avantBascule() ? lienWinDev() : null, T('Éducateur sans matricule','Opvoeder zonder stamboeknummer', 'Erzieher ohne Matrikelnummer'), avantBascule() ? {} : { soon:ouv }) : '')
     + '<div class="sep">' + T('Parrainage','Aanbrengen', 'Empfehlung') + '</div>'
     + lien(lienParrainage(), T('🤝 Parrainé(e) par un collègue ?','🤝 Aangebracht door een collega?', '🤝 Von einem Kollegen empfohlen?'));
   document.getElementById('connexion-dropdown').innerHTML =
@@ -1436,129 +1265,6 @@ window.addEventListener('resize', ajusterHauteurs);
 window.addEventListener('load', ajusterHauteurs);
 document.addEventListener('DOMContentLoaded', ajusterHauteurs);
 setTimeout(ajusterHauteurs, 600);
-</script>
-
-<!-- ══════ 2026-12-23 (Marc, validé sur ACCUEIL-TEST) : CARROUSEL PRINCIPAL = PHOTOS + VIDÉOS MÉLANGÉES ══════ -->
-<style>
-.hero-slide{pointer-events:none;}
-.hero-slide.active{pointer-events:auto;z-index:1;}
-.hero-slide video{width:100%;height:100%;object-fit:cover;display:block;background:#0f2a22;}
-.hero-slide .mix-son{position:absolute;right:10px;top:10px;z-index:3;border:0;border-radius:16px;padding:6px 11px;font:bold 12px Arial,sans-serif;background:rgba(0,0,0,.62);color:#fff;cursor:pointer}
-.hero-slide .mix-tel{position:absolute;inset:0;border:0;background:rgba(15,42,34,.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:bold 15px Arial,sans-serif;cursor:pointer}
-.hero-slide .mix-tel .rond{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f2a22;display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:4px}
-#mix-bandeau{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:9999;background:#c0392b;color:#fff;font:bold 13px Arial,sans-serif;padding:6px 14px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-</style>
-<script>
-let _mixVideos = [], _mixItems = [], _mixVideoEl = null, _mixTimer = null;
-// Les vidéos cochées ne vont plus dans le petit cadre de droite : elles sont mélangées aux photos du grand carrousel
-renderVideos = function(liste){
-  _mixVideos = (liste || []).filter(r => urlFichierVideo(r.fields['URL vidéo']));
-  const box = document.getElementById('hero-video'), grille = document.getElementById('hero-3col');
-  if(box){ box.innerHTML = ''; box.classList.add('masque'); }
-  if(grille) grille.classList.add('sans-video');
-  if(typeof ajusterHauteurs==='function') setTimeout(ajusterHauteurs,0);
-};
-function mixConstruire(){
-  // une photo, une vidéo, une photo, une vidéo… (s'il y a plus de vidéos que de photos, elles se suivent)
-  const out = [], n = Math.max(heroSlides.length, _mixVideos.length);
-  for(let i = 0; i < n; i++){
-    if(i < heroSlides.length) out.push({type:'photo', s:heroSlides[i]});
-    if(i < _mixVideos.length) out.push({type:'video', r:_mixVideos[i]});
-  }
-  return out;
-}
-renderHeroCarousel = function(){
-  const track = document.getElementById('hero-track'), dots = document.getElementById('hero-dots');
-  track.innerHTML = ''; dots.innerHTML = '';
-  _mixItems = mixConstruire();
-  if(!_mixItems.length){ track.innerHTML = '<div class="hero-empty">Aucune photo pour l’instant.</div>'; return; }
-  _mixItems.forEach((it, i) => {
-    const slide = document.createElement('div');
-    slide.className = 'hero-slide';
-    if(it.type === 'photo'){ if(it.s.entiere) slide.classList.add('entiere'); slide.innerHTML = it.s.entiere ? '<img class="hero-flou" src="'+esc(it.s.imgUrl)+'" alt="" aria-hidden="true"><img class="hero-net" src="'+esc(it.s.imgUrl)+'" alt="'+esc(it.s.nom)+'">' : '<img src="'+esc(it.s.imgUrl)+'" alt="'+esc(it.s.nom)+'">'; }
-    track.appendChild(slide);
-    const dot = document.createElement('button');
-    dot.setAttribute('aria-label', (it.type==='video'?'Vidéo ':'Photo ')+(i+1));
-    dot.onclick = () => mixAller(i, true);
-    dots.appendChild(dot);
-  });
-  mixAller(0);
-};
-function mixLibererVideo(){
-  if(_mixVideoEl){ try{ _mixVideoEl.pause(); _mixVideoEl.removeAttribute('src'); _mixVideoEl.load(); }catch(e){} _mixVideoEl.remove(); _mixVideoEl = null; }
-  document.querySelectorAll('.hero-slide .mix-son, .hero-slide .mix-tel').forEach(b => b.remove());
-}
-function mixSuivant(){ mixAller(curHero + 1); }
-function mixAller(i, parClic){
-  if(!_mixItems.length) return;
-  if(_mixTimer){ clearTimeout(_mixTimer); _mixTimer = null; }
-  curHero = ((i % _mixItems.length) + _mixItems.length) % _mixItems.length;
-  const slides = document.querySelectorAll('.hero-slide');
-  slides.forEach((el, idx) => el.classList.toggle('active', idx === curHero));
-  document.querySelectorAll('.hero-dots button').forEach((el, idx) => el.classList.toggle('active', idx === curHero));
-  mixLibererVideo();
-  const it = _mixItems[curHero], slide = slides[curHero];
-  if(it.type === 'photo'){ if(_mixItems.length > 1) _mixTimer = setTimeout(mixSuivant, 7000); return; }
-  // vidéo : sur téléphone, démarrage au toucher (sinon on passe après 7 s) ; sur ordinateur, démarrage automatique sans le son
-  if(_modeTel && !_telLance && !parClic){
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'mix-tel';
-    b.innerHTML = '<span class="rond">▶</span><span>' + esc(nomVideoCourt(it.r) || 'Voir la vidéo') + '</span>';
-    b.onclick = e => { e.stopPropagation(); _telLance = true; _sonActif = true; mixAller(curHero, true); };
-    slide.appendChild(b);
-    if(_mixItems.length > 1) _mixTimer = setTimeout(mixSuivant, 7000);
-    return;
-  }
-  const v = document.createElement('video');
-  v.src = urlFichierVideo(it.r.fields['URL vidéo']); v.autoplay = true; v.muted = !_sonActif; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto';
-  v.addEventListener('ended', mixSuivant);
-  v.addEventListener('error', () => setTimeout(mixSuivant, 1500));
-  v.addEventListener('pause', () => { if(v.ended || document.visibilityState !== 'visible') return; setTimeout(() => { if(v.isConnected && v.paused && !v.ended){ const q = v.play(); if(q && q.catch) q.catch(()=>{}); } }, 400); });
-  slide.appendChild(v); _mixVideoEl = v;
-  surveillerVideo(v);
-  const p = v.play && v.play(); if(p && p.catch) p.catch(() => { v.muted = true; _sonActif = false; const q = v.play(); if(q && q.catch) q.catch(()=>{}); majSon(); });
-  const bs = document.createElement('button'); bs.type = 'button'; bs.className = 'mix-son';
-  const majSon = () => { bs.textContent = _sonActif ? '🔇 Couper le son' : '🔊 Activer le son'; };
-  bs.onclick = e => { e.stopPropagation(); _sonActif = !_sonActif; v.muted = !_sonActif; if(_sonActif){ const q = v.play(); if(q && q.catch) q.catch(()=>{}); } majSon(); };
-  majSon(); slide.appendChild(bs);
-}
-// les anciennes fonctions du carrousel photo passent par le nouveau mécanisme
-goToHeroSlide = function(i){ mixAller(i, true); };
-goToHeroSlideAuto = function(i){ mixAller(i); };
-startHeroRotation = function(){};
-videoSuivante = function(){ mixSuivant(); };   // utilisé par la sécurité anti-blocage
-</script>
-
-<!-- 2026-12-22 : diagnostic vidéo (seulement avec ?diag=1 dans l'adresse) -->
-<script>
-(function(){
-  if(!/[?&]diag=1/.test(location.search)) return;
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:10000;width:460px;max-height:46vh;overflow:auto;background:rgba(0,0,0,.85);color:#7CFC00;font:11px/1.35 Consolas,monospace;padding:8px;border-radius:6px;white-space:pre-wrap';
-  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(box));
-  if(document.body) document.body.appendChild(box);
-  const t0 = Date.now(), lignes = [];
-  const hms = () => { const s = Math.round((Date.now()-t0)/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
-  const log = m => { lignes.push(hms()+'  '+m); if(lignes.length > 60) lignes.shift(); };
-  window._diagLog = log;
-  let dernier = null, dernierBattement = Date.now();
-  const EV = ['play','playing','pause','ended','waiting','stalled','suspend','error','abort','emptied'];
-  setInterval(() => {
-    const maint = Date.now(), trou = maint - dernierBattement; dernierBattement = maint;
-    if(trou > 4000) log('⚠️ PAGE FIGÉE pendant '+Math.round(trou/1000)+' s (le navigateur ne faisait plus rien tourner)');
-    const v = document.querySelector('.hero-slide video, #hero-video video');
-    if(v && v !== dernier){ dernier = v; const nom = (v.getAttribute('src')||'').split('/').pop(); log('▶ nouvelle vidéo : '+nom);
-      EV.forEach(e => v.addEventListener(e, () => log('   '+e+'  t='+v.currentTime.toFixed(1)+'s  état='+v.readyState+'/'+v.networkState+(v.error?' ERREUR '+v.error.code:'')))); }
-    let etat = 'aucune vidéo';
-    if(v){ const q = v.getVideoPlaybackQuality ? v.getVideoPlaybackQuality() : {totalVideoFrames:'?'};
-      etat = (v.getAttribute('src')||'').split('/').pop()+'  t='+v.currentTime.toFixed(1)+'/'+(isFinite(v.duration)?v.duration.toFixed(0):'?')+'s  '+(v.paused?'EN PAUSE':'lecture')+'  images='+q.totalVideoFrames+'  état='+v.readyState+'/'+v.networkState; }
-    box.textContent = 'DIAGNOSTIC VIDÉO ('+hms()+')  page '+document.visibilityState+(document.hasFocus()?' / active':' / pas active')+'\n'+etat+'\nlecteurs ouverts : '+document.querySelectorAll('video').length+'\n────────\n'+lignes.slice(-14).join('\n');
-  }, 1000);
-  document.addEventListener('visibilitychange', () => log('page '+document.visibilityState));
-  window.addEventListener('blur', () => log('fenêtre quittée'));
-  window.addEventListener('focus', () => log('fenêtre revenue'));
-  const playOrig = HTMLMediaElement.prototype.play;
-  HTMLMediaElement.prototype.play = function(){ const p = playOrig.apply(this, arguments); if(p && p.catch) p.catch(e => log('   lecture refusée : '+e.name)); return p; };
-})();
 </script>
 </body>
 </html>
